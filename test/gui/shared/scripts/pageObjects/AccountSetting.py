@@ -45,7 +45,7 @@ class AccountSetting:
         "visible": 1,
         "window": names.settings_OCC_SettingsDialog,
     }
-    CONFIRMATION_YES_BUTTON = {"text": "&Yes", "type": "QPushButton", "visible": 1}
+    CONFIRMATION_YES_BUTTON = {"text": "Yes", "type": "QPushButton", "visible": 1}
 
     @staticmethod
     def account_action(action):
