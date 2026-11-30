@@ -160,7 +160,13 @@ def step(context):
     'the password progress indicator should not be visible in the client-UI - expected to fail'
 )
 def step(context):
-    squish.waitFor(lambda: (test.xvp('publicLinkPasswordProgressIndicatorInvisible')))
+    # Squish compared a screenshot of the indicator (verification point
+    # publicLinkPasswordProgressIndicatorInvisible) and expected it to fail; CuteCumber
+    # has no verification points, and the indicator's animation is no property to read
+    test.warning(
+        "expected to fail: the password progress indicator is not checked"
+        " (verification points are Squish-only)"
+    )
 
 
 @When('the user opens the sharing dialog of "|any|" using the client-UI')
