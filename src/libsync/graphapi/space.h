@@ -21,7 +21,7 @@
 #include <OAIDrive.h>
 
 #include <QIcon>
-#include <QtQmlIntegration>
+#include <QtQmlIntegration/QtQmlIntegration>
 
 namespace OCC {
 namespace GraphApi {
