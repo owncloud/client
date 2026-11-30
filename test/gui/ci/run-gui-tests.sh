@@ -84,7 +84,9 @@ run_cutecumber() {
 
 if [[ "${1:-}" == --in-session ]]; then
     # inside dbus-run-session: start the keyring on this bus, as the image's VNC session does
-    KEYRING_COMPONENTS=(--components=secrets)
+    # the tests unlock it again with the same components (SetupClientHelper.unlock_keyring)
+    export GUI_TEST_KEYRING_COMPONENTS=secrets
+    KEYRING_COMPONENTS=(--components="${GUI_TEST_KEYRING_COMPONENTS}")
     gnome-keyring-daemon --start "${KEYRING_COMPONENTS[@]}" >/dev/null
     run_cutecumber
 fi
