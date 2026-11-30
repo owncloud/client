@@ -119,8 +119,8 @@ if(WITH_GUI_TEST_PROBE)
         if(WITH_GUI_TEST_PROBE_IN_RELEASE)
             message(WARNING "WITH_GUI_TEST_PROBE in ${_probe_build}; never ship this client")
         else()
-            message(FATAL_ERROR "WITH_GUI_TEST_PROBE is for Debug builds only and must not be shipped, not for ${_probe_build}; "
-                "use CMAKE_BUILD_TYPE=Debug, or set WITH_GUI_TEST_PROBE_IN_RELEASE=ON if you really need it")
+            message(FATAL_ERROR "WITH_GUI_TEST_PROBE is for Debug builds only and must not be shipped; this is ${_probe_build}. "
+                "Use CMAKE_BUILD_TYPE=Debug, or set WITH_GUI_TEST_PROBE_IN_RELEASE=ON if you really need it")
         endif()
     endif()
 endif()
