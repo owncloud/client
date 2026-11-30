@@ -78,7 +78,6 @@
  * -------------------
  *
  * - Adler32 (requires zlib)
- * - MD5
  * - SHA1
  * - SHA256
  * - SHA3-256 (requires Qt 5.9)
