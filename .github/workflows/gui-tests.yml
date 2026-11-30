@@ -341,7 +341,8 @@ jobs:
             cd /var/www/html
             # Install oauth2
             if [ ! -d apps/oauth2 ]; then
-              git clone --depth 1 https://github.com/owncloud/oauth2.git apps/oauth2
+              # release-0.6 is the line for ownCloud 10 and PHP 7.4; master needs PHP 8.2 since August 2026
+              git clone --depth 1 --branch v0.6.3 https://github.com/owncloud/oauth2.git apps/oauth2
             fi
             cd apps/oauth2 &&
             make dist
