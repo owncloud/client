@@ -143,6 +143,9 @@ def unlock_keyring() -> bool | None:
 
     password = os.getenv('VNC_PW')
     command = f'echo -n "{password}" | gnome-keyring-daemon -r --unlock'
+    # replace the daemon with one of the same components, where the CI script started it
+    if components := os.getenv('GUI_TEST_KEYRING_COMPONENTS'):
+        command += f' --components={components}'
     stdout, stderr, returncode = run_sys_command(command, True)
 
     output = ''
