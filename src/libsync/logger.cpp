@@ -144,7 +144,7 @@ void Logger::open(const QString &name)
     }
     _logstream.reset(new QTextStream(&_logFile));
     _logstream->setEncoding(QStringConverter::Utf8);
-    (*_logstream) << Theme::instance()->aboutVersions(Theme::VersionFormat::OneLiner) << " " << qApp->applicationName() << Qt::endl;
+    (*_logstream) << Theme::instance()->aboutVersions(Theme::VersionFormat::OneLiner) << " " << QCoreApplication::applicationName() << Qt::endl;
 }
 
 void Logger::close()
@@ -240,7 +240,7 @@ void Logger::setLogRules(const QSet<QString> &rules)
 
 void Logger::dumpCrashLog()
 {
-    QFile logFile(QStringLiteral("%1/%2-crash.log").arg(QDir::tempPath(), qApp->applicationName()));
+    QFile logFile(QStringLiteral("%1/%2-crash.log").arg(QDir::tempPath(), QCoreApplication::applicationName()));
     if (logFile.open(QFile::WriteOnly)) {
         QTextStream out(&logFile);
         out.setEncoding(QStringConverter::Utf8);
@@ -282,7 +282,7 @@ void Logger::rotateLog()
         }
 
         // Tentative new log name, will be adjusted if one like this already exists
-        const QString logName = dir.filePath(QStringLiteral("%1.log").arg(qApp->applicationName()));
+        const QString logName = dir.filePath(QStringLiteral("%1.log").arg(QCoreApplication::applicationName()));
         QString previousLog;
 
         if (_logFile.isOpen()) {
@@ -292,7 +292,7 @@ void Logger::rotateLog()
         const auto info = QFileInfo(logName);
         if (info.exists(logName) && info.size() != 0) {
             previousLog =
-                dir.filePath(QStringLiteral("%1-%2.log").arg(qApp->applicationName(), info.birthTime().toString(QStringLiteral("MMdd_hh.mm.ss.zzz"))));
+                dir.filePath(QStringLiteral("%1-%2.log").arg(QCoreApplication::applicationName(), info.birthTime().toString(QStringLiteral("MMdd_hh.mm.ss.zzz"))));
             if (!QFile(logName).rename(previousLog)) {
                 std::cerr << "Failed to rename: " << qPrintable(logName) << " to " << qPrintable(previousLog) << std::endl;
             }
@@ -316,7 +316,7 @@ void Logger::rotateLog()
 
             // Expire old log files and deal with conflicts
             {
-                auto oldLogFiles = dir.entryList(QStringList(QStringLiteral("*%1-*.log.gz").arg(qApp->applicationName())), QDir::Files, QDir::Name);
+                auto oldLogFiles = dir.entryList(QStringList(QStringLiteral("*%1-*.log.gz").arg(QCoreApplication::applicationName())), QDir::Files, QDir::Name);
 
                 // keeping the last maxLogFiles files in total (need to subtract one from maxLogFiles to ensure the limit)
                 std::sort(oldLogFiles.begin(), oldLogFiles.end(), std::greater<QString>());

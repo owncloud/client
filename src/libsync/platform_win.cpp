@@ -89,7 +89,8 @@ void WinPlatform::startShutdownWatcher()
 
     // ensure to initialise the icon in the main thread
     HICON icon = {};
-    if (qobject_cast<QGuiApplication *>(qApp)) {
+    // not qApp: with QApplication included, that static_casts a QCoreApplication to QApplication
+    if (qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         icon = Theme::instance()->applicationIcon().pixmap(64, 64).toImage().toHICON();
     }
     watchWMCtx.watcherThread = new std::thread([icon] {
@@ -104,7 +105,7 @@ void WinPlatform::startShutdownWatcher()
                 return 1;
             } else if (msg == WM_ENDSESSION) {
                 qCDebug(lcPlatform) << "Received WM_ENDSESSION quitting";
-                QMetaObject::invokeMethod(qApp, &QApplication::quit);
+                QMetaObject::invokeMethod(QCoreApplication::instance(), &QCoreApplication::quit);
                 auto start = steady_clock::now();
                 if (lParam == ENDSESSION_LOGOFF) {
                     // block the windows shutdown until we are done
