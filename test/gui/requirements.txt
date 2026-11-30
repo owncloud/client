@@ -6,5 +6,5 @@ pylint==3.2.*; python_version >= "3.10"
 pywin32==305; sys_platform == 'win32' and python_version >= "3.10"
 pytest-playwright==0.7.0; python_version >= "3.10"
 playwright==1.62.0; python_version >= "3.10"
-# v0.1.1
-cutecumber @ git+https://github.com/owncloud/cutecumber.git@d98599d106689b5ccbad38112da8eb56b0203d4a#subdirectory=harness ; python_version >= "3.10"
+# v0.1.2
+cutecumber @ git+https://github.com/owncloud/cutecumber.git@7427fefc0a00faea929c5090da7936ad54b10c14#subdirectory=harness ; python_version >= "3.10"
