@@ -113,8 +113,7 @@ class SharingDialog:
 
         SharingDialog.search_collaborator(receiver)
 
-        # the item's text as shown: Squish needed "_" and "." escaped with "\\", CuteCumber
-        # matches the text as it is
+        # the suggestion's text as shown, special characters included
         squish.mouseClick(
             squish.waitForObjectItem(
                 SharingDialog.SUGGESTED_COLLABORATOR,
