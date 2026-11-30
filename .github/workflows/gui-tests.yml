@@ -3,7 +3,7 @@ name: GUI Tests
 on:
   pull_request:
   push:
-    branches: [ master ]
+    branches: [ "6" ]
     tags: [ "*" ]
   schedule:
     - cron: "0 0 * * *"
@@ -14,7 +14,7 @@ env:
 permissions:
   contents: read
 
-# a new push to a pull request cancels that pull request's running GUI tests; every other run (master,
+# a new push to a pull request cancels that pull request's running GUI tests; every other run ("6",
 # tags, the nightly run) gets a group of its own, so none of them waits for or cancels another
 concurrency:
   group: gui-tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
@@ -49,7 +49,7 @@ jobs:
           npm install -g ${{ env.NPM_GHERLINT }}
           make -C test/gui gherkin-lint
 
-  gui-tests:
+  gui-tests-ocis:
     runs-on: ubuntu-latest
     container:
       image: owncloudci/squish:fedora-42-8.1.0-qt68x-linux64
@@ -154,7 +154,7 @@ jobs:
             --reportgen html,test/gui/guiReportUpload
             --aut-log-dir /__w/client/client/test/gui/guiReportUpload/client-logs
             --envvar QT_LOGGING_RULES=sync.httplogger=true;gui.socketapi=false
-            --tags ~@skip --tags ~@skipOnLinux
+            --tags ~@skip --tags ~@skipOnLinux --tags ~@skipOnOCIS
             ${{ 
               !contains(github.event.pull_request.title, 'full-ci') 
               && '--abortOnFail' || '' 
@@ -183,7 +183,7 @@ jobs:
         if: ${{ always() && steps.run_gui_test.outcome != 'skipped' && steps.run_gui_test.outcome != 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: gui-client-logs-${{ github.run_number }}
+          name: gui-client-logs-ocis-${{ github.run_number }}
           path: test/gui/guiReportUpload/client-logs
           if-no-files-found: warn
           retention-days: 7
@@ -192,7 +192,288 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: gui-server-logs-${{ github.run_number }}
+          name: gui-server-logs-ocis-${{ github.run_number }}
           path: /ocis-logs
           if-no-files-found: warn
           retention-days: 7
+
+  gui-tests-oc10:
+    runs-on: ubuntu-latest
+    container:
+      image: owncloudci/squish:fedora-42-8.1.0-qt68x-linux64
+      env:
+        PLAYWRIGHT_BROWSERS_PATH: /__w/client/client/test/gui/.playwright
+        GITHUB_REPO: ${{ github.repository }}
+        GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        DOCKER_HOST: tcp://docker:2375
+
+    services:
+      docker:
+        image: docker:27-dind
+        env:
+          DOCKER_TLS_CERTDIR: ""
+        options: --privileged
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Docker
+        run: |
+          set -euo pipefail
+          DOCKER_VERSION=27.5.1
+          curl -fsSL "https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKER_VERSION}.tgz" -o /tmp/docker.tgz
+          tar -xzf /tmp/docker.tgz -C /tmp
+          mkdir -p "$HOME/.local/bin"
+          cp /tmp/docker/docker "$HOME/.local/bin/docker"
+          chmod +x "$HOME/.local/bin/docker"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/docker" --version
+
+      - name: Check docker
+        run: |
+          i=1
+          while [ "$i" -le 15 ]; do
+            if docker info > /dev/null 2>&1; then
+              docker version
+              exit 0
+            fi
+            echo "Waiting for Docker daemon... ($i/30)"
+            sleep 2
+            i=$((i + 1))
+          done
+          echo "Docker daemon did not become ready"
+          exit 1
+
+      - name: Start MySQL in dind
+        run: |
+          docker network create oc10net
+          docker run -d \
+            --name mysql \
+            --network oc10net \
+            -e MYSQL_USER=owncloud \
+            -e MYSQL_PASSWORD=owncloud \
+            -e MYSQL_DATABASE=owncloud \
+            -e MYSQL_ROOT_PASSWORD=owncloud \
+            mysql:8.0
+
+      - name: Wait for MySQL in dind
+        run: |
+          i=1
+          while [ "$i" -le 15 ]; do
+            if docker exec mysql mysqladmin ping -h 127.0.0.1 -u root -powncloud --silent > /dev/null 2>&1; then
+              echo "MySQL is up"
+              exit 0
+            fi
+            echo "Waiting for MySQL... ($i/60)"
+            sleep 2
+            i=$((i + 1))
+          done
+          echo "MySQL did not become ready"
+          docker logs mysql || true
+          exit 1
+
+      - name: Build client
+        run: |
+          mkdir -p build
+          cd build
+          cmake -G"Ninja" -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=OFF -DWITH_GUI_TEST_PROBE=ON -S ..
+          ninja
+
+      - name: Install Python modules
+        run: |
+          export PATH=$PATH:/github/home/.local/bin
+          make -C test/gui install
+          python3.10 -m pip list -v
+
+      - name: Install ownCloud core
+        run: >
+          docker run --rm
+          --network oc10net
+          -v /__w/client/client/server:/var/www/html
+          -e PLUGIN_VERSION=latest
+          -e PLUGIN_CORE_PATH=/var/www/html
+          -e PLUGIN_DB_TYPE=mysql
+          -e PLUGIN_DB_NAME=owncloud
+          -e PLUGIN_DB_HOST=mysql
+          -e PLUGIN_DB_USERNAME=owncloud
+          -e PLUGIN_DB_PASSWORD=owncloud
+          owncloudci/core
+
+      - name: Start ownCloud service
+        run: >
+          docker run -d
+          --name owncloud
+          --network oc10net
+          -p 80:80
+          -p 443:443
+          -v /__w/client/client/server:/var/www/html
+          -e APACHE_WEBROOT=/var/www/html
+          -e APACHE_CONFIG_TEMPLATE=ssl
+          -e APACHE_SSL_CERT_CN=owncloud
+          -e APACHE_SSL_CERT=/tmp/server.crt
+          -e APACHE_SSL_KEY=/tmp/server.key
+          -e APACHE_LOGGING_PATH=/dev/null
+          owncloudci/php:7.4-ubuntu22.04
+          bash -c "
+            cat /etc/apache2/templates/base >> /etc/apache2/templates/ssl &&
+            /usr/local/bin/apachectl -e debug -D FOREGROUND
+          "
+
+      - name: Setup server and app
+        run: |
+          docker exec owncloud bash -c '
+            cd /var/www/html &&
+            php occ a:e testing &&
+            php occ config:system:set trusted_domains 1 --value=owncloud &&
+            php occ config:system:set trusted_domains 2 --value=docker &&
+            php occ log:manage --level 2 &&
+            php occ config:list &&
+            php occ config:system:set skeletondirectory --value=/var/www/html/apps/testing/data/tinySkeleton &&
+            php occ config:system:set sharing.federation.allowHttpFallback --value=true --type=bool
+          '
+
+      - name: Install extra apps (oauth2 and activity)
+        run: |
+          docker exec owncloud bash -c "
+            cd /var/www/html
+            # Install oauth2
+            if [ ! -d apps/oauth2 ]; then
+              git clone --depth 1 https://github.com/owncloud/oauth2.git apps/oauth2
+            fi
+            cd apps/oauth2 &&
+            make dist
+            cd /var/www/html
+
+            # Install activity
+            if [ ! -d apps/activity ]; then
+              git clone --depth 1 --branch v2.7.3 https://github.com/owncloud/activity.git apps/activity
+            fi
+            cd apps/activity &&
+            make dist
+            cd /var/www/html
+            php occ a:e activity
+          "
+
+      - name: Fix permissions
+        run: docker exec owncloud bash -c "chown -R www-data:www-data /var/www/html"
+
+      - name: Wait for ownCloud
+        run: |
+          echo "Waiting for ownCloud..."
+          for i in {1..30}; do
+            if docker exec owncloud curl -kfsSL https://localhost/ > /dev/null 2>&1; then
+              echo "ownCloud is up ✅"
+              break
+            fi
+            echo "  Retrying in 5s... ($i/30)"
+            sleep 5
+            if [ "$i" -eq 30 ]; then
+              echo "❌ ownCloud failed to start"
+              docker logs owncloud
+              exit 1
+            fi
+          done
+
+      - name: Create GUI test report directory
+        run: |
+          mkdir test/gui/guiReportUpload/screenshots -p
+          chmod 777 test/gui -R
+
+      - name: Run GUI tests
+        id: run_gui_test
+        env:
+          GUI_TEST_REPORT_DIR: /__w/client/client/test/gui/guiReportUpload
+          CLIENT_REPO: .
+          BACKEND_HOST: http://docker/
+          SECURE_BACKEND_HOST: https://docker/
+          OCIS: false
+          AUT_NAME: owncloud
+          AUT_DIR: /__w/client/client/build/bin
+          GUI_TEST_PARAMETERS: >
+            --testsuite test/gui
+            --reportgen html,test/gui/guiReportUpload
+            --aut-log-dir /__w/client/client/test/gui/guiReportUpload/client-logs
+            --envvar QT_LOGGING_RULES=sync.httplogger=true;gui.socketapi=false
+            --tags ~@skip
+            --tags ~@skipOnLinux
+            --tags ~@skipOnOC10
+            ${{ 
+              !contains(github.event.pull_request.title, 'full-ci') 
+              && '--abortOnFail' || '' 
+            }}
+          # absolute: CuteCumber runs each test case in its own directory
+          STACKTRACE_FILE: /__w/client/client/test/gui/guiReportUpload/stacktrace.log
+          OWNCLOUD_CORE_DUMP: 1
+          RECORD_VIDEO_ON_FAILURE: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+          COREPACK_ENABLE_STRICT: 0
+          HOME: /home/headless
+          # where a user install by pip in the steps above went (HOME was /github/home there)
+          PYTHONUSERBASE: /github/home/.local
+        run: bash test/gui/ci/run-gui-tests.sh
+
+      - name: Upload GUI test result
+        if: ${{ failure() && steps.run_gui_test.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gui-report-oc10-${{ github.run_number }}
+          path: test/gui/guiReportUpload
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload client logs
+        # on failure the report artifact already holds client-logs/, next to the HTML that links them
+        if: ${{ always() && steps.run_gui_test.outcome != 'skipped' && steps.run_gui_test.outcome != 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gui-client-logs-oc10-${{ github.run_number }}
+          path: test/gui/guiReportUpload/client-logs
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Collect server logs
+        if: ${{ always() }}
+        run: |
+          mkdir -p oc10-logs
+          docker exec owncloud cat /var/www/html/data/owncloud.log > oc10-logs/owncloud.log || true
+          docker logs owncloud > oc10-logs/container.log 2>&1 || true
+
+      - name: Upload server logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gui-server-logs-oc10-${{ github.run_number }}
+          path: oc10-logs
+          if-no-files-found: warn
+          retention-days: 7
+
+  gui-tests:
+    if: ${{ always() }}
+    needs:
+      - gui-tests-ocis
+      - gui-tests-oc10
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check GUI test results
+        run: |
+          echo "gui-tests-ocis result: ${{ needs.gui-tests-ocis.result }}"
+          echo "gui-tests-oc10 result: ${{ needs.gui-tests-oc10.result }}"
+
+          failed_jobs=""
+
+          if [ "${{ needs.gui-tests-ocis.result }}" != "success" ]; then
+            failed_jobs="${failed_jobs} gui-tests-ocis=${{ needs.gui-tests-ocis.result }}"
+          fi
+
+          if [ "${{ needs.gui-tests-oc10.result }}" != "success" ]; then
+            failed_jobs="${failed_jobs} gui-tests-oc10=${{ needs.gui-tests-oc10.result }}"
+          fi
+
+          if [ -n "$failed_jobs" ]; then
+            echo "GUI test(s) failed:${failed_jobs}"
+            exit 1
+          fi
+
+          echo "All GUI tests passed"
