@@ -111,10 +111,15 @@ if(WITH_GUI_TEST_PROBE)
         # the configuration is chosen at build time: src/gui links the probe into Debug only
         message(STATUS "WITH_GUI_TEST_PROBE: the probe is linked into the Debug configuration only")
     elseif(NOT _build_type STREQUAL "DEBUG")
-        if(WITH_GUI_TEST_PROBE_IN_RELEASE)
-            message(WARNING "WITH_GUI_TEST_PROBE in a '${CMAKE_BUILD_TYPE}' build; never ship this client")
+        if(CMAKE_BUILD_TYPE)
+            set(_probe_build "a '${CMAKE_BUILD_TYPE}' build")
         else()
-            message(FATAL_ERROR "WITH_GUI_TEST_PROBE is for Debug builds only and must not be shipped; "
+            set(_probe_build "a build without CMAKE_BUILD_TYPE")
+        endif()
+        if(WITH_GUI_TEST_PROBE_IN_RELEASE)
+            message(WARNING "WITH_GUI_TEST_PROBE in ${_probe_build}; never ship this client")
+        else()
+            message(FATAL_ERROR "WITH_GUI_TEST_PROBE is for Debug builds only and must not be shipped, not for ${_probe_build}; "
                 "use CMAKE_BUILD_TYPE=Debug, or set WITH_GUI_TEST_PROBE_IN_RELEASE=ON if you really need it")
         endif()
     endif()
