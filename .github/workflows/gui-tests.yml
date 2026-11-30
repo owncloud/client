@@ -240,7 +240,7 @@ jobs:
               docker version
               exit 0
             fi
-            echo "Waiting for Docker daemon... ($i/30)"
+            echo "Waiting for Docker daemon... ($i/15)"
             sleep 2
             i=$((i + 1))
           done
@@ -267,7 +267,7 @@ jobs:
               echo "MySQL is up"
               exit 0
             fi
-            echo "Waiting for MySQL... ($i/60)"
+            echo "Waiting for MySQL... ($i/15)"
             sleep 2
             i=$((i + 1))
           done
@@ -400,9 +400,10 @@ jobs:
             --tags ~@skip
             --tags ~@skipOnLinux
             --tags ~@skipOnOC10
-            ${{ 
-              !contains(github.event.pull_request.title, 'full-ci') 
-              && '--abortOnFail' || '' 
+            ${{
+              github.event_name == 'pull_request'
+              && !contains(github.event.pull_request.title, 'full-ci')
+              && '--abortOnFail' || ''
             }}
           # absolute: CuteCumber runs each test case in its own directory
           STACKTRACE_FILE: /__w/client/client/test/gui/guiReportUpload/stacktrace.log
