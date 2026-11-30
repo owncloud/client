@@ -285,6 +285,52 @@ private Q_SLOTS:
         QVERIFY(folderman->checkPathValidity(dirPath + QStringLiteral("/OurSpacesSyncRoot/OurSpacesFolder"), FolderMan::NewFolderType::SpacesFolder, ourUuid)
                 .isNull());
     }
+
+    // A folder removed before its virtual files plugin was started must not start it any more
+    void testRemoveFolderBeforeVfsStarted()
+    {
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir dir2(dir.path());
+        QVERIFY(dir2.mkpath(QStringLiteral("ownCloud")));
+
+        auto accountState = createDummyAccount();
+        FolderMan *folderman = TestUtils::folderMan();
+        QPointer<Folder> folder = folderman->addFolder(
+            accountState.get(), TestUtils::createDummyFolderDefinition(accountState->account(), dir2.canonicalPath() + QStringLiteral("/ownCloud")));
+        QVERIFY(folder);
+        // the folder queues the start of its vfs, which the event loop hasn't run yet
+        QSignalSpy vfsStarted(&folder->vfs(), &Vfs::started);
+
+        // as when the user removes the folder sync; the account stays
+        folderman->removeFolderFromGui(folder);
+        QTRY_VERIFY(folder.isNull());
+        QCOMPARE(vfsStarted.count(), 0);
+    }
+
+    // Nor may a late started() of its virtual files plugin, as an async setup can send, make a removed folder ready again
+    void testRemoveFolderIgnoresLateVfsStart()
+    {
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir dir2(dir.path());
+        QVERIFY(dir2.mkpath(QStringLiteral("ownCloud")));
+
+        auto accountState = createDummyAccount();
+        FolderMan *folderman = TestUtils::folderMan();
+        QPointer<Folder> folder = folderman->addFolder(
+            accountState.get(), TestUtils::createDummyFolderDefinition(accountState->account(), dir2.canonicalPath() + QStringLiteral("/ownCloud")));
+        QVERIFY(folder);
+        QTRY_VERIFY(folder->isReady());
+
+        folderman->removeFolderFromGui(folder);
+        // the folder itself is only deleted later
+        QVERIFY(folder);
+        QVERIFY(!folder->isReady());
+        Q_EMIT folder->vfs().started();
+        QVERIFY(!folder->isReady());
+        QTRY_VERIFY(folder.isNull());
+    }
 };
 
 QTEST_GUILESS_MAIN(TestFolderMan)
