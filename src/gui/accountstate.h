@@ -24,6 +24,7 @@
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QPointer>
+#include <QtQmlIntegration/QtQmlIntegration>
 #include <memory>
 
 class QDialog;
