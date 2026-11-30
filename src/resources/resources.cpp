@@ -48,7 +48,7 @@ struct IconCache
         // asks for the icon again.
         // I think at some point we should have a colorManager that orchestrates these updates relative
         // to system color changes. The responsibility does not belong in resources!
-        QObject::connect(qGuiApp->styleHints(), &QStyleHints::colorSchemeChanged, [this]() { _cache.clear(); });
+        QObject::connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, [this]() { _cache.clear(); });
     }
     QMap<QString, QIcon> _cache;
 };
