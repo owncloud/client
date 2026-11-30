@@ -178,7 +178,7 @@ if(WITH_GUI_TEST_PROBE)
     include(FetchContent)
     FetchContent_Declare(cutecumber
         GIT_REPOSITORY https://github.com/owncloud/cutecumber.git
-        GIT_TAG d14e87d19dc39ea7489c8d8f6cf73fac0689e613 # v0.1.0
+        GIT_TAG d98599d106689b5ccbad38112da8eb56b0203d4a # v0.1.1
         SOURCE_SUBDIR probe
     )
     FetchContent_MakeAvailable(cutecumber)
