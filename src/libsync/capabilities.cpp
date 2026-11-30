@@ -79,7 +79,10 @@ QList<CheckSums::Algorithm> Capabilities::supportedChecksumTypes() const
     QList<CheckSums::Algorithm> list;
     const auto &supportedTypes = _capabilities.value(QStringLiteral("checksums")).toMap().value(QStringLiteral("supportedTypes")).toList();
     for (const auto &t : supportedTypes) {
-        list.push_back(CheckSums::fromByteArray(t.toByteArray()));
+        CheckSums::Algorithm algo = CheckSums::fromByteArray(t.toByteArray());
+        if (algo != CheckSums::Algorithm::PARSE_ERROR) {
+            list.push_back(algo);
+        }
     }
     return list;
 }
@@ -91,18 +94,21 @@ CheckSums::Algorithm Capabilities::preferredUploadChecksumType() const
         return envType;
     }
     const auto val = _capabilities.value(QStringLiteral("checksums")).toMap().value(QStringLiteral("preferredUploadType"), QStringLiteral("SHA1")).toString().toUpper().toUtf8();
-    return CheckSums::fromByteArray(val);
+    CheckSums::Algorithm algo = CheckSums::fromByteArray(val);
+    if (algo != CheckSums::Algorithm::PARSE_ERROR)
+        return algo;
+
+    QList<CheckSums::Algorithm> allSupported = supportedChecksumTypes();
+    if (!allSupported.isEmpty())
+        return allSupported.first();
+
+    // The content checksum is always computed locally, so fall back to a type we support
+    return CheckSums::Algorithm::SHA1;
 }
 
 CheckSums::Algorithm Capabilities::uploadChecksumType() const
 {
-    auto preferred = preferredUploadChecksumType();
-    if (preferred != CheckSums::Algorithm::PARSE_ERROR)
-        return preferred;
-    QList<CheckSums::Algorithm> supported = supportedChecksumTypes();
-    if (!supported.isEmpty())
-        return supported.first();
-    return CheckSums::Algorithm::PARSE_ERROR;
+    return preferredUploadChecksumType();
 }
 
 const Status &Capabilities::status() const
