@@ -164,8 +164,8 @@ def step(context):
     # publicLinkPasswordProgressIndicatorInvisible) and expected it to fail; CuteCumber
     # has no verification points, and the indicator's animation is no property to read
     test.warning(
-        "expected to fail: the password progress indicator is not checked"
-        " (verification points are Squish-only)"
+        'expected to fail: the password progress indicator is not checked'
+        ' (verification points are Squish-only)'
     )
 
 
