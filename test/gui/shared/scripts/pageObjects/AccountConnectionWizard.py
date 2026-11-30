@@ -18,7 +18,7 @@ class AccountConnectionWizard:
     SERVER_ADDRESS_BOX = {
         "container": names.setupWizardWindow_contentWidget_QStackedWidget,
         "name": "urlLineEdit",
-        "type": "QLineEdit",
+        "type": "OCC::PostfixLineEdit",
         "visible": 1,
     }
     NEXT_BUTTON = {
