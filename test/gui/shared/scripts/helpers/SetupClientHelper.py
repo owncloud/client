@@ -1,4 +1,5 @@
 import os
+import shlex
 import subprocess
 from urllib.parse import urlparse
 from os import makedirs
@@ -154,7 +155,7 @@ def unlock_keyring() -> bool | None:
     command = f'echo -n "{password}" | gnome-keyring-daemon -r --unlock'
     # replace the daemon with one of the same components, where the CI script started it
     if components := os.getenv('GUI_TEST_KEYRING_COMPONENTS'):
-        command += f' --components={components}'
+        command += f' --components={shlex.quote(components)}'
     stdout, stderr, returncode = run_sys_command(command, True)
 
     output = ''
