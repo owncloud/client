@@ -365,11 +365,11 @@ void PropagateDownloadFile::start()
         return true;
     };
 
-    if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT && _item->_size == _item->_previousSize && !_item->_checksumHeader.isEmpty()
+    const auto checksumHeader = ChecksumHeader::parseChecksumHeader(_item->_checksumHeader);
+    if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT && _item->_size == _item->_previousSize && checksumHeader.isValid()
         && (csync_is_collision_safe_hash(_item->_checksumHeader) || _item->_modtime == _item->_previousModtime)) {
         qCDebug(lcPropagateDownload) << _item->_file << "may not need download, computing checksum";
         auto computeChecksum = new ComputeChecksum(this);
-        const auto checksumHeader = ChecksumHeader::parseChecksumHeader(_item->_checksumHeader);
         computeChecksum->setChecksumType(checksumHeader.type());
         connect(computeChecksum, &ComputeChecksum::done,
             this, &PropagateDownloadFile::conflictChecksumComputed);
@@ -737,11 +737,11 @@ void PropagateDownloadFile::transmissionChecksumValidated(CheckSums::Algorithm c
 {
     const CheckSums::Algorithm theContentChecksumType = propagator()->account()->capabilities().preferredUploadChecksumType();
 
-    // Reuse transmission checksum as content checksum.
+    // Reuse transmission checksum as content checksum if it has the preferred type.
     //
-    // We could do this more aggressively and accept both MD5 and SHA1
+    // We could do this more aggressively and accept multiple checksums
     // instead of insisting on the exactly correct checksum type.
-    if (theContentChecksumType == checksumType || theContentChecksumType != CheckSums::Algorithm::PARSE_ERROR) {
+    if (theContentChecksumType == checksumType) {
         return contentChecksumComputed(checksumType, checksum);
     }
 
