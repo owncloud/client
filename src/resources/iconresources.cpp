@@ -42,7 +42,7 @@ QString IconResources::brandedRootPath()
 
 bool IconResources::isUsingDarkTheme()
 {
-    return qGuiApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark;
+    return QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
 }
 
 QString IconResources::pathForTheme(const QString &iconTheme, bool branded)
@@ -247,7 +247,7 @@ QIcon IconResources::buildAvatar(const QString &initials, QUuid accountUid)
         // in the app outside of the account wizard - I think using the same gray we do for other icons is harmonious, at least
         QColor badgeColor = isUsingDarkTheme() ? "#ADACAB" : "#435671";
 
-        QPalette pal = qGuiApp->palette();
+        QPalette pal = QGuiApplication::palette();
         // I really don't think this needs to be larger than 64x64 ever...let's see how it goes
         QPixmap pix(64, 64);
         pix.fill(Qt::transparent);
