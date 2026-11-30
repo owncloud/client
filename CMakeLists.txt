@@ -111,7 +111,7 @@ if(WITH_GUI_TEST_PROBE)
         # the configuration is chosen at build time: src/gui links the probe into Debug only
         message(STATUS "WITH_GUI_TEST_PROBE: the probe is linked into the Debug configuration only")
     elseif(NOT _build_type STREQUAL "DEBUG")
-        if(CMAKE_BUILD_TYPE)
+        if(NOT CMAKE_BUILD_TYPE STREQUAL "")
             set(_probe_build "a '${CMAKE_BUILD_TYPE}' build")
         else()
             set(_probe_build "a build without CMAKE_BUILD_TYPE")
