@@ -57,11 +57,13 @@ keyring_locked() {
 # replacing the daemon restarts its registration on the bus, so give a running daemon 5 s to come up
 # and retry the unlock at most every 5 s
 LAST_UNLOCK=${SECONDS}
+# the components the replacing daemon starts with: those of the daemon it replaces, where we know them
+KEYRING_COMPONENTS=()
 keyring_unlocked() {
     [[ "$(keyring_locked)" == *false ]] && return 0
     if (( SECONDS - LAST_UNLOCK >= 5 )); then
         echo "[INFO] Waiting for the keyring to unlock..."
-        echo -n "${VNC_PW}" | gnome-keyring-daemon -r --unlock >/dev/null
+        echo -n "${VNC_PW}" | gnome-keyring-daemon -r --unlock "${KEYRING_COMPONENTS[@]}" >/dev/null
         LAST_UNLOCK=${SECONDS}
     fi
     return 1
@@ -82,7 +84,10 @@ run_cutecumber() {
 
 if [[ "${1:-}" == --in-session ]]; then
     # inside dbus-run-session: start the keyring on this bus, as the image's VNC session does
-    gnome-keyring-daemon --start --components=secrets >/dev/null
+    # the tests unlock it again with the same components (SetupClientHelper.unlock_keyring)
+    export GUI_TEST_KEYRING_COMPONENTS=secrets
+    KEYRING_COMPONENTS=(--components="${GUI_TEST_KEYRING_COMPONENTS}")
+    gnome-keyring-daemon --start "${KEYRING_COMPONENTS[@]}" >/dev/null
     run_cutecumber
 fi
 

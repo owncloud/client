@@ -155,9 +155,10 @@ jobs:
             --aut-log-dir /__w/client/client/test/gui/guiReportUpload/client-logs
             --envvar QT_LOGGING_RULES=sync.httplogger=true;gui.socketapi=false
             --tags ~@skip --tags ~@skipOnLinux
-            ${{ 
-              !contains(github.event.pull_request.title, 'full-ci') 
-              && '--abortOnFail' || '' 
+            ${{
+              github.event_name == 'pull_request'
+              && !contains(github.event.pull_request.title, 'full-ci')
+              && '--abortOnFail' || ''
             }}
           # absolute: CuteCumber runs each test case in its own directory
           STACKTRACE_FILE: /__w/client/client/test/gui/guiReportUpload/stacktrace.log

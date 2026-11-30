@@ -110,11 +110,16 @@ if(WITH_GUI_TEST_PROBE)
         # the configuration is chosen at build time: src/gui links the probe into Debug only
         message(STATUS "WITH_GUI_TEST_PROBE: the probe is linked into the Debug configuration only")
     elseif(NOT _build_type STREQUAL "DEBUG")
-        if(WITH_GUI_TEST_PROBE_IN_RELEASE)
-            message(WARNING "WITH_GUI_TEST_PROBE in a '${CMAKE_BUILD_TYPE}' build; never ship this client")
+        if(NOT CMAKE_BUILD_TYPE STREQUAL "")
+            set(_probe_build "a '${CMAKE_BUILD_TYPE}' build")
         else()
-            message(FATAL_ERROR "WITH_GUI_TEST_PROBE is for Debug builds only and must not be shipped; "
-                "use CMAKE_BUILD_TYPE=Debug, or set WITH_GUI_TEST_PROBE_IN_RELEASE=ON if you really need it")
+            set(_probe_build "a build without CMAKE_BUILD_TYPE")
+        endif()
+        if(WITH_GUI_TEST_PROBE_IN_RELEASE)
+            message(WARNING "WITH_GUI_TEST_PROBE in ${_probe_build}; never ship this client")
+        else()
+            message(FATAL_ERROR "WITH_GUI_TEST_PROBE is for Debug builds only and must not be shipped; this is ${_probe_build}. "
+                "Use CMAKE_BUILD_TYPE=Debug, or set WITH_GUI_TEST_PROBE_IN_RELEASE=ON if you really need it")
         endif()
     endif()
 endif()
@@ -165,7 +170,7 @@ if(WITH_GUI_TEST_PROBE)
     include(FetchContent)
     FetchContent_Declare(cutecumber
         GIT_REPOSITORY https://github.com/owncloud/cutecumber.git
-        GIT_TAG d14e87d19dc39ea7489c8d8f6cf73fac0689e613 # v0.1.0
+        GIT_TAG 89b80139dc194f6d017d9191fed32cc5e3157206 # v0.1.4
         SOURCE_SUBDIR probe
     )
     FetchContent_MakeAvailable(cutecumber)
