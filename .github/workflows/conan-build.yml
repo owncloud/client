@@ -180,12 +180,17 @@ jobs:
           # conanrun.sh: the shared Qt, glib and libsecret from the Conan cache.
           source build/conanbuild.sh
           source build/conanrun.sh
-          ctest --preset conan-release --output-on-failure --timeout 900 || {
-            status=$?
-            # The sanitizer build's reports, written to files rather than to the tests' output.
-            [ -d "$RUNNER_TEMP/sanitizers" ] && tail -n +1 "$RUNNER_TEMP"/sanitizers/*
-            exit "$status"
-          }
+          status=0
+          ctest --preset conan-release --output-on-failure --timeout 900 || status=$?
+          # The sanitizer build writes its reports to files rather than to the tests' output. Any of them fails the
+          # step, also one of a child process such as test_helper whose test still passed.
+          reports=("$RUNNER_TEMP"/sanitizers/report.*)
+          if [ -e "${reports[0]}" ]; then
+            tail -n +1 "${reports[@]}"
+            echo "::error::The sanitizers reported errors, see above"
+            [ "$status" -ne 0 ] || status=1
+          fi
+          exit "$status"
       - name: QML format lint
         # Here rather than in format-lint.yml: qmlformat has to be the one of the Qt the client builds
         # against, which only conan-deps installs. Runs even if the build or the tests failed.
