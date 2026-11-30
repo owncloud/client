@@ -3,7 +3,7 @@ name: GUI Tests
 on:
   pull_request:
   push:
-    branches: [ master ]
+    branches: [ "7.2" ]
     tags: [ "*" ]
   schedule:
     - cron: "0 0 * * *"
@@ -14,7 +14,7 @@ env:
 permissions:
   contents: read
 
-# a new push to a pull request cancels that pull request's running GUI tests; every other run (master,
+# a new push to a pull request cancels that pull request's running GUI tests; every other run (7.2,
 # tags, the nightly run) gets a group of its own, so none of them waits for or cancels another
 concurrency:
   group: gui-tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
