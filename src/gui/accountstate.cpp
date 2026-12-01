@@ -677,12 +677,7 @@ void AccountState::setSettingUp(bool settingUp)
 }
 bool AccountState::readyForSync() const
 {
-    // this is highly questionable.
-    // first, this explains why the folders aren't ever syncing after refactoring the fetchServerSettings job. Folder::canSync calls this and
-    // that is checked when trying to enqueue the folder
-    // net is that because we can't cleanly get rid of the fetshServerSettingsJob (yet) this always returns false! or at least it does
-    // on first folder load.
-    return !_needsServerSettingsRefresh && isConnected();
+    return _account && _account->hasCapabilities() && isConnected();
 }
 
 } // namespace OCC
