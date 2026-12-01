@@ -767,7 +767,10 @@ void Folder::wipeForRemoval()
     // prevent interaction with the db etc
     _vfsIsReady = false;
 
-    _folderWatcher->disconnect();
+    // only registered once the vfs has started: not yet for a folder removed early, never for one whose vfs failed to start
+    if (_folderWatcher) {
+        _folderWatcher->disconnect();
+    }
 
     // Delete files that have been partially downloaded.
     slotDiscardDownloadProgress();

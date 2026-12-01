@@ -166,8 +166,9 @@ QString Theme::aboutVersions(Theme::VersionFormat format) const
     }
     QStringList sysInfo = {QStringLiteral("OS: %1-%2 (build arch: %3, CPU arch: %4)")
             .arg(QSysInfo::productType(), QSysInfo::kernelVersion(), QSysInfo::buildCpuArchitecture(), Utility::currentCpuArch())};
-    // may be called by both GUI and CLI, but we can display QPA only for the former
-    if (auto guiApp = qobject_cast<QGuiApplication *>(qApp)) {
+    // may be called by both GUI and CLI, but we can display QPA only for the former.
+    // Not qApp: with QGuiApplication included, that static_casts a QCoreApplication to QGuiApplication.
+    if (auto guiApp = qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         sysInfo << QStringLiteral("QPA: %1").arg(guiApp->platformName());
     }
 
