@@ -62,6 +62,8 @@ class OwncloudClientConan(ConanFile):
         # qtkeychain_<lang>.qm, which the client loads next to Qt's translations
         # (src/gui/main.cpp); without them qtkeychain's messages stay English.
         "qtkeychain/*:with_translations": True,
+        # The client links the sqlite3 library only; its shell is neither used nor shipped.
+        "sqlite3/*:build_executable": False,
     }
 
     def configure(self):
