@@ -113,16 +113,11 @@ class SharingDialog:
 
         SharingDialog.search_collaborator(receiver)
 
-        # collaborator name with special characters contains escape characters '\\'
-        # in the squish object
-        # Example:
-        # Actual collaborator name: Speci@l_Name-.+
-        # Collaborator name in object: Speci@l\\_Name-\\.+
-        escaped_receiver_name = receiver.replace("_", "\\_").replace(".", "\\.")
+        # the suggestion's text as shown, special characters included
         squish.mouseClick(
             squish.waitForObjectItem(
                 SharingDialog.SUGGESTED_COLLABORATOR,
-                escaped_receiver_name + suffix,
+                receiver + suffix,
             )
         )
 

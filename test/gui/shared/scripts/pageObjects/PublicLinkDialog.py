@@ -75,6 +75,14 @@ class PublicLinkDialog:
         "text": "Delete",
         "type": "QPushButton",
     }
+    # the properties of the selected share: enabled once the dialog has listed its shares and
+    # selected one (a new or an existing one)
+    SHARE_PROPERTIES = {
+        "container": names.qt_tabwidget_stackedwidget_OCC_ShareLinkWidget_OCC_ShareLinkWidget,
+        "name": "shareProperties",
+        "type": "QWidget",
+        "visible": 1,
+    }
     UPDATE_PASSWORD_BUTTON = {
         "container": names.qt_tabwidget_stackedwidget_OCC_ShareLinkWidget_OCC_ShareLinkWidget,
         "name": "pushButton_setPassword",
@@ -147,7 +155,15 @@ class PublicLinkDialog:
         squish.clickButton(squish.waitForObject(PublicLinkDialog.PASSWORD_CHECKBOX))
 
     @staticmethod
+    def wait_for_selected_share():
+        # the dialog lists its shares asynchronously; before it has selected one, its checkboxes
+        # are unchecked even for a share with a password or an expiry date, and toggling them
+        # then would turn those off once the share is shown
+        squish.waitForObject(PublicLinkDialog.SHARE_PROPERTIES)
+
+    @staticmethod
     def set_password(password):
+        PublicLinkDialog.wait_for_selected_share()
         if not squish.waitForObjectExists(PublicLinkDialog.PASSWORD_CHECKBOX).checked:
             PublicLinkDialog.toggle_password()
 
@@ -163,6 +179,7 @@ class PublicLinkDialog:
 
     @staticmethod
     def set_expiration_date(expire_date):
+        PublicLinkDialog.wait_for_selected_share()
         enabled = squish.waitForObjectExists(
             PublicLinkDialog.EXPIRYDATE_CHECKBOX
         ).checked
