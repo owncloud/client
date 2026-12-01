@@ -1,9 +1,9 @@
 name: Conan build
 
 # Builds the client against the locked Conan dependencies, which the GitLab dependency
-# builder publishes to ghcr.io (see .github/actions/conan-deps), and runs its tests. Runs on
-# every code change, next to the Craft build in main.yml, which it replaces later; Linux,
-# macOS arm64, macOS x86_64 and Windows x86_64 so far.
+# builder publishes to ghcr.io (see .github/actions/conan-deps), and runs its tests on Linux,
+# macOS arm64, macOS x86_64 and Windows x86_64. It replaced the Craft build (main.yml); the
+# release builds are made in GitLab.
 
 on:
   push:
@@ -14,10 +14,9 @@ on:
     paths-ignore:
       - '**.md'
       - changelog/**
+  # no paths filter on pull requests: the build jobs are required checks, and a required
+  # check that never reports would block a PR that changes only docs or the changelog
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - changelog/**
   workflow_dispatch:
 
 permissions:
