@@ -98,6 +98,35 @@ ConfigFile::ConfigFile()
     QSettings::setDefaultFormat(QSettings::IniFormat);
 }
 
+QString ConfigFile::configFile()
+{
+    return configPath() + Theme::instance()->configFileName();
+}
+
+QSettings ConfigFile::makeQSettings()
+{
+    return {configFile(), QSettings::IniFormat};
+}
+
+bool ConfigFile::exists()
+{
+    return QFileInfo::exists(configFile());
+}
+
+QString ConfigFile::configPath()
+{
+    if (_confDir.isEmpty()) {
+        // On Unix, use the AppConfigLocation for the settings, that's configurable with the XDG_CONFIG_HOME env variable.
+        // On Windows, use AppDataLocation, that's where the roaming data is and where we should store the config file
+        _confDir = QStandardPaths::writableLocation(Utility::isWindows() ? QStandardPaths::AppDataLocation : QStandardPaths::AppConfigLocation);
+    }
+    QString dir = _confDir;
+
+    if (!dir.endsWith(QLatin1Char('/')))
+        dir.append(QLatin1Char('/'));
+    return dir;
+}
+
 bool ConfigFile::setConfDir(const QString &value)
 {
     QString dirPath = value;
@@ -116,6 +145,45 @@ bool ConfigFile::setConfDir(const QString &value)
         return true;
     }
     return false;
+}
+
+QString ConfigFile::backup() const
+{
+    QString baseFile = configFile();
+    auto versionString = clientVersionWithBuildNumberString();
+    if (!versionString.isEmpty())
+        versionString.prepend(QLatin1Char('_'));
+    const QString backupFile =
+        QStringLiteral("%1.backup_%2%3").arg(baseFile, QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd_HHmmss")), versionString);
+
+    // If this exact file already exists it's most likely that a backup was
+    // already done. (two backup calls directly after each other, potentially
+    // even with source alterations in between!)
+    if (!QFile::exists(backupFile)) {
+        QFile f(baseFile);
+        f.copy(backupFile);
+    }
+    return backupFile;
+}
+
+QString ConfigFile::clientVersionWithBuildNumberString() const
+{
+    auto settings = makeQSettings();
+    return settings.value(clientVersionC(), QString()).toString();
+}
+
+void ConfigFile::setClientVersionWithBuildNumberString(const QString &version)
+{
+    auto settings = makeQSettings();
+    settings.setValue(clientVersionC(), version);
+}
+
+std::unique_ptr<QSettings> ConfigFile::settingsWithGroup(const QString &group)
+{
+    // this actually works by move magic
+    std::unique_ptr<QSettings> settings(new QSettings(makeQSettings()));
+    settings->beginGroup(group);
+    return settings;
 }
 
 bool ConfigFile::optionalDesktopNotifications() const
@@ -187,21 +255,8 @@ bool ConfigFile::restoreGeometryHeader(QHeaderView *header)
     return false;
 }
 
-QString ConfigFile::configPath()
-{
-    if (_confDir.isEmpty()) {
-        // On Unix, use the AppConfigLocation for the settings, that's configurable with the XDG_CONFIG_HOME env variable.
-        // On Windows, use AppDataLocation, that's where the roaming data is and where we should store the config file
-        _confDir = QStandardPaths::writableLocation(Utility::isWindows() ? QStandardPaths::AppDataLocation : QStandardPaths::AppConfigLocation);
-    }
-    QString dir = _confDir;
 
-    if (!dir.endsWith(QLatin1Char('/')))
-        dir.append(QLatin1Char('/'));
-    return dir;
-}
-
-QString ConfigFile::excludeFile(Scope scope) const
+QString ConfigFile::excludeFile(ExcludedFileScope scope) const
 {
 #ifdef Q_OS_WIN
     QNtfsPermissionCheckGuard ntfs_perm;
@@ -235,45 +290,6 @@ QString ConfigFile::excludeFileFromSystem()
     return ":/libsync/sync-exclude.lst";
 }
 
-QString ConfigFile::backup() const
-{
-    QString baseFile = configFile();
-    auto versionString = clientVersionWithBuildNumberString();
-    if (!versionString.isEmpty())
-        versionString.prepend(QLatin1Char('_'));
-    const QString backupFile =
-        QStringLiteral("%1.backup_%2%3")
-            .arg(baseFile, QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd_HHmmss")), versionString);
-
-    // If this exact file already exists it's most likely that a backup was
-    // already done. (two backup calls directly after each other, potentially
-    // even with source alterations in between!)
-    if (!QFile::exists(backupFile)) {
-        QFile f(baseFile);
-        f.copy(backupFile);
-    }
-    return backupFile;
-}
-
-QString ConfigFile::configFile()
-{
-    return configPath() + Theme::instance()->configFileName();
-}
-
-QSettings ConfigFile::makeQSettings()
-{
-    return { configFile(), QSettings::IniFormat };
-}
-
-bool ConfigFile::exists()
-{
-    return QFileInfo::exists(configFile());
-}
-
-QString ConfigFile::defaultConnection() const
-{
-    return Theme::instance()->appName();
-}
 
 QString ConfigFile::uiLanguage() const
 {
@@ -312,13 +328,6 @@ QVariant ConfigFile::getValue(const QString &param, const QString &group,
     return settings.value(param, defaultValue);
 }
 
-void ConfigFile::setValue(const QString &key, const QVariant &value)
-{
-    auto settings = makeQSettings();
-
-    settings.setValue(key, value);
-}
-
 int ConfigFile::proxyType() const
 {
     if (Theme::instance()->forceSystemNetworkProxy()) {
@@ -354,7 +363,8 @@ bool ConfigFile::pauseSyncWhenMetered() const
 
 void ConfigFile::setPauseSyncWhenMetered(bool isChecked)
 {
-    setValue(pauseSyncWhenMeteredC(), isChecked);
+    auto settings = makeQSettings();
+    settings.setValue(monoIconsC(), isChecked);
 }
 
 bool ConfigFile::monoIcons() const
@@ -374,37 +384,37 @@ void ConfigFile::setMonoIcons(bool useMonoIcons)
     settings.setValue(monoIconsC(), useMonoIcons);
 }
 
-bool ConfigFile::crashReporter() const
+bool ConfigFile::crashReporterEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(crashReporterC(), true).toBool();
 }
 
-void ConfigFile::setCrashReporter(bool enabled)
+void ConfigFile::setCrashReporterEnabled(bool enabled)
 {
     auto settings = makeQSettings();
     settings.setValue(crashReporterC(), enabled);
 }
 
-bool ConfigFile::automaticLogDir() const
+bool ConfigFile::loggingEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(automaticLogDirC(), false).toBool();
 }
 
-void ConfigFile::setAutomaticLogDir(bool enabled)
+void ConfigFile::setLoggingEnabled(bool enabled)
 {
     auto settings = makeQSettings();
     settings.setValue(automaticLogDirC(), enabled);
 }
 
-int ConfigFile::automaticDeleteOldLogs() const
+int ConfigFile::maxLogsToKeep() const
 {
     auto settings = makeQSettings();
     return settings.value(numberOfLogsToKeepC()).toInt();
 }
 
-void ConfigFile::setAutomaticDeleteOldLogs(int number)
+void ConfigFile::setMaxLogsToKeep(int number)
 {
     auto settings = makeQSettings();
     settings.setValue(numberOfLogsToKeepC(), number);
@@ -413,7 +423,7 @@ void ConfigFile::setAutomaticDeleteOldLogs(int number)
 void ConfigFile::configureHttpLogging(std::optional<bool> enable)
 {
     if (enable == std::nullopt) {
-        enable = logHttp();
+        enable = HttpLoggingEnabled();
     }
 
     auto settings = makeQSettings();
@@ -428,31 +438,12 @@ void ConfigFile::configureHttpLogging(std::optional<bool> enable)
     }
 }
 
-bool ConfigFile::logHttp() const
+bool ConfigFile::HttpLoggingEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(logHttpC(), false).toBool();
 }
 
-QString ConfigFile::clientVersionWithBuildNumberString() const
-{
-    auto settings = makeQSettings();
-    return settings.value(clientVersionC(), QString()).toString();
-}
-
-void ConfigFile::setClientVersionWithBuildNumberString(const QString &version)
-{
-    auto settings = makeQSettings();
-    settings.setValue(clientVersionC(), version);
-}
-
-std::unique_ptr<QSettings> ConfigFile::settingsWithGroup(const QString &group)
-{
-    // this actually works by move magic
-    std::unique_ptr<QSettings> settings(new QSettings(makeQSettings()));
-    settings->beginGroup(group);
-    return settings;
-}
 
 void ConfigFile::setupDefaultExcludeFilePaths(ExcludedFiles &excludedFiles)
 {

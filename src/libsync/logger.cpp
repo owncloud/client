@@ -65,7 +65,7 @@ Logger *Logger::instance()
 
 Logger::Logger(QObject *parent)
     : QObject(parent)
-    , _maxLogFiles(std::max(ConfigFile().automaticDeleteOldLogs(), minLogsToKeepC))
+    , _maxLogFiles(std::max(ConfigFile().maxLogsToKeep(), minLogsToKeepC))
 {
     qSetMessagePattern(loggerPattern());
     _crashLog.resize(crashLogSizeC);
@@ -175,7 +175,7 @@ void Logger::setLogFile(const QString &name)
 
 void Logger::setMaxLogFiles(int i)
 {
-    _maxLogFiles = std::max(i, std::max(ConfigFile().automaticDeleteOldLogs(), minLogsToKeepC));
+    _maxLogFiles = std::max(i, std::max(ConfigFile().maxLogsToKeep(), minLogsToKeepC));
 }
 
 void Logger::setLogDir(const QString &dir)
