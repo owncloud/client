@@ -2,8 +2,8 @@ name: Conan build
 
 # Builds the client against the locked Conan dependencies, which the GitLab dependency
 # builder publishes to ghcr.io (see .github/actions/conan-deps), and runs its tests on Linux,
-# macOS arm64, macOS x86_64 and Windows x86_64. It replaced the Craft build (main.yml); the
-# release builds are made in GitLab.
+# macOS arm64, macOS x86_64 and Windows x86_64. It replaced the Craft build; the release
+# builds are made in GitLab.
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
           - variant: '-asan'
             sanitizers: 'address;undefined'
     steps:
-      # GitHub's merge commit, as in main.yml, so a PR is tested with its base. Its fingerprint inputs
+      # GitHub's merge commit, so a PR is tested with its base. Its fingerprint inputs
       # (see conan/fingerprint.py) match the PR head's or the base's, which both have archives, unless
       # both changed any of them; then the PR needs a rebase and a new dependency build.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -152,8 +152,8 @@ jobs:
           SANITIZERS: ${{ matrix.sanitizers }}
         run: |
           # conanbuild.sh puts the locked cmake on PATH; the compiler is the runner's gcc 13,
-          # which conan/profiles/linux-x86_64 names. WITH_AUTO_UPDATER: Craft's Linux job builds
-          # and tests the updater too (enableAutoUpdater).
+          # which conan/profiles/linux-x86_64 names. WITH_AUTO_UPDATER: the updater is built and
+          # tested too.
           source build/conanbuild.sh
           sanitizer_args=()
           if [ -n "$SANITIZERS" ]; then
@@ -170,7 +170,7 @@ jobs:
         # Below the job's timeout, so that a hanging test run still gets its logs uploaded.
         timeout-minutes: 90
         run: |
-          # AppConfigTest writes the system config /etc/ownCloud/ownCloud.ini; Craft's job runs as root.
+          # AppConfigTest writes the system config /etc/ownCloud/ownCloud.ini, a root-owned path.
           sudo install -d -o "$(id -u)" -g "$(id -g)" /etc/ownCloud
           # No session bus (the runner has none): libsecret then fails at once, which
           # CredentialManagerTest expects while DBUS_SESSION_BUS_ADDRESS is unset. With a bus but
@@ -259,7 +259,7 @@ jobs:
         run: |
           # conanbuild.sh puts the locked cmake on PATH; the compiler is the Xcode selected above.
           # WITH_AUTO_UPDATER: builds the Sparkle updater (src/gui/updater), so the client is
-          # compiled and linked against the Conan Sparkle framework. Craft's macOS job leaves it off.
+          # compiled and linked against the Conan Sparkle framework.
           source build/conanbuild.sh
           cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON
           cmake --build --preset conan-release
@@ -302,7 +302,7 @@ jobs:
 
   windows:
     name: Build and test windows-x86_64
-    # As Craft's Windows job: VS 2022, whose MSVC 14.4x is the compiler.version=194 of
+    # VS 2022, whose MSVC 14.4x is the compiler.version=194 of
     # conan/profiles/windows-x86_64 (the packages were built with VS 2022 Build Tools 17.14).
     runs-on: windows-2022
     # The build takes about half an hour; a test that hangs (a dialog, a keychain prompt) must
@@ -359,7 +359,7 @@ jobs:
           # From here on, after the launchers: a failing cmake ends the step.
           $PSNativeCommandUseErrorActionPreference = $true
           # WITH_AUTO_UPDATER: as on Linux and macOS, so the Windows updater (ocupdater) is
-          # built and tested too; Craft's Windows job leaves it off.
+          # built and tested too.
           cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON
           cmake --build --preset conan-release
       - name: Test
@@ -371,7 +371,7 @@ jobs:
           . build/conanrun.ps1
           # From here on, after the launchers: failing tests end the step.
           $PSNativeCommandUseErrorActionPreference = $true
-          # -j1: one test at a time, as Craft runs them on Windows ([Compile]Jobs=1).
+          # -j1: one test at a time, as the Windows tests have always run.
           # --timeout: a hanging test fails after 15 minutes, well before the job's timeout,
           # so its log is still uploaded.
           ctest --preset conan-release --output-on-failure -j1 --timeout 900
@@ -431,7 +431,7 @@ jobs:
         run: |
           # conanbuild.sh puts the locked cmake on PATH; the compiler is the Xcode selected above.
           # WITH_AUTO_UPDATER: builds the Sparkle updater (src/gui/updater), so the client is
-          # compiled and linked against the Conan Sparkle framework. Craft's macOS job leaves it off.
+          # compiled and linked against the Conan Sparkle framework.
           source build/conanbuild.sh
           cmake --preset conan-release -DBUILD_TESTING=ON -DFORCE_ASSERTS=ON -DWITH_AUTO_UPDATER=ON
           cmake --build --preset conan-release

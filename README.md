@@ -1,6 +1,6 @@
 # ownCloud Desktop Client
 
-[![ownCloud CI](https://github.com/owncloud/client/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/owncloud/client/actions/workflows/main.yml?query=branch%3Amaster)
+[![Conan build](https://github.com/owncloud/client/actions/workflows/conan-build.yml/badge.svg?branch=7.2)](https://github.com/owncloud/client/actions/workflows/conan-build.yml?query=branch%3A7.2)
 
 ## Introduction
 
@@ -26,8 +26,8 @@ https://github.com/owncloud/client.
 This project uses CMake as build system. Please refer to the cmake documentation
 for general instructions on how to use CMake: https://cmake.org/documentation/.
 
-Further more as meta build system KDE Craft is used. Please refer to the KDE Craft
-documentation for instructions on how to use Craft: https://community.kde.org/Craft.
+The dependencies come from Conan 2: `conanfile.py`, the profiles in `conan/profiles`
+and the lock file `conan.lock`.
 
 For easy to use instructions on how to build the ownCloud Desktop Client please have 
 a look at https://github.com/owncloud/ownbuild.
