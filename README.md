@@ -1,6 +1,6 @@
 # ownCloud Desktop Client
 
-[![Build Status](https://drone.owncloud.com/api/badges/owncloud/client/status.svg)](https://drone.owncloud.com/owncloud/client) [![Build Status](https://github.com/owncloud/client/workflows/ownCloud%20CI/badge.svg)](https://github.com/owncloud/client/actions)
+[![Build Status](https://drone.owncloud.com/api/badges/owncloud/client/status.svg)](https://drone.owncloud.com/owncloud/client) [![Conan build](https://github.com/owncloud/client/actions/workflows/conan-build.yml/badge.svg?branch=6)](https://github.com/owncloud/client/actions/workflows/conan-build.yml?query=branch%3A6)
 
 ## Introduction
 
