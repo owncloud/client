@@ -27,6 +27,7 @@ owncloud_add_test(ExcludedFiles)
 
 owncloud_add_test(Utility)
 owncloud_add_test(AppConfig ../src/libsync/owncloudtheme.cpp)
+owncloud_add_test(Theme)
 
 owncloud_add_test(SyncEngine)
 owncloud_add_test(SyncMove)
