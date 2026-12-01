@@ -142,6 +142,29 @@ private Q_SLOTS:
         QCOMPARE(spy.first().first().value<ConnectionValidator::Status>(), status);
         QCOMPARE(reachedStage, failStage);
     }
+
+    void testTimeout()
+    {
+        QScopedValueRollback<std::chrono::seconds> rollback(AbstractNetworkJob::httpTimeout, 1s);
+
+        FakeFolder fakeFolder({});
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            const auto path = request.url().path();
+            if (op == QNetworkAccessManager::GetOperation) {
+                if (path.endsWith(QLatin1String("status.php"))) {
+                    return new FakeHangingReply(op, request, &fakeFolder);
+                }
+            }
+            return nullptr;
+        });
+
+        ConnectionValidator val(fakeFolder.account(), nullptr);
+        val.checkServer(ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
+
+        QSignalSpy spy(&val, &ConnectionValidator::connectionResult);
+        QVERIFY(spy.wait());
+        qDebug()<<spy.first().first().value<ConnectionValidator::Status>();
+    }
 };
 
 QTEST_MAIN(TestConnectionValidator)
