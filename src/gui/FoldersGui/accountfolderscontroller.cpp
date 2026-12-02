@@ -27,6 +27,7 @@
 #include "networkjobs.h"
 #include "openfilemanager.h"
 
+#include "foldermanagement/foldermanagementutils.h"
 #include "theme.h"
 
 #include <QCheckBox>
@@ -338,7 +339,7 @@ void AccountFoldersController::onRemoveSync()
     // todo: make it a signal
     FolderMan::instance()->removeFolderFromGui(_currentFolder);
     if (deleteLocalFolder) {
-        FolderMan::removeLocalFolder(localPath);
+        FolderManagementUtils::removeLocalFolder(localPath);
     }
 }
 

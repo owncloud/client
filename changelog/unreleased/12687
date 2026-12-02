@@ -10,4 +10,8 @@ folder. It is unchecked by default, so the existing safe behaviour is
 preserved. When checked, the folder is moved to the operating system trash so
 the action stays recoverable.
 
+Removing an account takes every local folder of that account into account, not
+only the default sync root: a sync can point outside of it, for example when it
+was added manually on macOS or Linux.
+
 https://github.com/owncloud/client/issues/12687

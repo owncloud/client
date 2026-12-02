@@ -16,9 +16,11 @@
 
 #include "common/asserts.h"
 #include "common/filesystembase.h"
+#include "filesystem.h"
 #include "theme.h"
 
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QSettings>
 #include <QString>
@@ -128,6 +130,44 @@ QString FolderManagementUtils::validateFolderPath(const QString &path)
         qCWarning(lcFolderManagementUtils) << error;
     }
     return error;
+}
+
+void FolderManagementUtils::removeLocalFolder(const QString &path)
+{
+    if (path.isEmpty()) {
+        return;
+    }
+
+    const QFileInfo folderInfo(path);
+    if (!folderInfo.exists()) {
+        return;
+    }
+
+    // Refuse to remove a filesystem root or the user's home directory: the home guard
+    // also protects the case where a sync points at the home.
+    const QString canonical = folderInfo.canonicalFilePath();
+    const QString homePath = QFileInfo(QDir::homePath()).canonicalFilePath();
+    if (canonical.isEmpty() || QDir(canonical).isRoot() || (!homePath.isEmpty() && canonical == homePath)) {
+        qCWarning(lcFolderManagementUtils) << "Refusing to remove local folder" << path;
+        return;
+    }
+
+    // Prefer the trash so the removal stays recoverable.
+    if (QFile::moveToTrash(canonical)) {
+        qCInfo(lcFolderManagementUtils) << "Moved local folder to trash" << canonical;
+        return;
+    }
+
+    // Trashing is not supported everywhere, for example on network or FAT filesystems.
+    FileSystem::RemoveEntryList removed;
+    FileSystem::RemoveEntryList locked;
+    FileSystem::RemoveErrorList errors;
+    if (FileSystem::removeRecursively(canonical, &removed, &locked, &errors)) {
+        qCInfo(lcFolderManagementUtils) << "Removed local folder" << canonical;
+    } else {
+        qCWarning(lcFolderManagementUtils) << "Could not fully remove local folder" << canonical
+                                           << "errors:" << errors.size() << "locked:" << locked.size();
+    }
 }
 
 } // OCC

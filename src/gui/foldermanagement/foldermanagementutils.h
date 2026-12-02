@@ -62,5 +62,16 @@ public:
      *  if it passes, the return value will be empty.
      **/
     static QString validateFolderPath(const QString &path);
+
+    /**
+     * @brief removeLocalFolder removes a local sync folder from disk once its sync connection is gone
+     *
+     * Prefers moving the folder to the operating system trash so the removal stays recoverable,
+     * and only falls back to a permanent recursive delete when trashing is not supported.
+     * Never touches the user's home directory or a filesystem root.
+     *
+     * @param path is the local folder to remove
+     */
+    static void removeLocalFolder(const QString &path);
 };
 }

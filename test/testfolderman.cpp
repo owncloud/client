@@ -11,6 +11,7 @@
 
 #include "common/utility.h"
 #include "folderman.h"
+#include "foldermanagement/foldermanagementutils.h"
 #include "accountstate.h"
 
 #include "guiutility.h"
@@ -300,20 +301,20 @@ private Q_SLOTS:
 
         const QString toRemove = dir2.filePath(QStringLiteral("toRemove"));
         QVERIFY(QFileInfo(toRemove).isDir());
-        FolderMan::removeLocalFolder(toRemove);
+        FolderManagementUtils::removeLocalFolder(toRemove);
         // Moved to trash or deleted recursively, either way it is gone.
         QVERIFY(!QFileInfo::exists(toRemove));
 
         // A missing folder is a no-op, and must not crash.
-        FolderMan::removeLocalFolder(dir2.filePath(QStringLiteral("does-not-exist")));
+        FolderManagementUtils::removeLocalFolder(dir2.filePath(QStringLiteral("does-not-exist")));
 
         // Guard rails: the home directory and filesystem roots are never removed.
         const QString home = QDir::homePath();
         if (!home.isEmpty() && QFileInfo(home).isDir()) {
-            FolderMan::removeLocalFolder(home);
+            FolderManagementUtils::removeLocalFolder(home);
             QVERIFY(QFileInfo(home).isDir());
         }
-        FolderMan::removeLocalFolder(QStringLiteral("/"));
+        FolderManagementUtils::removeLocalFolder(QStringLiteral("/"));
         QVERIFY(QFileInfo(QStringLiteral("/")).isDir());
     }
 };
