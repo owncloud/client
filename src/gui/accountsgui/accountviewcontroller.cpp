@@ -43,31 +43,6 @@ namespace OCC {
 
 Q_LOGGING_CATEGORY(lcAccountViewController, "gui.account.viewcontroller", QtInfoMsg)
 
-namespace {
-/**
- * @brief localFoldersOfAccount returns the local folders on disk that belong to accountState
- *
- * A user can add syncs whose local folder is outside the default sync root, so every
- * folder of the account is collected, not just defaultSyncRoot().
- */
-QStringList localFoldersOfAccount(const AccountState *accountState)
-{
-    QStringList paths;
-    if (!accountState || !accountState->account()) {
-        return paths;
-    }
-
-    const auto folders = FolderMan::instance()->foldersForAccount(accountState->account()->uuid());
-    for (const Folder *folder : folders) {
-        const QString path = folder->path();
-        if (path.isEmpty() || !QFileInfo(path).isDir() || paths.contains(path)) {
-            continue;
-        }
-        paths << path;
-    }
-    return paths;
-}
-}
 
 AccountViewController::AccountViewController(AccountView *view, AccountState *state, ColorManager *colorManager, QObject *parent)
     : QObject{parent}
@@ -206,7 +181,7 @@ void AccountViewController::onDeleteAccount()
         return;
     }
 
-    const QStringList localFolders = localFoldersOfAccount(_accountState);
+    const QStringList localFolders = FolderManagementUtils::localFoldersOfAccount(_accountState);
 
     // Deleting the account potentially deletes 'this', so
     // the QMessageBox should be destroyed before that happens.

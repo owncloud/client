@@ -14,9 +14,11 @@
 
 #include "foldermanagementutils.h"
 
+#include "accountstate.h"
 #include "common/asserts.h"
 #include "common/filesystembase.h"
 #include "filesystem.h"
+#include "folderman.h"
 #include "theme.h"
 
 #include <QDir>
@@ -132,6 +134,33 @@ QString FolderManagementUtils::validateFolderPath(const QString &path)
     return error;
 }
 
+QStringList FolderManagementUtils::localFoldersOfAccount(const AccountState *accountState)
+{
+    QStringList paths;
+    if (!accountState || !accountState->account()) {
+        return paths;
+    }
+
+    const auto folders = FolderMan::instance()->foldersForAccount(accountState->account()->uuid());
+    for (const Folder *folder : folders) {
+        const QString path = folder->path();
+        if (path.isEmpty() || !QFileInfo(path).isDir() || paths.contains(path)) {
+            continue;
+        }
+        paths << path;
+    }
+    return paths;
+}
+
+bool FolderManagementUtils::isProtectedLocalFolderPath(const QString &canonicalPath)
+{
+    if (canonicalPath.isEmpty() || QDir(canonicalPath).isRoot()) {
+        return true;
+    }
+    const QString homePath = QFileInfo(QDir::homePath()).canonicalFilePath();
+    return !homePath.isEmpty() && canonicalPath == homePath;
+}
+
 void FolderManagementUtils::removeLocalFolder(const QString &path)
 {
     if (path.isEmpty()) {
@@ -146,8 +175,7 @@ void FolderManagementUtils::removeLocalFolder(const QString &path)
     // Refuse to remove a filesystem root or the user's home directory: the home guard
     // also protects the case where a sync points at the home.
     const QString canonical = folderInfo.canonicalFilePath();
-    const QString homePath = QFileInfo(QDir::homePath()).canonicalFilePath();
-    if (canonical.isEmpty() || QDir(canonical).isRoot() || (!homePath.isEmpty() && canonical == homePath)) {
+    if (isProtectedLocalFolderPath(canonical)) {
         qCWarning(lcFolderManagementUtils) << "Refusing to remove local folder" << path;
         return;
     }

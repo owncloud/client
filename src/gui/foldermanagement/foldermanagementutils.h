@@ -14,10 +14,16 @@
 
 #pragma once
 
+#include "gui/owncloudguilib.h"
+
 #include <QCoreApplication>
 #include <QString>
+#include <QStringList>
 
 namespace OCC {
+
+class AccountState;
+
 /**
  * @brief The FolderManagementUtils class is a "controlled" collection of general functions related to managing folders and their paths.
  *
@@ -26,7 +32,7 @@ namespace OCC {
  * Declaring a final, non instantiable class prevents any creative "namespace" decls/defs
  *
  */
-class FolderManagementUtils final
+class OWNCLOUDGUI_EXPORT FolderManagementUtils final
 {
     Q_DECLARE_TR_FUNCTIONS(FolderManagementUtils)
 
@@ -73,5 +79,26 @@ public:
      * @param path is the local folder to remove
      */
     static void removeLocalFolder(const QString &path);
+
+    /**
+     * @brief localFoldersOfAccount returns the existing local folders of the account's sync connections
+     *
+     * A sync connection can point outside the default sync root, so all folders of the
+     * account are collected instead of only defaultSyncRoot().
+     *
+     * @param accountState the account to inspect
+     * @return the unique local paths that exist on disk, empty when the account is gone
+     */
+    static QStringList localFoldersOfAccount(const AccountState *accountState);
+
+    /**
+     * @brief isProtectedLocalFolderPath reports whether a canonical path must never be removed
+     *
+     * Filesystem roots and the user's home directory are protected, the home guard also
+     * covers the case where a sync points at the home.
+     *
+     * @param canonicalPath the canonical path to check
+     */
+    static bool isProtectedLocalFolderPath(const QString &canonicalPath);
 };
 }
