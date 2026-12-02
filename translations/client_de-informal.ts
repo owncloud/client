@@ -35,7 +35,7 @@
         <source>%1 version %2<byte value="xd"/>
 File synchronization desktop utility.</source>
         <translation>%1 Version %2&lt;byte value=&quot;xd&quot;/&gt;
-Datei Synchronisations-Applikation.</translation>
+Desktop-Anwendung zur Dateisynchronisierung.</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="106"/>
@@ -56,17 +56,17 @@ Datei Synchronisations-Applikation.</translation>
     <message>
         <location filename="../src/gui/main.cpp" line="129"/>
         <source>Write log to file (use - to write to stdout).</source>
-        <translation>Protokolldatei schreiben (Ausgabe nach stdout).</translation>
+        <translation>Protokoll in Datei schreiben (- für Ausgabe nach stdout).</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="131"/>
         <source>Write each sync log output in a new file in folder.</source>
-        <translation>Jedes Synchronisationsprotokoll in eine neue Datei im Verzeichnis schreiben.</translation>
+        <translation>Jedes Synchronisierungsprotokoll in eine neue Datei im Ordner schreiben.</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="132"/>
         <source>Flush the log file after every write.</source>
-        <translation>Protokolldatei nach jedem Schreibvorgang leeren.</translation>
+        <translation>Protokolldatei nach jedem Schreibvorgang sofort auf die Festplatte schreiben.</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="133"/>
@@ -76,7 +76,7 @@ Datei Synchronisations-Applikation.</translation>
     <message>
         <location filename="../src/gui/main.cpp" line="134"/>
         <source>Enable debug mode.</source>
-        <translation>Aktivieren des Debug-Modus </translation>
+        <translation>Debug-Modus aktivieren.</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="150"/>
@@ -109,7 +109,7 @@ Datei Synchronisations-Applikation.</translation>
     <message numerus="yes">
         <location filename="../src/gui/commonstrings.cpp" line="49"/>
         <source>%n Filter(s)</source>
-        <translation><numerusform>%1 Filter</numerusform><numerusform>%n Filter</numerusform></translation>
+        <translation><numerusform>%n Filter</numerusform><numerusform>%n Filter</numerusform></translation>
     </message>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="55"/>
@@ -163,7 +163,7 @@ Datei Synchronisations-Applikation.</translation>
     <message>
         <location filename="../src/libsync/filesystem.cpp" line="192"/>
         <source>Could not remove folder</source>
-        <translation>Der Ordner konnte nicht gelöscht weden</translation>
+        <translation>Der Ordner konnte nicht gelöscht werden</translation>
     </message>
 </context>
 <context>
@@ -178,13 +178,13 @@ Datei Synchronisations-Applikation.</translation>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="128"/>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="144"/>
         <source>Unavailable: the space is no longer available on the server</source>
-        <translation>Nicht verfügbar: Der Speicherplatz ist auf dem Server nicht mehr verfügbar</translation>
+        <translation>Nicht verfügbar: Der Space ist auf dem Server nicht mehr verfügbar</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="132"/>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="150"/>
         <source>Sync paused</source>
-        <translation>Synchronisation wurde angehalten</translation>
+        <translation>Synchronisierung wurde angehalten</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="142"/>
@@ -229,12 +229,12 @@ Datei Synchronisations-Applikation.</translation>
     <message>
         <location filename="../src/gui/foldermanagement/foldermanagementutils.cpp" line="94"/>
         <source>The path &apos;%1&apos; is too long. Please enable long paths in the Windows settings or choose a different folder.</source>
-        <translation>Der Pfad &apos;%1&apos; ist zu lang. Entweder die Unterstützung für lange Pfadnamen in den Windows Einstellungen einschalten oder ein anderes Verzeichnis auswählen.</translation>
+        <translation>Der Pfad &apos;%1&apos; ist zu lang. Entweder die Unterstützung für lange Pfadnamen in den Windows-Einstellungen einschalten oder einen anderen Ordner auswählen.</translation>
     </message>
     <message>
         <location filename="../src/gui/foldermanagement/foldermanagementutils.cpp" line="118"/>
         <source>Local folder %1 does not exist.</source>
-        <translation>Das Lokale Verzeichnis %1 existiert nicht</translation>
+        <translation>Der lokale Ordner %1 existiert nicht.</translation>
     </message>
     <message>
         <location filename="../src/gui/foldermanagement/foldermanagementutils.cpp" line="120"/>
@@ -387,7 +387,7 @@ Datei Synchronisations-Applikation.</translation>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="170"/>
         <source>Disable virtual file support?</source>
-        <translation>Deaktiviere Unterstützung für virtuelle Dateien?</translation>
+        <translation>Unterstützung für virtuelle Dateien deaktivieren?</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="171"/>
@@ -396,9 +396,11 @@ Datei Synchronisations-Applikation.</translation>
 The only advantage of disabling virtual file support is that the selective sync feature will become available again.
 
 This action will abort any currently running synchronization.</source>
-        <translation>Diese Aktion wird die Unterstützung für virtuelle Dateien abschalten. Als Konsequenz werden Inhalte aus Ordnern heruntergeladen, die aktuell als &apos;nur online verfügbar&apos; markiert sind.
+        <translation>Diese Aktion deaktiviert die Unterstützung für virtuelle Dateien. Dadurch werden die Inhalte von Ordnern heruntergeladen, die derzeit als &apos;nur online verfügbar&apos; markiert sind.
 
-Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bricht die aktuell laufende Synchronisation ab.</translation>
+Der einzige Vorteil der Deaktivierung ist, dass die selektive Synchronisierung wieder verfügbar wird.
+
+Diese Aktion bricht jede laufende Synchronisierung ab.</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="180"/>
@@ -408,17 +410,17 @@ Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bric
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="210"/>
         <source>Restart sync</source>
-        <translation>Synchronisation neu starten</translation>
+        <translation>Synchronisierung neu starten</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="212"/>
         <source>Resume sync</source>
-        <translation>Synchronisation fortsetzen</translation>
+        <translation>Synchronisierung fortsetzen</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="212"/>
         <source>Pause sync</source>
-        <translation>Synchronisation pausieren</translation>
+        <translation>Synchronisierung pausieren</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="221"/>
@@ -443,12 +445,12 @@ Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bric
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="281"/>
         <source>Sync Running</source>
-        <translation>Synchronisation läuft</translation>
+        <translation>Synchronisierung läuft</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="281"/>
         <source>The sync operation is running.&lt;br/&gt;Do you want to stop it?</source>
-        <translation>Die Synchronisation läuft gerade.&lt;br/&gt;Trotzdem beenden?</translation>
+        <translation>Die Synchronisierung läuft gerade.&lt;br/&gt;Trotzdem beenden?</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="290"/>
@@ -458,17 +460,17 @@ Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bric
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="308"/>
         <source>Confirm Folder Sync Connection Removal</source>
-        <translation>Löschen der Ordnersychronisation bestätigen</translation>
+        <translation>Entfernen der Ordnersynchronisierung bestätigen</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="309"/>
         <source>&lt;p&gt;Do you really want to stop syncing the folder &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Möchten Sie das Verzeichnis &lt;i&gt;%1&lt;/i&gt; wirklich nicht mehr synchronisieren?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hinweis:&lt;/b&gt; Dies wird &lt;b&gt;keine&lt;/b&gt; Daten löschen.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Möchtest du den Ordner &lt;i&gt;%1&lt;/i&gt; wirklich nicht mehr synchronisieren?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hinweis:&lt;/b&gt; Dies wird &lt;b&gt;keine&lt;/b&gt; Dateien löschen.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="313"/>
         <source>Remove Folder Sync Connection</source>
-        <translation>Ordner-Synchronisation entfernen</translation>
+        <translation>Ordner-Synchronisierung entfernen</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="182"/>
@@ -488,12 +490,12 @@ Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bric
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="57"/>
         <source>%1 sync</source>
         <extracomment>This shows as 'Folder sync' or 'Space sync'</extracomment>
-        <translation>%1 synchronisieren</translation>
+        <translation>%1-Synchronisierung</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="66"/>
         <source>Manage your synced %1.</source>
-        <translation>Verwalten Sie Ihre synchronisierten %1.</translation>
+        <translation>Verwalte deine synchronisierten %1.</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="72"/>
@@ -509,7 +511,7 @@ Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bric
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="84"/>
         <source>Navigate the %1 list using the up and down arrows</source>
-        <translation>Navigieren Sie mit den Auf- und Ab-Pfeilen durch die Liste %1</translation>
+        <translation>Navigiere mit den Auf- und Ab-Pfeilen durch die Liste %1</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="260"/>
@@ -537,7 +539,9 @@ Das Feature &quot;selective sync&quot; wird wieder verfügbar. Diese Aktion bric
         <source>You don't have any connected accounts yet.
 
 Please create an account by selecting the &quot;Add account...&quot; option on the More button menu.</source>
-        <translation type="unfinished"/>
+        <translation>Du hast noch keine verbundenen Konten.
+
+Bitte erstelle ein Konto, indem du im Menü der Schaltfläche „Mehr“ die Option „Konto hinzufügen...“ auswählst.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountplaceholderwidget.cpp" line="48"/>
@@ -555,12 +559,12 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountstate.cpp" line="253"/>
         <source>Retrieving user settings and server capabilities timed out.</source>
-        <translation type="unfinished"/>
+        <translation>Zeitüberschreitung beim Abrufen der Benutzereinstellungen und Server-Capabilities.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountstate.cpp" line="260"/>
         <source>Unable to retrieve user settings and server capabilities.</source>
-        <translation type="unfinished"/>
+        <translation>Die Benutzereinstellungen und Server-Capabilities konnten nicht abgerufen werden.</translation>
     </message>
 </context>
 <context>
@@ -612,7 +616,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="119"/>
         <source>Change alias...</source>
-        <translation type="unfinished"/>
+        <translation>Alias ändern...</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="141"/>
@@ -622,17 +626,17 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="180"/>
         <source>Confirm Account Removal</source>
-        <translation>Löschen des Benutzerkontos bestätigen</translation>
+        <translation>Entfernen des Kontos bestätigen</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="181"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Möchtest Du den Zugang zum Benutzerkonto &lt;i&gt;%1&lt;/i&gt; wirklich entfernen?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hinweis:&lt;/b&gt;Es werden &lt;b&gt;keine&lt;/b&gt; lokalen Daten gelöscht.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Möchtest du die Verbindung zum Konto &lt;i&gt;%1&lt;/i&gt; wirklich entfernen?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Hinweis:&lt;/b&gt; Es werden &lt;b&gt;keine&lt;/b&gt; Dateien gelöscht.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="186"/>
         <source>Remove connection</source>
-        <translation>Zugang löschen</translation>
+        <translation>Verbindung entfernen</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="188"/>
@@ -642,17 +646,17 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="212"/>
         <source>Change alias</source>
-        <translation type="unfinished"/>
+        <translation>Alias ändern</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="214"/>
         <source>Account alias:</source>
-        <translation type="unfinished"/>
+        <translation>Kontoalias:</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="260"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
-        <translation>Die Server Version %1 wird nicht unterstützt. Weitere Schritte erfolgen auf eigene Gefahr.</translation>
+        <translation>Die Serverversion %1 wird nicht unterstützt. Weitere Schritte erfolgen auf eigene Gefahr.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="262"/>
@@ -662,12 +666,12 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="266"/>
         <source>Server is temporarily unavailable.</source>
-        <translation type="unfinished"/>
+        <translation>Der Server ist vorübergehend nicht verfügbar.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="269"/>
         <source>Server is currently in maintenance mode.</source>
-        <translation type="unfinished"/>
+        <translation>Der Server befindet sich derzeit im Wartungsmodus.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="272"/>
@@ -687,7 +691,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="281"/>
         <source>Sync is paused due to metered internet connection.</source>
-        <translation type="unfinished"/>
+        <translation>Die Synchronisierung ist aufgrund einer getakteten Internetverbindung pausiert.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="283"/>
@@ -712,7 +716,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="298"/>
         <source>Invalid connection status</source>
-        <translation type="unfinished"/>
+        <translation>Ungültiger Verbindungsstatus</translation>
     </message>
 </context>
 <context>
@@ -726,7 +730,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountsguicontroller.cpp" line="168"/>
         <source>The information required to create a new account is incomplete. Please run the wizard again.</source>
-        <translation>Die für die Erstellung eines neuen Kontos erforderlichen Informationen sind unvollständig. Bitte führen Sie den Assistenten erneut aus.</translation>
+        <translation>Die für die Erstellung eines neuen Kontos erforderlichen Informationen sind unvollständig. Bitte führe den Assistenten erneut aus.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountsguicontroller.cpp" line="194"/>
@@ -740,7 +744,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
 Please check the server&apos;s availability then run the wizard again.</source>
         <translation>Das Konto konnte aufgrund eines Fehlers nicht erstellt werden:
 %1
-Bitte prüfen Sie die Serververfügbarkeit und führen Sie den Assistenten erneut aus.</translation>
+Bitte prüfe die Serververfügbarkeit und führe den Assistenten erneut aus.</translation>
     </message>
 </context>
 <context>
@@ -788,17 +792,17 @@ Bitte prüfen Sie die Serververfügbarkeit und führen Sie den Assistenten erneu
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="119"/>
         <source>Browse for a download location</source>
-        <translation>Suchen Sie nach einem Download-Speicherort</translation>
+        <translation>Nach einem Download-Speicherort suchen</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="219"/>
         <source>Invalid local download directory %1: %2</source>
-        <translation>Falsches lokales Download Verzeichnis %1: %2</translation>
+        <translation>Ungültiger lokaler Download-Ordner %1: %2</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="222"/>
         <source>your user directory may not be chosen as the sync root.</source>
-        <translation>Ihr Benutzerverzeichnis kann nicht als Synchronisierungsstammverzeichnis ausgewählt werden.</translation>
+        <translation>Das Benutzerverzeichnis darf nicht als Synchronisierungsstammverzeichnis ausgewählt werden.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="229"/>
@@ -818,7 +822,7 @@ Bitte prüfen Sie die Serververfügbarkeit und führen Sie den Assistenten erneu
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="267"/>
         <source>Select sync root</source>
-        <translation>Wählen Sie das Synchronisierungsstammverzeichnis aus</translation>
+        <translation>Synchronisierungsstammverzeichnis auswählen</translation>
     </message>
 </context>
 <context>
@@ -838,7 +842,7 @@ Bitte prüfen Sie die Serververfügbarkeit und führen Sie den Assistenten erneu
         <source>An update is available for this AppImage of %1. Do you want to install this update?
 
 The update will be performed in the background, and overwrite the current AppImage file. You need to restart the app to complete the update.</source>
-        <translation>Eine Aktualisierung ist für dieses AppImage verfügbar von %1. Möchtest du die Aktualisierung installieren?
+        <translation>Für dieses AppImage von %1 ist eine Aktualisierung verfügbar. Möchtest du die Aktualisierung installieren?
 
 Die Aktualisierung wird im Hintergrund durchgeführt und überschreibt die aktuelle AppImage-Datei. Du musst die App neu starten, um die Aktualisierung abzuschließen.</translation>
     </message>
@@ -861,7 +865,7 @@ Die Aktualisierung wird im Hintergrund durchgeführt und überschreibt die aktue
     <message>
         <location filename="../src/gui/newaccountwizard/authsuccesspagecontroller.cpp" line="47"/>
         <source>You&apos;re all set! Open %1 and get started.</source>
-        <translation>Sie sind fertig! Öffnen Sie %1 und legen Sie los.</translation>
+        <translation>Alles bereit! Öffne %1 und leg los.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/authsuccesspagecontroller.cpp" line="64"/>
@@ -955,7 +959,7 @@ Die Aktualisierung wird im Hintergrund durchgeführt und überschreibt die aktue
         <location filename="../src/libsync/discoveryphase.cpp" line="309"/>
         <location filename="../src/libsync/discoveryphase.cpp" line="421"/>
         <source>Server error: PROPFIND reply is not XML formatted!</source>
-        <translation>Server Fehler: Die PROPFIND Antwort ist nicht XML formattiert!</translation>
+        <translation>Serverfehler: Die PROPFIND-Antwort ist nicht XML-formatiert!</translation>
     </message>
 </context>
 <context>
@@ -1061,12 +1065,12 @@ Die Aktualisierung wird im Hintergrund durchgeführt und überschreibt die aktue
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="403"/>
         <source>%1 has been renamed to %2 and %n other file(s) have been renamed.</source>
-        <translation><numerusform>%1 wurde in %2 umbenannt und %n andere Datei wurden umbenannt.</numerusform><numerusform>%1 wurde in %2 umbenannt und %n andere Dateien wurden umbenannt.</numerusform></translation>
+        <translation><numerusform>%1 wurde in %2 umbenannt und %n andere Datei wurde umbenannt.</numerusform><numerusform>%1 wurde in %2 umbenannt und %n andere Dateien wurden umbenannt.</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="410"/>
         <source>%1 has been moved to %2 and %n other file(s) have been moved.</source>
-        <translation><numerusform>%1 wurde in %2 verschoben und %n andere Datei wurden verschoben.</numerusform><numerusform>%1 wurde in %2 verschoben und %n andere Dateien wurden verschoben.</numerusform></translation>
+        <translation><numerusform>%1 wurde in %2 verschoben und %n andere Datei wurde verschoben.</numerusform><numerusform>%1 wurde in %2 verschoben und %n andere Dateien wurden verschoben.</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="417"/>
@@ -1081,12 +1085,12 @@ Die Aktualisierung wird im Hintergrund durchgeführt und überschreibt die aktue
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="424"/>
         <source>%1 and %n other file(s) could not be synced due to errors. See the log for details.</source>
-        <translation><numerusform>%1 und %n andere Datei konnten aufgrund von Fehlern nicht synchronisiert werden. Schaue in das Protokoll für Details.</numerusform><numerusform>%1 und %n andere Dateien konnten aufgrund von Fehlern nicht synchronisiert werden. Schaue in das Protokoll für Details.</numerusform></translation>
+        <translation><numerusform>%1 und %n andere Datei konnten aufgrund von Fehlern nicht synchronisiert werden. Details findest du im Protokoll.</numerusform><numerusform>%1 und %n andere Dateien konnten aufgrund von Fehlern nicht synchronisiert werden. Details findest du im Protokoll.</numerusform></translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="426"/>
         <source>%1 could not be synced due to an error. See the log for details.</source>
-        <translation>%1 konnte aufgrund eines Fehlers nicht synchronisiert werden. Lesen Sie das Protokoll für weitere Details.</translation>
+        <translation>%1 konnte aufgrund eines Fehlers nicht synchronisiert werden. Details findest du im Protokoll.</translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="432"/>
@@ -1122,7 +1126,7 @@ This means that the synchronization client might not upload local changes immedi
 %1</source>
         <translation>Änderungen in synchronisierten Ordnern konnten nicht zuverlässig verfolgt werden.
 
-Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweise nicht sofort hochlädt, stattdessen nur nach lokalen Änderungen sucht und diese gelegentlich hochlädt (standardmäßig alle zwei Stunden).
+Dies bedeutet, dass der Synchronisierungsclient lokale Änderungen möglicherweise nicht sofort hochlädt, stattdessen nur nach lokalen Änderungen sucht und diese gelegentlich hochlädt (standardmäßig alle zwei Stunden).
 
 %1</translation>
     </message>
@@ -1150,7 +1154,7 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderman.cpp" line="515"/>
         <source>An old sync journal &apos;%1&apos; was found, but could not be removed. Please make sure that no application is currently using it.</source>
-        <translation>Ein altes Synchronisations-Journal &apos;%1&apos; wurde gefunden, konnte jedoch nicht entfernt werden. Bitte sicherstellen, dass es derzeit von keiner Anwendung verwendet wird.</translation>
+        <translation>Ein altes Synchronisierungsjournal &apos;%1&apos; wurde gefunden, konnte jedoch nicht entfernt werden. Bitte sicherstellen, dass es derzeit von keiner Anwendung verwendet wird.</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="532"/>
@@ -1175,12 +1179,12 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderman.cpp" line="969"/>
         <source> (backup)</source>
-        <translation>(Backup)</translation>
+        <translation> (Backup)</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="974"/>
         <source> (backup %1)</source>
-        <translation>(Backup %1)</translation>
+        <translation> (Backup %1)</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1020"/>
@@ -1225,7 +1229,7 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderman.cpp" line="1124"/>
         <source>You have no permission to write to the selected folder.</source>
-        <translation>Sie haben keine Schreibberechtigung für den ausgewählten Ordner.</translation>
+        <translation>Du hast keine Schreibberechtigung für den ausgewählten Ordner.</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1045"/>
@@ -1235,7 +1239,7 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderman.cpp" line="178"/>
         <source>Application shutting down</source>
-        <translation type="unfinished"/>
+        <translation>Anwendung wird beendet</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="532"/>
@@ -1269,7 +1273,7 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderwatcher_linux.cpp" line="81"/>
         <source>This problem usually happens when the inotify watches are exhausted. Check the FAQ for details.</source>
-        <translation>Dieses Problem tritt normalerweise auf, wenn die Inotify-Beobachter mechanismen erschöpft sind. Überprüfe die FAQ für Details.</translation>
+        <translation>Dieses Problem tritt normalerweise auf, wenn die inotify-Watches erschöpft sind. Details findest du in den FAQ.</translation>
     </message>
 </context>
 <context>
@@ -1277,17 +1281,17 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="138"/>
         <source>Virtual files are not available for the selected folder</source>
-        <translation>Virtuelle Dateien sind für den gewählten Ordner nicht verügbar</translation>
+        <translation>Virtuelle Dateien sind für den gewählten Ordner nicht verfügbar</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="152"/>
         <source>Add Folder Sync Connection</source>
-        <translation>Synchronisiertes Verzeichnis hinzufügen</translation>
+        <translation>Ordner-Synchronisierung hinzufügen</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="155"/>
         <source>Add Sync Connection</source>
-        <translation>Füge eine Verzeichnis Sychronisation hinzu</translation>
+        <translation>Synchronisierung hinzufügen</translation>
     </message>
 </context>
 <context>
@@ -1295,17 +1299,17 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="40"/>
         <source>Click to select a local folder to sync.</source>
-        <translation>Wählen durch einen Klick ein lokales Verzeichnis für die Synchronisation aus.</translation>
+        <translation>Klicke, um einen lokalen Ordner für die Synchronisierung auszuwählen.</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="42"/>
         <source>Enter the path to the local folder.</source>
-        <translation>Einen Pfad zum lokalen Verzeichnis eingeben</translation>
+        <translation>Einen Pfad zum lokalen Ordner eingeben</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="106"/>
         <source>Select the local folder</source>
-        <translation>Einen Lokalen Ordner auswählen</translation>
+        <translation>Einen lokalen Ordner auswählen</translation>
     </message>
 </context>
 <context>
@@ -1331,7 +1335,7 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="184"/>
         <source>We received a different E-Tag for resuming. Retrying next time.</source>
-        <translation>Beim Fortfahren wurde ein abweichender E-Tag empfangen. Bitte erneut versuchen.</translation>
+        <translation>Beim Fortsetzen wurde ein abweichendes E-Tag empfangen. Beim nächsten Mal wird es erneut versucht.</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="195"/>
@@ -1341,7 +1345,7 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="223"/>
         <source>Server returned wrong content-range</source>
-        <translation>Der Server hat einen falschen Bereich für den Inhalt zurück gegeben</translation>
+        <translation>Der Server hat einen falschen Content-Range zurückgegeben</translation>
     </message>
 </context>
 <context>
@@ -1394,9 +1398,9 @@ Dies bedeutet, dass der Synchronisationsclient lokale Änderungen möglicherweis
         <source>Files or folders matching a pattern will not be synchronized. Changes take effect the next time folders are synchronized.
 
 Items where deletion is allowed will be deleted if they prevent a directory from being removed. This is useful for meta data.</source>
-        <translation>Dateien oder Ordner, die einem definierten Muster entsprechen, werden nicht synchronisiert. Änderungen werden bei der nächsten Synchronisation übernommen.
+        <translation>Dateien oder Ordner, die einem definierten Muster entsprechen, werden nicht synchronisiert. Änderungen werden bei der nächsten Synchronisierung übernommen.
 
-Objekte bei denen das Löschen erlaubt ist werden gelöscht, wenn sie die Löschung eines Ordners verhindern würden. Das ist hilfreich für Metadaten.</translation>
+Objekte, bei denen das Löschen erlaubt ist, werden gelöscht, wenn sie die Löschung eines Ordners verhindern würden. Das ist hilfreich für Metadaten.</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="110"/>
@@ -1465,7 +1469,7 @@ Objekte bei denen das Löschen erlaubt ist werden gelöscht, wenn sie die Lösch
     <message>
         <location filename="../src/gui/localactivitywidget.cpp" line="192"/>
         <source>Retry sync</source>
-        <translation>Synchronisation wiederholen</translation>
+        <translation>Synchronisierung wiederholen</translation>
     </message>
 </context>
 <context>
@@ -1510,14 +1514,14 @@ Da diese Protokolldateien sehr groß werden können, erstellt der Client für je
     <message>
         <location filename="../src/gui/logbrowser.ui" line="132"/>
         <source>Log files to keep:</source>
-        <translation>Zu behaltende Logfiles:</translation>
+        <translation>Zu behaltende Protokolldateien:</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="167"/>
         <source>These settings persist across client restarts.
 Note that using any logging command line options will override the settings.</source>
         <translation>Diese Einstellungen bleiben nach einem Neustart des Clients erhalten.
-Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen überschreiben.</translation>
+Beachte, dass Kommandozeilenoptionen zum Logging diese Einstellungen überschreiben.</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="178"/>
@@ -1535,12 +1539,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/mainwindow/mainwindow.cpp" line="102"/>
         <source>Main toolbar for the application</source>
-        <translation type="unfinished"/>
+        <translation>Hauptwerkzeugleiste der Anwendung</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindow.cpp" line="103"/>
         <source>Main toolbar</source>
-        <translation type="unfinished"/>
+        <translation>Hauptwerkzeugleiste</translation>
     </message>
 </context>
 <context>
@@ -1548,7 +1552,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="86"/>
         <source>Add account...</source>
-        <translation type="unfinished"/>
+        <translation>Konto hinzufügen...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="91"/>
@@ -1579,7 +1583,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="143"/>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="151"/>
         <source>Errors: %1</source>
-        <translation type="unfinished"/>
+        <translation>Fehler: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="159"/>
@@ -1594,7 +1598,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="195"/>
         <source>Are you sure you want to quit %1?</source>
-        <translation>Sind Sie sicher, dass sie %1 beenden möchten?</translation>
+        <translation>Bist du sicher, dass du %1 beenden möchtest?</translation>
     </message>
 </context>
 <context>
@@ -1625,7 +1629,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/syncerrorwidget.cpp" line="397"/>
         <source>Status Filter:</source>
-        <translation>Status Filter:</translation>
+        <translation>Statusfilter:</translation>
     </message>
 </context>
 <context>
@@ -1638,7 +1642,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/networksettings.ui" line="20"/>
         <source>Pause synchronization when the Internet connection is metered</source>
-        <translation>Pausiere Synchronisierung, wenn die Internetverbindung getaktet wird.</translation>
+        <translation>Synchronisierung pausieren, wenn die Internetverbindung getaktet ist</translation>
     </message>
     <message>
         <location filename="../src/gui/networksettings.ui" line="30"/>
@@ -1653,7 +1657,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/networksettings.ui" line="49"/>
         <source>Use system proxy</source>
-        <translation>Benutze System-Proxy</translation>
+        <translation>System-Proxy verwenden</translation>
     </message>
     <message>
         <location filename="../src/gui/networksettings.ui" line="114"/>
@@ -1683,7 +1687,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/networksettings.ui" line="219"/>
         <source>Note: proxy settings have no effects for accounts on localhost</source>
-        <translation>Beachte: Proxy Einstellungen haben keinen Effekt bei Konten auf localhost</translation>
+        <translation>Hinweis: Proxy-Einstellungen wirken sich nicht auf Konten auf localhost aus</translation>
     </message>
     <message>
         <location filename="../src/gui/networksettings.ui" line="59"/>
@@ -1747,7 +1751,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountwizard.cpp" line="52"/>
         <source>Do you really want to cancel the account setup?</source>
-        <translation>Die Benutzereinrichtung wirklich abbrechen?</translation>
+        <translation>Möchtest du die Kontoeinrichtung wirklich abbrechen?</translation>
     </message>
 </context>
 <context>
@@ -1775,7 +1779,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountwizardcontroller.cpp" line="219"/>
         <source>Open sign in again</source>
-        <translation>Öffnen Sie die Anmeldung erneut</translation>
+        <translation>Anmeldung erneut öffnen</translation>
     </message>
 </context>
 <context>
@@ -1806,7 +1810,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="157"/>
         <source>Now, explore %1 on desktop.</source>
-        <translation>Erkunden Sie nun %1 auf Ihrem Desktop.</translation>
+        <translation>Entdecke nun %1 auf deinem Desktop.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="268"/>
@@ -1843,12 +1847,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
         <location filename="../src/gui/creds/oauth.cpp" line="281"/>
         <location filename="../src/gui/creds/oauth.cpp" line="304"/>
         <source>Login Error</source>
-        <translation>Log-In Fehler</translation>
+        <translation>Anmeldefehler</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="310"/>
         <source>You logged-in with user &lt;em&gt;%1&lt;/em&gt;, but must login with user &lt;em&gt;%2&lt;/em&gt;.&lt;br&gt;Please return to the %3 client and restart the authentication.</source>
-        <translation>Sie haben sich mit Benutzer &lt;em&gt;%1&lt;/em&gt; angemeldet, müssen sich aber mit Benutzer &lt;em&gt;%2&lt;/em&gt;.&lt;br&gt;Bitte kehren Sie zum %3-Client zurück und starten Sie die Authentifizierung neu.</translation>
+        <translation>Du hast dich mit Benutzer &lt;em&gt;%1&lt;/em&gt; angemeldet, musst dich aber mit Benutzer &lt;em&gt;%2&lt;/em&gt; anmelden.&lt;br&gt;Bitte kehre zum %3-Client zurück und starte die Authentifizierung neu.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="313"/>
@@ -1866,7 +1870,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="64"/>
         <source>Leave this screen open. A sign in prompt will appear in your web browser to connect you to the following address.</source>
-        <translation>Lassen Sie dieses Fenster geöffnet. In Ihrem Webbrowser erscheint eine Anmeldeaufforderung, die Sie mit der folgenden Adresse verbindet.</translation>
+        <translation>Lass dieses Fenster geöffnet. In deinem Webbrowser erscheint eine Anmeldeaufforderung, die dich mit der folgenden Adresse verbindet.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="76"/>
@@ -1876,7 +1880,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="77"/>
         <source>To copy the sign in URL to the clipboard, use the copy button</source>
-        <translation>Um die Anmelde-URL in die Zwischenablage zu kopieren, verwenden Sie die Schaltfläche „Kopieren“.</translation>
+        <translation>Um die Anmelde-URL in die Zwischenablage zu kopieren, verwende die Schaltfläche „Kopieren“.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="84"/>
@@ -1901,12 +1905,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="236"/>
         <source>Unable to connect to the login service. If the problem continues, please contact support.</source>
-        <translation type="unfinished"/>
+        <translation>Verbindung zum Anmeldedienst nicht möglich. Wenn das Problem weiterhin besteht, wende dich bitte an den Support.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="252"/>
         <source>Please copy the authentication URL using the button above, and provide this information to support.</source>
-        <translation>Bitte kopieren Sie die Authentifizierungs-URL mithilfe der Schaltfläche oben und geben Sie diese Informationen an den Support weiter.</translation>
+        <translation>Bitte kopiere die Authentifizierungs-URL mithilfe der Schaltfläche oben und gib diese Informationen an den Support weiter.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="266"/>
@@ -1916,7 +1920,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="283"/>
         <source>You are already connected to an account with these credentials.</source>
-        <translation>Sie sind bereits mit einem Konto mit diesen Anmeldedaten verbunden.</translation>
+        <translation>Du bist bereits mit einem Konto mit diesen Anmeldedaten verbunden.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="301"/>
@@ -1954,7 +1958,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="150"/>
         <source>Could not download update. Please click &lt;a href=&apos;%1&apos;&gt;here&lt;/a&gt; to download the update manually.</source>
-        <translation>Aktualisierung kann nicht herunter geladen werden. Bitte klicke &lt;a href=&apos;%1&apos;&gt;hier&lt;/a&gt; um die Aktualisierung manuell herunter zu laden.</translation>
+        <translation>Aktualisierung kann nicht heruntergeladen werden. Bitte klicke &lt;a href=&apos;%1&apos;&gt;hier&lt;/a&gt;, um die Aktualisierung manuell herunterzuladen.</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
@@ -1979,12 +1983,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="158"/>
         <source>New %1 available. Please click &lt;a href=&apos;%2&apos;&gt;here&lt;/a&gt; to download the new AppImage manually.</source>
-        <translation>Neue %1 verfügbar. Bitte clicken Sie &lt;a href=&apos;%2&apos;&gt;hier&lt;/a&gt; um das neue AppImage manuell downzuloaden.</translation>
+        <translation>Neue Version %1 verfügbar. Bitte klicke &lt;a href=&apos;%2&apos;&gt;hier&lt;/a&gt;, um das neue AppImage manuell herunterzuladen.</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="161"/>
         <source>New %1 available. Please use the system&apos;s update tool to install it.</source>
-        <translation>Aktualisierung von %1 verfügbar. Bitte nutzen Sie zur Installation das Systemaktualisierungstool.</translation>
+        <translation>Aktualisierung von %1 verfügbar. Bitte nutze zur Installation das Systemaktualisierungstool.</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="163"/>
@@ -1999,7 +2003,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="169"/>
         <source>No updates available. Your installation is at the latest version.</source>
-        <translation>Keine Aktualisierungen verfügbar. Ihre Installation ist die aktuelle Version.</translation>
+        <translation>Keine Aktualisierungen verfügbar. Deine Installation ist auf dem neuesten Stand.</translation>
     </message>
 </context>
 <context>
@@ -2035,7 +2039,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/discovery.cpp" line="205"/>
         <source>File names containing the character &apos;%1&apos; are not supported on this file system.</source>
-        <translation>Dateinamen beinhalten das Zeichen &apos;%1&apos;. Diese werden in diesem Dateisystems nicht unterstützt.</translation>
+        <translation>Dateinamen, die das Zeichen &apos;%1&apos; enthalten, werden in diesem Dateisystem nicht unterstützt.</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="208"/>
@@ -2060,7 +2064,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/discovery.cpp" line="225"/>
         <source>File/Folder is ignored because it&apos;s hidden.</source>
-        <translation>Datei/Ordner wird ignoriert, da sie versteckt sind.</translation>
+        <translation>Datei/Ordner wird ignoriert, da versteckt.</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="229"/>
@@ -2104,7 +2108,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/discovery.cpp" line="1110"/>
         <source>SelectiveSync: Ignored because its path is deselected</source>
-        <translation>SelectiveSync: Selektive Synchronisierung wurde ignoriert, da der Pfad dafür abgewählt ist.</translation>
+        <translation>Selektive Synchronisierung: Ignoriert, da der Pfad abgewählt ist</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="1184"/>
@@ -2134,7 +2138,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/discovery.cpp" line="574"/>
         <source>Error while doing a rename, unhandled status code: %1</source>
-        <translation>Fehler während des Umbenennes, nicht behandelter Status Code: %1</translation>
+        <translation>Fehler beim Umbenennen, nicht behandelter Statuscode: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="1148"/>
@@ -2206,7 +2210,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="661"/>
         <source>The file could not be downloaded completely.</source>
-        <translation>Die Datei konnte nicht vollständig herunter geladen werden.</translation>
+        <translation>Die Datei konnte nicht vollständig heruntergeladen werden.</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="668"/>
@@ -2303,7 +2307,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="233"/>
         <source>File %1 can not be renamed to %2 because of a local file name clash</source>
-        <translation>%1 kann aufgrund eines Konfliktes mit dem lokalen Dateinamen nicht zu %2 umbenannt werden</translation>
+        <translation>%1 kann aufgrund eines Konfliktes mit dem lokalen Dateinamen nicht in %2 umbenannt werden</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="240"/>
@@ -2328,7 +2332,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="282"/>
         <source>Error setting pin state</source>
-        <translation>Fehler beim Setzen des PIN-Zustandes</translation>
+        <translation>Fehler beim Setzen des Anheftungsstatus</translation>
     </message>
 </context>
 <context>
@@ -2382,7 +2386,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="163"/>
         <source>Error setting pin state</source>
-        <translation>Fehler beim Setzen des PIN-Zustandes</translation>
+        <translation>Fehler beim Setzen des Anheftungsstatus</translation>
     </message>
 </context>
 <context>
@@ -2408,7 +2412,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/propagateuploadcommon.cpp" line="78"/>
         <source>File %1 cannot be uploaded because another file with the same name, differing only in case, exists</source>
-        <translation>Die Datei %1 kann nicht hochgeladen werden, da eine andere Datei mit dem selben Namen, nur unterschiedlicher Großschreibung, existiert</translation>
+        <translation>Die Datei %1 kann nicht hochgeladen werden, da eine andere Datei mit demselben Namen, nur unterschiedlicher Großschreibung, existiert</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateuploadcommon.cpp" line="89"/>
@@ -2448,7 +2452,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/propagateuploadfile.cpp" line="121"/>
         <source>The server did ask for a removed legacy feature(polling)</source>
-        <translation>Der Server hat nach einer nicht mehr benutzen Funktion angefragt (Polling)</translation>
+        <translation>Der Server hat nach einer nicht mehr unterstützten Funktion gefragt (Polling)</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateuploadfile.cpp" line="141"/>
@@ -2527,12 +2531,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="91"/>
         <source>Unable to retrieve authorization link! Please contact your system administrator.</source>
-        <translation type="unfinished"/>
+        <translation>Der Autorisierungslink konnte nicht abgerufen werden! Bitte wende dich an deinen Systemadministrator.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="105"/>
         <source>IdP is unreachable. Contact your system administrator or try again later.</source>
-        <translation>Der Identitätsanbieter (IdP) ist nicht erreichbar. Wenden Sie sich an Ihren Systemadministrator oder versuchen Sie es später erneut.</translation>
+        <translation>Der Identitätsanbieter (IdP) ist nicht erreichbar. Wende dich an deinen Systemadministrator oder versuche es später erneut.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="116"/>
@@ -2555,7 +2559,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="55"/>
         <source>You may have been automatically disconnected due to a server issue or time out. Please sign in again.</source>
-        <translation>Möglicherweise wurden Sie aufgrund eines Serverproblems oder einer Zeitüberschreitung automatisch getrennt. Bitte melden Sie sich erneut an.</translation>
+        <translation>Möglicherweise wurdest du aufgrund eines Serverproblems oder einer Zeitüberschreitung automatisch getrennt. Bitte melde dich erneut an.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="66"/>
@@ -2565,7 +2569,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="67"/>
         <source>To copy the sign in URL to the clipboard, use the copy button</source>
-        <translation>Um die Anmelde-URL in die Zwischenablage zu kopieren, verwenden Sie die Schaltfläche „Kopieren“.</translation>
+        <translation>Um die Anmelde-URL in die Zwischenablage zu kopieren, verwende die Schaltfläche „Kopieren“.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="73"/>
@@ -2670,17 +2674,17 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/mainwindow/settingsview.ui" line="56"/>
         <source>Use Monochrome Icons in the system tray</source>
-        <translation>Verwenden Sie monochrome Symbole in der Taskleiste</translation>
+        <translation>Monochrome Symbole im Infobereich verwenden</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.ui" line="63"/>
         <source>Show Desktop Notifications</source>
-        <translation>Zeige Desktop-Benachrichtigungen</translation>
+        <translation>Desktop-Benachrichtigungen anzeigen</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.ui" line="70"/>
         <source>Start on Login</source>
-        <translation>Beim Anmeldung starten</translation>
+        <translation>Bei Anmeldung starten</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.ui" line="88"/>
@@ -2735,7 +2739,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="58"/>
         <source>Language changes require a restart of this application to take effect.</source>
-        <translation>Änderungen der Sprachänderungen werden erst nach Neustart des Clients wirksam.</translation>
+        <translation>Sprachänderungen werden erst nach einem Neustart der Anwendung wirksam.</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="153"/>
@@ -2745,7 +2749,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="169"/>
         <source>(use default)</source>
-        <translation>(benutze den Standard)</translation>
+        <translation>(Standard verwenden)</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="185"/>
@@ -2903,7 +2907,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/syncengine.cpp" line="348"/>
         <source>Unable to open or create the local sync database. Make sure you have write access in the sync folder.</source>
-        <translation>Das Öffnen oder erstellen der Synchronisations-Datenbank ist nicht möglich. Bitte stelle sicher, dass Schreibrechte für den zu synchronisierenden Ordner existieren.</translation>
+        <translation>Das Öffnen oder Erstellen der lokalen Synchronisierungsdatenbank ist nicht möglich. Bitte stelle sicher, dass du Schreibrechte für den Synchronisierungsordner hast.</translation>
     </message>
     <message>
         <location filename="../src/libsync/syncengine.cpp" line="359"/>
@@ -3006,7 +3010,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/libsync/theme.cpp" line="193"/>
         <source>&lt;p&gt;Version %1. For more information visit &lt;a href=&quot;%2&quot;&gt;https://%3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;For known issues and help, please visit: &lt;a href=&quot;https://central.owncloud.com/c/desktop-client&quot;&gt;https://central.owncloud.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;small&gt;By Klaas Freitag, Daniel Molkentin, Olivier Goffart, Markus Götz,  Jan-Christoph Borchardt, Thomas Müller,&lt;br&gt;Dominik Schmidt, Michael Stingl, Hannah von Reth, Fabian Müller and others.&lt;/small&gt;&lt;/p&gt;&lt;p&gt;Copyright ownCloud GmbH (A Kiteworks Company)&lt;/p&gt;&lt;p&gt;Distributed by %4 and licensed under the GNU General Public License (GPL) Version 2.0.&lt;br/&gt;%5 and the %5 logo are registered trademarks of %4 in the United States, other countries, or both.&lt;/p&gt;&lt;p&gt;&lt;small&gt;%6&lt;/small&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Version %1. Für mehr Informationen gehen Sie auf &lt;a href=&quot;%2&quot;&gt;https://%3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Für bekannte Probleme und Hilfe, gehen Sie auf: &lt;a href=&quot;https://central.owncloud.com/c/desktop-client&quot;&gt;https://central.owncloud.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;small&gt;By Klaas Freitag, Daniel Molkentin, Olivier Goffart, Markus Götz,  Jan-Christoph Borchardt, Thomas Müller,&lt;br&gt;Dominik Schmidt, Michael Stingl, Hannah von Reth, Fabian Müller and others.&lt;/small&gt;&lt;/p&gt;&lt;p&gt;Copyright ownCloud GmbH (A Kiteworks Company)&lt;/p&gt;&lt;p&gt;Verteilt durch %4 und lizensiert unter der GNU General Public License (GPL) Version 2.0.&lt;br/&gt;%5 und das %5 Logo sind registierte Handelsmarken von %4 in den Vereinigten Staaten, anderen Ländern, oder beiden.&lt;/p&gt;&lt;p&gt;&lt;small&gt;%6&lt;/small&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Version %1. Weitere Informationen findest du unter &lt;a href=&quot;%2&quot;&gt;https://%3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Bekannte Probleme und Hilfe findest du unter: &lt;a href=&quot;https://central.owncloud.com/c/desktop-client&quot;&gt;https://central.owncloud.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;small&gt;Von Klaas Freitag, Daniel Molkentin, Olivier Goffart, Markus Götz,  Jan-Christoph Borchardt, Thomas Müller,&lt;br&gt;Dominik Schmidt, Michael Stingl, Hannah von Reth, Fabian Müller und anderen.&lt;/small&gt;&lt;/p&gt;&lt;p&gt;Copyright ownCloud GmbH (A Kiteworks Company)&lt;/p&gt;&lt;p&gt;Vertrieben von %4 und lizenziert unter der GNU General Public License (GPL) Version 2.0.&lt;br/&gt;%5 und das %5-Logo sind eingetragene Marken von %4 in den Vereinigten Staaten, anderen Ländern oder beiden.&lt;/p&gt;&lt;p&gt;&lt;small&gt;%6&lt;/small&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -3014,7 +3018,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/tlserrordialog.ui" line="14"/>
         <source>TLS Certificate Error</source>
-        <translation>TLS Zertifikat Fehler</translation>
+        <translation>TLS-Zertifikatsfehler</translation>
     </message>
     <message>
         <location filename="../src/gui/tlserrordialog.ui" line="42"/>
@@ -3042,17 +3046,17 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="122"/>
         <source>Unsupported Server Version</source>
-        <translation>Nicht unterstützte Server Version</translation>
+        <translation>Nicht unterstützte Serverversion</translation>
     </message>
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="123"/>
         <source>The server on account %1 runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
-        <translation>Der Server für Konto %1 benutzt eine nicht unterstützte Version %2. Die Client Software funktioniert möglicherweise mit nicht unterstützten Versionen, dies ist jedoch nicht getestet. Weiter auf eigenes Risiko.</translation>
+        <translation>Der Server für Konto %1 verwendet die nicht unterstützte Version %2. Die Verwendung dieses Clients mit nicht unterstützten Serverversionen ist nicht getestet und möglicherweise gefährlich. Fortfahren auf eigenes Risiko.</translation>
     </message>
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="168"/>
         <source>Show %1</source>
-        <translation>Zeige %1</translation>
+        <translation>%1 anzeigen</translation>
     </message>
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="194"/>
@@ -3096,7 +3100,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="56"/>
         <source>Your web browser will be opened to complete sign in.</source>
-        <translation>Ihr Webbrowser wird geöffnet, um die Anmeldung abzuschließen.</translation>
+        <translation>Dein Webbrowser wird geöffnet, um die Anmeldung abzuschließen.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="71"/>
@@ -3111,7 +3115,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="81"/>
         <source>Enter your server address to get started. Your web browser will be opened to complete sign in.</source>
-        <translation>Geben Sie Ihre Serveradresse ein, um zu beginnen. Ihr Webbrowser wird geöffnet, um die Anmeldung abzuschließen.</translation>
+        <translation>Gib deine Serveradresse ein, um zu beginnen. Dein Webbrowser wird geöffnet, um die Anmeldung abzuschließen.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="93"/>
@@ -3121,7 +3125,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="94"/>
         <source>Enter your server address here</source>
-        <translation>Geben Sie hier Ihre Serveradresse ein.</translation>
+        <translation>Gib hier deine Serveradresse ein.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="115"/>
@@ -3180,12 +3184,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/common/vfs.cpp" line="77"/>
         <source>The Virtual filesystem feature does not support a drive as sync root</source>
-        <translation>Das virtuelle Dateisystem Feature unterstützt kein Laufwerk als Synchronisationsordner</translation>
+        <translation>Die Funktion für das virtuelle Dateisystem unterstützt kein Laufwerk als Synchronisierungsordner</translation>
     </message>
     <message>
         <location filename="../src/common/vfs.cpp" line="81"/>
         <source>The Virtual filesystem feature requires a NTFS file system, %1 is using %2</source>
-        <translation>Das virtuelle Dateisystem Feature benötigt ein NTFS Dateisystem, %1 nutzt %2</translation>
+        <translation>Die Funktion für das virtuelle Dateisystem benötigt ein NTFS-Dateisystem, %1 nutzt %2</translation>
     </message>
     <message>
         <location filename="../src/common/vfs.cpp" line="85"/>
@@ -3528,7 +3532,7 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/common/pinstate.cpp" line="35"/>
         <source>Available online only</source>
-        <translation>Nur Online verfügbar</translation>
+        <translation>Nur online verfügbar</translation>
     </message>
 </context>
 <context>
@@ -3645,12 +3649,12 @@ Beachten Sie, dass Kommandozeilenoptionen zum Logging diese Einstellungen übers
     <message>
         <location filename="../src/gui/guiutility.cpp" line="75"/>
         <source>Could not open email client</source>
-        <translation>Die E-Mail Anwendung konnte nicht geöffnet werden</translation>
+        <translation>Die E-Mail-Anwendung konnte nicht geöffnet werden</translation>
     </message>
     <message>
         <location filename="../src/gui/guiutility.cpp" line="76"/>
         <source>There was an error when launching the email client to create a new message. Maybe no default email client is configured?</source>
-        <translation>Es ist ein Fehler beim Öffnen der E-Mail Anwendung, zum Erstellen einer neuen Nachricht, aufgetreten. Vielleicht ist keine standardmäßige E-Mail Anwendung konfiguriert?</translation>
+        <translation>Beim Öffnen der E-Mail-Anwendung zum Erstellen einer neuen Nachricht ist ein Fehler aufgetreten. Vielleicht ist keine Standard-E-Mail-Anwendung konfiguriert?</translation>
     </message>
     <message>
         <location filename="../src/gui/guiutility.cpp" line="89"/>
