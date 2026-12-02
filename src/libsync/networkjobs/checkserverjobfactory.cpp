@@ -85,11 +85,19 @@ CheckServerJobFactory CheckServerJobFactory::createFromAccount(const Account *ac
     return CheckServerJobFactory(nam);
 }
 
+void CheckServerJobFactory::setTimeout(std::chrono::milliseconds timeout)
+{
+    _timeout = timeout;
+}
+
 CoreJob *CheckServerJobFactory::startJob(const QUrl &url, QObject *parent)
 {
     // the custom job class is used to store some state we need to maintain until the job has finished
 
     auto req = makeRequest(Utility::concatUrlPath(url, QStringLiteral("status.php")));
+    if (_timeout.has_value()) {
+        req.setTransferTimeout(static_cast<int>(_timeout->count()));
+    }
 
     // We never want to follow any redirects. At least until proven otherwise.
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);

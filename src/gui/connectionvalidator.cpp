@@ -118,6 +118,8 @@ void ConnectionValidator::slotCheckServerAndAuth()
 
     Q_ASSERT(_checkServerJob == nullptr);
     auto checkServerFactory = CheckServerJobFactory::createFromAccount(_account, _clearCookies);
+    // don't block the validator (and with it every following connectivity check) for the full http timeout
+    checkServerFactory.setTimeout(timeoutToUse());
     _checkServerJob = checkServerFactory.startJob(_account->url(), this);
 
     connect(_checkServerJob->reply()->manager(), &AccessManager::sslErrors, this, [this](QNetworkReply *reply, const QList<QSslError> &errors) {
@@ -324,7 +326,9 @@ void ConnectionValidator::reportResult(Status status)
         _finished = true;
         qCDebug(lcConnectionValidator) << status << _duration.duration();
         if (_checkServerJob) {
-            delete _checkServerJob;
+            // We might be called from within the reply's finished() signal, e.g. QNetworkReply::abort() on a transfer timeout emits it synchronously and
+            // keeps using the reply afterwards. Deleting the job (which owns the reply and its QNAM) right here would result in a use after free.
+            _checkServerJob->deleteLater();
             _checkServerJob = nullptr;
         }
         Q_EMIT connectionResult(status, _errors);

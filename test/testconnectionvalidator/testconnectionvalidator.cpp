@@ -12,7 +12,10 @@
  * for more details.
  */
 
+#include <QScopedValueRollback>
 #include <QtTest>
+
+#include <optional>
 
 #include "gui/connectionvalidator.h"
 #include "libsync/abstractnetworkjob.h"
@@ -25,6 +28,22 @@
 using namespace std::chrono_literals;
 
 using namespace OCC;
+
+namespace {
+// QNetworkReplyHttpImpl::abort() emits finished() synchronously and keeps using the reply afterwards,
+// mimic that so a reply deleted from within finished() is caught (by ASAN)
+class FakeHangingAbortReply : public FakeHangingReply
+{
+public:
+    using FakeHangingReply::FakeHangingReply;
+
+    void abort() override
+    {
+        FakeHangingReply::abort();
+        setProperty("aborted", true);
+    }
+};
+}
 
 class TestConnectionValidator : public QObject
 {
@@ -141,6 +160,47 @@ private Q_SLOTS:
         QVERIFY(spy.wait());
         QCOMPARE(spy.first().first().value<ConnectionValidator::Status>(), status);
         QCOMPARE(reachedStage, failStage);
+    }
+
+    void testStatusPhpTimeout()
+    {
+        FakeFolder fakeFolder({});
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            if (op == QNetworkAccessManager::GetOperation && request.url().path().endsWith(QLatin1String("status.php"))) {
+                return new FakeHangingAbortReply(op, request, this);
+            }
+            return nullptr;
+        });
+
+        ConnectionValidator val(fakeFolder.account(), nullptr);
+        QSignalSpy spy(&val, &ConnectionValidator::connectionResult);
+        val.checkServer(ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
+
+        QVERIFY(spy.wait());
+        QCOMPARE(spy.first().first().value<ConnectionValidator::Status>(), ConnectionValidator::Timeout);
+    }
+
+    void testStatusPhpTimeoutCappedByCallingInterval()
+    {
+        QScopedValueRollback<std::chrono::seconds> rollback(AbstractNetworkJob::httpTimeout, 5min);
+
+        std::optional<int> transferTimeout;
+        FakeFolder fakeFolder({});
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            if (op == QNetworkAccessManager::GetOperation && request.url().path().endsWith(QLatin1String("status.php"))) {
+                transferTimeout = request.transferTimeout();
+                return new FakeErrorReply(op, request, this, 500);
+            }
+            return nullptr;
+        });
+
+        ConnectionValidator val(fakeFolder.account(), nullptr);
+        QSignalSpy spy(&val, &ConnectionValidator::connectionResult);
+        val.checkServer(ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
+
+        QVERIFY(spy.wait());
+        QVERIFY(transferTimeout.has_value());
+        QCOMPARE(*transferTimeout, std::chrono::milliseconds(ConnectionValidator::DefaultCallingInterval - 5s).count());
     }
 };
 

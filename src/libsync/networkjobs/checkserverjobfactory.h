@@ -18,6 +18,9 @@
 
 #include <QJsonObject>
 
+#include <chrono>
+#include <optional>
+
 namespace OCC {
 
 class OWNCLOUDSYNC_EXPORT CheckServerJobResult
@@ -50,6 +53,13 @@ public:
     // also note we create a "one off" nam for each checkServerJob so that is parented by the job for ensured cleanup
     CoreJob *startJob(const QUrl &url, QObject *parent) override;
 
+    /**
+     * Override the transfer timeout of the status.php request, defaults to AbstractNetworkJob::httpTimeout
+     */
+    void setTimeout(std::chrono::milliseconds timeout);
+
+private:
+    std::optional<std::chrono::milliseconds> _timeout;
 };
 
 } // OCC
