@@ -26,6 +26,27 @@ using namespace std::chrono_literals;
 
 using namespace OCC;
 
+namespace {
+// QNetworkReplyHttpImpl::abort() emits finished() synchronously and keeps using the reply afterwards (d->state = Aborted; emit abortHttpRequest()).
+// Mimic that with a write to a member, so the access is in instrumented code and ASAN catches a reply deleted from within finished().
+class FakeHangingAbortReply : public FakeHangingReply
+{
+public:
+    using FakeHangingReply::FakeHangingReply;
+
+    void abort() override
+    {
+        FakeHangingReply::abort();
+        _abortReturned = true;
+    }
+
+    bool abortReturned() const { return _abortReturned; }
+
+private:
+    bool _abortReturned = false;
+};
+}
+
 class TestConnectionValidator : public QObject
 {
     Q_OBJECT
@@ -152,7 +173,7 @@ private Q_SLOTS:
             const auto path = request.url().path();
             if (op == QNetworkAccessManager::GetOperation) {
                 if (path.endsWith(QLatin1String("status.php"))) {
-                    return new FakeHangingReply(op, request, &fakeFolder);
+                    return new FakeHangingAbortReply(op, request, &fakeFolder);
                 }
             }
             return nullptr;
@@ -163,7 +184,7 @@ private Q_SLOTS:
 
         QSignalSpy spy(&val, &ConnectionValidator::connectionResult);
         QVERIFY(spy.wait());
-        qDebug()<<spy.first().first().value<ConnectionValidator::Status>();
+        QCOMPARE(spy.first().first().value<ConnectionValidator::Status>(), ConnectionValidator::Timeout);
     }
 };
 
