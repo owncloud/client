@@ -184,10 +184,12 @@ void WatcherThread::run()
         case WatchChanges::Done:
             return;
         case WatchChanges::Error:
-            // Other errors shouldn't actually happen,
-            // so sleep a bit to avoid running into the same error case in a
-            // tight loop.
-            sleep(2);
+            // This happens for example when the watched directory is removed. Wait a bit before trying again
+            // to avoid running into the same error case in a tight loop, but stop right away when asked to.
+            if (WaitForSingleObject(_stopEvent, 2000) == WAIT_OBJECT_0) {
+                return;
+            }
+            continue;
         default:
             Q_UNREACHABLE();
         }
