@@ -46,7 +46,7 @@ LogBrowser::LogBrowser(QWidget *parent)
     ui->enableLoggingButton->setChecked(ConfigFile().loggingEnabled());
     connect(ui->enableLoggingButton, &QCheckBox::toggled, this, &LogBrowser::togglePermanentLogging);
 
-    ui->httpLogButton->setChecked(ConfigFile().HttpLoggingEnabled());
+    ui->httpLogButton->setChecked(ConfigFile().httpLoggingEnabled());
     connect(ui->httpLogButton, &QCheckBox::toggled, this, [](bool enable) {
         ConfigFile().configureHttpLogging(std::make_optional(enable));
     });

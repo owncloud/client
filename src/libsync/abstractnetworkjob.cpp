@@ -37,6 +37,8 @@ namespace OCC {
 
 Q_LOGGING_CATEGORY(lcNetworkJob, "sync.networkjob", QtInfoMsg)
 
+std::chrono::seconds AbstractNetworkJob::testingHttpTimeoutOverride{0};
+
 const seconds AbstractNetworkJob::_httpTimeout = [] {
     const auto def = qEnvironmentVariableIntValue("OWNCLOUD_TIMEOUT");
     if (def <= 0) {

@@ -105,7 +105,7 @@ public:
     void setMaxLogsToKeep(int number);
 
     /** Whether to log http traffic */
-    bool HttpLoggingEnabled() const;
+    bool httpLoggingEnabled() const;
 
     /**
      * Set up HTTP logging.
@@ -151,7 +151,6 @@ public:
     QString excludeFile(ExcludedFileScope scope) const;
     static QString excludeFileFromSystem(); // doesn't access config dir
     /// Add the system and user exclude file path to the ExcludedFiles instance.
-    // todo: move this - no setter so does not particularly belong in settings.
     static void setupDefaultExcludeFilePaths(ExcludedFiles &excludedFiles);
 
 private:

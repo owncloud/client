@@ -36,12 +36,7 @@
 #include <QOperatingSystemVersion>
 #include <QStandardPaths>
 
-// #include <chrono>
-using namespace std::chrono_literals;
-
 namespace OCC {
-
-namespace chrono = std::chrono;
 
 Q_LOGGING_CATEGORY(lcConfigFile, "sync.configfile", QtInfoMsg)
 namespace  {
@@ -364,7 +359,7 @@ bool ConfigFile::pauseSyncWhenMetered() const
 void ConfigFile::setPauseSyncWhenMetered(bool isChecked)
 {
     auto settings = makeQSettings();
-    settings.setValue(monoIconsC(), isChecked);
+    settings.setValue(pauseSyncWhenMeteredC(), isChecked);
 }
 
 bool ConfigFile::monoIcons() const
@@ -423,7 +418,7 @@ void ConfigFile::setMaxLogsToKeep(int number)
 void ConfigFile::configureHttpLogging(std::optional<bool> enable)
 {
     if (enable == std::nullopt) {
-        enable = HttpLoggingEnabled();
+        enable = httpLoggingEnabled();
     }
 
     auto settings = makeQSettings();
@@ -438,7 +433,7 @@ void ConfigFile::configureHttpLogging(std::optional<bool> enable)
     }
 }
 
-bool ConfigFile::HttpLoggingEnabled() const
+bool ConfigFile::httpLoggingEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(logHttpC(), false).toBool();

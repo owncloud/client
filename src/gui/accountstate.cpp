@@ -281,9 +281,11 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
     // preserve the original restriction that server must set poll interval >= 5 seconds
     if (pollinterval.count() >= 5 && _effectivePollInterval != pollinterval)
         _effectivePollInterval = pollinterval;
-    else if (pollinterval.count() < 5)
-        qCWarning(lcAccountState) << "Capabilities provided pollinterval of less than 5 seconds. The effective poll interval remains unchanged at "
+    else if (pollinterval.count() < 5 && _effectivePollInterval != DefaultPollInterval) {
+        _effectivePollInterval = DefaultPollInterval;
+        qCWarning(lcAccountState) << "Capabilities provided pollinterval of less than 5 seconds. The effective poll interval is reset to default of "
                                   << _effectivePollInterval.count() << " seconds.";
+    }
 
     // these are both self deleting.
     // they can finish whenever, everything else can carry on.

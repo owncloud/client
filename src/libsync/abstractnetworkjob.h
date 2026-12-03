@@ -120,7 +120,7 @@ public:
      * @brief testingHttpTimeoutOverride is not for general use.
      * It is intended only for testing in very rare circumstances. Pretend you never saw this, please.
      */
-    static inline std::chrono::seconds testingHttpTimeoutOverride{0};
+    static std::chrono::seconds testingHttpTimeoutOverride;
 
     /** whether or noth this job should be restarted after authentication */
     void  setAuthenticationJob(bool b);
