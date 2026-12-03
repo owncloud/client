@@ -216,6 +216,29 @@ Result<qsizetype, FolderMan::SetupFoldersError> FolderMan::setupFoldersFromConfi
     const auto &accountsWithSettings = settings.childGroups();
     qCInfo(lcFolderMan) << "Setup folders from settings file";
 
+    // A missing vfs plugin means a broken installation, not a dead folder. Check every folder before loading any, so that
+    // neither the configuration nor the folder list is changed: addFolder() would fail, and the folder would be removed from
+    // the configuration as a dead one. With the plugin installed again, the folders are back.
+    for (const auto &account : AccountManager::instance()->accounts()) {
+        const auto accountIndex = account->account()->groupIndex();
+        if (!accountsWithSettings.contains(accountIndex)) {
+            continue;
+        }
+        settings.beginGroup(QStringLiteral("%1/Folders").arg(accountIndex));
+        const auto &folderAliases = settings.childGroups();
+        for (const auto &folderAlias : folderAliases) {
+            settings.beginGroup(folderAlias);
+            const FolderDefinition folderDefinition = FolderDefinition::load(settings, folderAlias.toUtf8());
+            settings.endGroup(); // folder alias
+            if (!VfsPluginManager::instance().isVfsPluginAvailable(folderDefinition.virtualFilesMode())) {
+                qCCritical(lcFolderMan) << "No vfs plugin for mode" << folderDefinition.virtualFilesMode() << "of folder"
+                                        << folderDefinition.localPath() << ", not loading any folders";
+                return SetupFoldersError{SetupFoldersError::Reason::VfsPluginMissing, folderDefinition.virtualFilesMode()};
+            }
+        }
+        settings.endGroup(); // accountId/Folders
+    }
+
     for (const auto &account : AccountManager::instance()->accounts()) {
         const auto accountIndex = account->account()->groupIndex();
         Q_ASSERT(!accountIndex.isEmpty());
@@ -263,14 +286,6 @@ Result<void, FolderMan::SetupFoldersError> FolderMan::addFoldersFromConfigByAcco
         // does not belong in general addFolder routine
         if (SyncJournalDb::dbIsTooNewForClient(folderDefinition.absoluteJournalPath())) {
             return SetupFoldersError{SetupFoldersError::Reason::Downgrade};
-        }
-
-        // A missing vfs plugin means a broken installation, not a dead folder. Stop before addFolder() fails and the folder
-        // is removed from the configuration below, so the folders are back once the plugin is installed again.
-        if (!VfsPluginManager::instance().isVfsPluginAvailable(folderDefinition.virtualFilesMode())) {
-            qCCritical(lcFolderMan) << "No vfs plugin for mode" << folderDefinition.virtualFilesMode() << "of folder" << folderDefinition.localPath()
-                                    << ", not loading any folders";
-            return SetupFoldersError{SetupFoldersError::Reason::VfsPluginMissing, folderDefinition.virtualFilesMode()};
         }
 
         Folder *folder = addFolder(account, folderDefinition);

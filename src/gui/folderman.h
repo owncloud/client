@@ -438,7 +438,7 @@ private:
      *
      *  The settings should be configured to group "Accounts" before it's passed to this function.
      *
-     *  returns false when a downgrade of the database is detected, true otherwise.
+     *  returns a Downgrade error when a downgrade of the database is detected.
      */
     Result<void, SetupFoldersError> addFoldersFromConfigByAccount(QSettings &settings, AccountState *account);
 
