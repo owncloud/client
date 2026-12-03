@@ -18,12 +18,12 @@
 <context>
     <name>ChecksumHeader</name>
     <message>
-        <location filename="../src/common/checksums.cpp" line="124"/>
+        <location filename="../src/common/checksums.cpp" line="123"/>
         <source>The checksum header is malformed: %1</source>
         <translation>Nagłówek sumy kontrolnej jest zniekształcony: %1</translation>
     </message>
     <message>
-        <location filename="../src/common/checksums.cpp" line="128"/>
+        <location filename="../src/common/checksums.cpp" line="127"/>
         <source>The checksum header contained an unknown checksum type &apos;%1&apos;</source>
         <translation>Nagłówek sumy kontrolnej zawierał nieznany typ sumy kontrolnej „%1</translation>
     </message>
@@ -2216,26 +2216,26 @@ Należy pamiętać, że użycie opcji wiersza poleceń rejestrowania spowoduje z
         <translation>Pobrany plik jest pusty pomimo tego, że według zapowiedzi serwera powinien mieć %1.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="775"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="772"/>
         <source>File %1 cannot be saved because of a local file name clash with %2!</source>
         <translation>Nie można zapisać pliku %1 z powodu konfliktu nazw plików lokalnych z %2!</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="860"/>
         <source>Error updating metadata: %1</source>
         <translation>Błąd podczas aktualizacji metadanych: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="420"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="799"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="831"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="866"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="796"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="828"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
         <source>The file %1 is currently in use</source>
         <translation>Plik %1 jest obecnie w użyciu</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="301"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="823"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="820"/>
         <source>File has changed since discovery</source>
         <translation>Plik został zmieniony od momentu odkrycia</translation>
     </message>
@@ -3030,8 +3030,8 @@ Należy pamiętać, że użycie opcji wiersza poleceń rejestrowania spowoduje z
     </message>
     <message>
         <location filename="../src/gui/tlserrordialog.cpp" line="72"/>
-        <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %8Expiration Date: %9&lt;/div&gt;&lt;h3&gt;Issuer: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %11&lt;br/&gt;Unit: %12&lt;br/&gt;Country: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
-        <translation>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;z certyfikatem %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organizacja: %2&lt;br/&gt;Jednostka: %3&lt;br/&gt;Kraj: %4&lt;/p&gt;&lt;p&gt;Odcisk palca (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Odcisk palca (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Odcisk palca (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Data wejścia w życie: %8Data wygaśnięcia: %9&lt;/div&gt;&lt;h3&gt;Wydawca: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organizacja: %11&lt;br/&gt;Jednostka: %12&lt;br/&gt;Kraj: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</translation>
+        <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %7Expiration Date: %8&lt;/div&gt;&lt;h3&gt;Issuer: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %10&lt;br/&gt;Unit: %11&lt;br/&gt;Country: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -3167,7 +3167,7 @@ Należy pamiętać, że użycie opcji wiersza poleceń rejestrowania spowoduje z
 <context>
     <name>OCC::ValidateChecksumHeader</name>
     <message>
-        <location filename="../src/common/checksums.cpp" line="388"/>
+        <location filename="../src/common/checksums.cpp" line="385"/>
         <source>The downloaded file does not match the checksum, it will be resumed. &apos;%1&apos; != &apos;%2&apos;</source>
         <translation>Pobrany plik nie pasuje do sumy kontrolnej, zostanie wznowiony. &apos;%1&apos; != &apos;%2&apos;</translation>
     </message>
@@ -3193,48 +3193,48 @@ Należy pamiętać, że użycie opcji wiersza poleceń rejestrowania spowoduje z
 <context>
     <name>OCC::VfsWinPrivate</name>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="595"/>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="598"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="591"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="594"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="632"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="628"/>
         <source>Could not find StorageProviderState property %1</source>
         <translation>Nie można znaleźć właściwości StorageProviderState %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="646"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="642"/>
         <source>Could not find StorageFolder for %1 error: %2</source>
         <translation>Nie można znaleźć folderu StorageFolder dla błędu %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="656"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="652"/>
         <source>Could not retrieve StorageFolder for %1 %2 (0x%3)</source>
         <translation>Nie można pobrać folderu StorageFolder dla %1 %2 (0x%3)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="690"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="686"/>
         <source>The folder is used by a different client: %1</source>
         <translation>Folder jest używany przez innego klienta: %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="713"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="709"/>
         <source>Error registering StorageProvider for %1: %2 (0x%3)</source>
         <translation>Błąd podczas rejestrowania StorageProvider dla %1: %2 (0x%3)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="748"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="744"/>
         <source>Unable to connect sync root: %1 error: %2</source>
         <translation>Nie można połączyć się z rootem synchronizacji: błąd %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="685"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="681"/>
         <source>%1 is managed by another sync client</source>
         <translation>%1 jest zarządzany przez innego klienta synchronizacji</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="700"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="696"/>
         <source>Downgrading the folder from %1 to %2 is not supported</source>
         <translation>Obniżenie wersji folderu z %1 do %2 nie jest obsługiwane</translation>
     </message>
