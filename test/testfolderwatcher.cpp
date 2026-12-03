@@ -292,14 +292,16 @@ private Q_SLOTS:
         };
 
         const QString before = watchedPath + QStringLiteral("/before");
-        touch(before);
-        QTRY_VERIFY_WITH_TIMEOUT(reported(before), 15000);
+        // the watcher thread may not watch yet, so keep touching until it reports the file
+        QTRY_VERIFY_WITH_TIMEOUT((touch(before), reported(before)), 15000);
 
+        QSignalSpy lostChanges(watcher.get(), &FolderWatcher::lostChanges);
         QVERIFY(QDir(watchedPath).removeRecursively());
         QTRY_VERIFY(QDir().mkpath(watchedPath));
         const QString after = watchedPath + QStringLiteral("/after");
-        // the watcher only notices the new directory on its next attempt, so keep touching until it reports the file
+        // the watcher only notices the new directory on its next attempt, and has to report the gap as lost changes
         QTRY_VERIFY_WITH_TIMEOUT((touch(after), reported(after)), 15000);
+        QVERIFY(!lostChanges.isEmpty());
 
         QVERIFY(QDir(watchedPath).removeRecursively());
         // give the watcher thread time to run into the error and start waiting before the next attempt
