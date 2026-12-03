@@ -318,16 +318,17 @@ private Q_SLOTS:
                     {QStringLiteral("id"), spaceId}, {QStringLiteral("eTag"), QStringLiteral("1")}, {QStringLiteral("webDavUrl"), acc->davUrl().toString()}}}};
         const QByteArray drivesReply = QJsonDocument(QJsonObject{{QStringLiteral("value"), QJsonArray{drive}}}).toJson();
         // hold the drives back until the account is connected, like the delayed reply in the GUI test run
-        bool serveDrives = false;
-        fakeAm->setOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
-            if (request.url().path().endsWith(QLatin1String("/graph/v1.0/me/drives"))) {
-                if (!serveDrives) {
-                    return new FakeErrorReply(op, request, fakeAm, 503);
+        auto serveDrives = std::make_shared<bool>(false);
+        fakeAm->setOverride(
+            [serveDrives, drivesReply, fakeAm](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+                if (request.url().path().endsWith(QLatin1String("/graph/v1.0/me/drives"))) {
+                    if (!*serveDrives) {
+                        return new FakeErrorReply(op, request, fakeAm, 503);
+                    }
+                    return new FakePayloadReply(op, request, drivesReply, fakeAm);
                 }
-                return new FakePayloadReply(op, request, drivesReply, fakeAm);
-            }
-            return nullptr;
-        });
+                return nullptr;
+            });
 
         TestUtils::TestUtilsPrivate::AccountStateRaii accountState(
             AccountManager::instance()->addAccount(acc), &TestUtils::TestUtilsPrivate::accountStateDeleter);
@@ -352,7 +353,7 @@ private Q_SLOTS:
         QVERIFY(!folder->canSync());
         QCOMPARE(syncStarted.count(), 0);
 
-        serveDrives = true;
+        *serveDrives = true;
         // SpacesManager::refresh() is private; its refresh timer is what fetches the drives again
         auto *refreshTimer = acc->spacesManager()->findChild<QTimer *>();
         QVERIFY(refreshTimer);
