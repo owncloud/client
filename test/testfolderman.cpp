@@ -364,6 +364,11 @@ private Q_SLOTS:
 
         QTRY_VERIFY(!syncFinished.isEmpty());
         QVERIFY(fakeAm->currentRemoteState().find(QStringLiteral("Folder1")));
+
+        // removing the account only schedules the folder for deletion; its folder watcher has to be gone before the temp dir is deleted
+        const QPointer<Folder> folderGuard(folder);
+        accountState.reset();
+        QTRY_VERIFY(folderGuard.isNull());
     }
 };
 
