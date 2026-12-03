@@ -292,8 +292,6 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
     // trying to keep this simple: just run it again in an hour (or whatever the _fetchServerSettingsInterval turns out to be)
     QTimer::singleShot(_fetchServerSettingsInterval, this, &AccountState::fetchServerSettings);
     _queueGuard.unblock();
-    // ehhhhhhh - this is only needed to trigger readyForSync is called again by whoever, as it should now pass. Not a fan.
-    emit isConnectedChanged();
 }
 
 
@@ -677,12 +675,7 @@ void AccountState::setSettingUp(bool settingUp)
 }
 bool AccountState::readyForSync() const
 {
-    // this is highly questionable.
-    // first, this explains why the folders aren't ever syncing after refactoring the fetchServerSettings job. Folder::canSync calls this and
-    // that is checked when trying to enqueue the folder
-    // net is that because we can't cleanly get rid of the fetshServerSettingsJob (yet) this always returns false! or at least it does
-    // on first folder load.
-    return !_needsServerSettingsRefresh && isConnected();
+    return _account && _account->hasCapabilities() && isConnected();
 }
 
 } // namespace OCC
