@@ -442,7 +442,12 @@ void FolderMan::onSpacesAdded(const QUuid &accountId, QList<GraphApi::Space *> s
             newUnsyncedSpaces.remove(space);
         else if (_folders.contains(accountId) && _folders[accountId].contains(space->id())) {
             newUnsyncedSpaces.remove(space);
-            _folders[accountId][space->id()]->setAvailable(true);
+            Folder *folder = _folders[accountId][space->id()];
+            folder->setAvailable(true);
+            // a folder restored from the config was skipped when the account connected because its space was not known yet
+            if (folder->canSync()) {
+                _scheduler->enqueueFolder(folder);
+            }
         }
     }
 
