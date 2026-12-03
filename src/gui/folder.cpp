@@ -275,7 +275,7 @@ bool Folder::canSync() const
 {
     if (!_engine || !_accountState || !_accountState->account() || !_folderWatcher)
         return false;
-    return isAvailable() && !syncPaused() && _accountState->readyForSync() && isReady() && _accountState->account()->hasCapabilities();
+    return isAvailable() && !syncPaused() && _accountState->readyForSync() && isReady();
 }
 
 bool Folder::isReady() const

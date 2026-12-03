@@ -78,7 +78,6 @@
  * -------------------
  *
  * - Adler32 (requires zlib)
- * - MD5
  * - SHA1
  * - SHA256
  * - SHA3-256 (requires Qt 5.9)
@@ -306,9 +305,7 @@ QByteArray ComputeChecksum::computeNow(QIODevice *device, CheckSums::Algorithm a
         [[fallthrough]];
     case CheckSums::Algorithm::SHA256:
         [[fallthrough]];
-    case CheckSums::Algorithm::SHA1:
-        [[fallthrough]];
-    case CheckSums::Algorithm::MD5: {
+    case CheckSums::Algorithm::SHA1: {
         QCryptographicHash crypto(static_cast<QCryptographicHash::Algorithm>(algorithm));
         if (crypto.addData(device)) {
             return crypto.result().toHex();

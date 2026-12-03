@@ -43,7 +43,7 @@ class SyncJournalDb;
  * Returns the highest-quality checksum in a 'checksums'
  * property retrieved from the server.
  *
- * Example: "ADLER32:1231 SHA1:ab124124 MD5:2131affa21"
+ * Example: "ADLER32:1231 SHA1:ab124124"
  *       -> "SHA1:ab124124"
  */
 OCSYNC_EXPORT QByteArray findBestChecksum(const QByteArray &checksums);
