@@ -186,7 +186,7 @@ public:
      *
      * Path: checksums/supportedTypes
      * Default: []
-     * Possible entries: "Adler32", "MD5", "SHA1"
+     * Possible entries: "Adler32", "SHA1"
      */
     QList<OCC::CheckSums::Algorithm> supportedChecksumTypes() const;
 
@@ -199,8 +199,8 @@ public:
     OCC::CheckSums::Algorithm preferredUploadChecksumType() const;
 
     /**
-     * Helper that returns the preferredUploadChecksumType() if set, or one
-     * of the supportedChecksumTypes() if it isn't.
+     * Helper that returns the preferredUploadChecksumType(), which already falls
+     * back to one of the supportedChecksumTypes() or SHA1.
      */
     CheckSums::Algorithm uploadChecksumType() const;
 
