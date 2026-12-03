@@ -22,3 +22,6 @@ tools.system.package_manager:mode=check
 # CMAKE_OSX_ARCHITECTURES=x86_64, and runs its own x86_64 tools under Rosetta.
 qt/*:tools.build.cross_building:cross_build=False
 qt/*:tools.cmake.cmaketoolchain:system_name=
+# qtkeychain's translations come from Qt's lrelease, which is x86_64 here and
+# runs under Rosetta as well; the recipe refuses them unless it can run it.
+qtkeychain/*:tools.build.cross_building:can_run=True
