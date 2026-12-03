@@ -311,11 +311,15 @@ private Q_SLOTS:
         acc->setCapabilities({acc->url(), TestUtils::testCapabilities()});
 
         const QString spaceId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        // the definition drops the trailing slash of the dav url; Folder::webDavUrl() asserts that the space url matches it
+        FolderDefinition definition(acc->davUrl(), spaceId, QStringLiteral("Personal"));
+        definition.setLocalPath(localDir.canonicalPath());
+        definition.setJournalPath(SyncJournalDb::makeDbName(definition.localPath()));
         const QJsonObject drive{{QStringLiteral("id"), spaceId}, {QStringLiteral("driveType"), QStringLiteral("personal")},
             {QStringLiteral("name"), QStringLiteral("Personal")},
             {QStringLiteral("root"),
-                QJsonObject{
-                    {QStringLiteral("id"), spaceId}, {QStringLiteral("eTag"), QStringLiteral("1")}, {QStringLiteral("webDavUrl"), acc->davUrl().toString()}}}};
+                QJsonObject{{QStringLiteral("id"), spaceId}, {QStringLiteral("eTag"), QStringLiteral("1")},
+                    {QStringLiteral("webDavUrl"), definition.webDavUrl().toString()}}}};
         const QByteArray drivesReply = QJsonDocument(QJsonObject{{QStringLiteral("value"), QJsonArray{drive}}}).toJson();
         // hold the drives back until the account is connected, like the delayed reply in the GUI test run
         auto serveDrives = std::make_shared<bool>(false);
@@ -333,9 +337,6 @@ private Q_SLOTS:
         TestUtils::TestUtilsPrivate::AccountStateRaii accountState(
             AccountManager::instance()->addAccount(acc), &TestUtils::TestUtilsPrivate::accountStateDeleter);
 
-        FolderDefinition definition(acc->davUrl(), spaceId, QStringLiteral("Personal"));
-        definition.setLocalPath(localDir.canonicalPath());
-        definition.setJournalPath(SyncJournalDb::makeDbName(definition.localPath()));
         Folder *folder = folderman->addFolder(accountState.get(), definition);
         QVERIFY(folder);
         // what addFoldersFromConfigByAccount does while the spaces manager is still empty
