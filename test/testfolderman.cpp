@@ -13,6 +13,7 @@
 #include "folderman.h"
 #include "accountstate.h"
 
+#include "common/vfs.h"
 #include "guiutility.h"
 #include "testutils/testutils.h"
 
@@ -237,6 +238,29 @@ private Q_SLOTS:
         // normalise the name
         QCOMPARE(folderman->findGoodPathForNewSyncFolder(dirPath, QStringLiteral("            Bo:*<>!b          "), folderType, uuid),
             QString(dirPath + QStringLiteral("/Bo____!b")));
+    }
+
+    // A folder whose Folder object can't be built, for instance because its vfs plugin is missing,
+    // must be refused without a crash.
+    void testAddFolderFailsWithoutVfsPlugin()
+    {
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::WindowsCfApi)) {
+            QSKIP("The test needs a vfs mode without a plugin, but this build has the WindowsCfApi plugin");
+        }
+
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir dir2(dir.path());
+        QVERIFY(dir2.mkpath(QStringLiteral("noplugin")));
+        const QString path = dir2.canonicalPath() + QStringLiteral("/noplugin");
+
+        auto newAccountState = createDummyAccount();
+        auto definition = TestUtils::createDummyFolderDefinition(newAccountState->account(), path);
+        definition.setVirtualFilesMode(Vfs::WindowsCfApi);
+
+        FolderMan *folderman = TestUtils::folderMan();
+        QVERIFY(!folderman->addFolder(newAccountState.get(), definition));
+        QVERIFY(!folderman->folder(newAccountState->account()->uuid(), definition.spaceId()));
     }
 
     void testSpacesSyncRootAndFolderCreation()
