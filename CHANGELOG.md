@@ -50,7 +50,6 @@ ownCloud admins and users.
 
 ## Summary
 
-* Bugfix - Fix compatibility with extra-cmake-modules-6.19.0: [#12374](https://github.com/owncloud/client/pull/12374)
 * Bugfix - Replace icon from Remix Icon with the Font Awesome version: [#12664](https://github.com/owncloud/client/pull/12664)
 * Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
@@ -58,12 +57,6 @@ ownCloud admins and users.
 * Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
 
 ## Details
-
-* Bugfix - Fix compatibility with extra-cmake-modules-6.19.0: [#12374](https://github.com/owncloud/client/pull/12374)
-
-   Fix runtime crash at startup with ECM 6.19.
-
-   https://github.com/owncloud/client/pull/12374
 
 * Bugfix - Replace icon from Remix Icon with the Font Awesome version: [#12664](https://github.com/owncloud/client/pull/12664)
 
