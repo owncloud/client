@@ -17,6 +17,7 @@
         "opengl/system#6f9ec82b4eaae8c6f97135229c90738c",
         "nlohmann_json/3.11.3#45828be26eb619a2e04ca517bb7b828d",
         "md4c/0.5.3#41354a2d07f7ed2989489e1a7eaf8aea",
+        "linux-syscall-support/cci.20200813#fb0ff4daaa161a8bc30c06c61b3d9b08",
         "libxml2/2.15.4#b1d48779fff4188fe512d3d6cf97c54a",
         "libselinux/3.6#d6262583c7596b22bf3ba73df2a3e0a0",
         "libsecret/0.21.7#c02d8a4cee0a21b06cfd414629cd2b0c",
@@ -28,6 +29,7 @@
         "libgpg-error/1.61#aa75ce267c34ebc279a98621322e4d8c",
         "libgcrypt/1.12.2#e77e52accbb2d32c9ada41a9f2fbb850",
         "libffi/3.4.8#a045c00fb26779635e3bed40e80c5254",
+        "libcrashreporter-qt/cci.20261202#86226a122331e343514667b8e0885bf6",
         "libcap/2.78#49ad5ecc797164ef0f16a3eeee856401",
         "kdsingleapplication/1.2.0#7e810ce31c10879058dc2181c753ba44",
         "icu/79.1#bd9b5a2133ef3356a4ad9f6e9343ba89",
@@ -42,7 +44,8 @@
         "double-conversion/3.4.0#c0874562516574e178be24cc615f7f45",
         "dbus/1.15.8#6809a65bc3bbddde4fa118e4a538d4cc",
         "bzip2/1.0.8#c470882369c2d95c5c77e970c0c7e321",
-        "brotli/1.2.1#edc0b7d57e13bfb675278fdf511971b0"
+        "brotli/1.2.1#edc0b7d57e13bfb675278fdf511971b0",
+        "breakpad/cci.20210521#e8daa4e58272c8961863d728cfb54f8f"
     ],
     "build_requires": [
         "zstd/1.5.7#b68ca8e3de04ba5957761751d1d661f4",
