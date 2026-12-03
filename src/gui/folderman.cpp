@@ -264,6 +264,15 @@ bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState 
             return false;
         }
 
+        // A missing vfs plugin means a broken installation, not a dead folder. Keep the definition, so the folder comes back
+        // once the plugin is there again.
+        if (!VfsPluginManager::instance().isVfsPluginAvailable(folderDefinition.virtualFilesMode())) {
+            qCWarning(lcFolderMan) << "No vfs plugin for mode" << folderDefinition.virtualFilesMode() << ", not loading folder"
+                                   << folderDefinition.localPath() << ". Its definition stays in the configuration.";
+            settings.endGroup(); // folder alias
+            continue;
+        }
+
         Folder *folder = addFolder(account, folderDefinition);
         if (!folder) {
             // basically something went wrong when trying to recreate the Folder. Most egregious situation is the user deleted the
