@@ -54,6 +54,9 @@ class OwncloudClientConan(ConanFile):
         "qt/*:with_libjpeg": "libjpeg",
         "qt/*:with_odbc": False,
         "qt/*:with_pq": False,
+        # qtkeychain_<lang>.qm, which the client loads next to Qt's translations
+        # (src/gui/main.cpp); without them qtkeychain's messages stay English.
+        "qtkeychain/*:with_translations": True,
     }
 
     def configure(self):
