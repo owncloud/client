@@ -204,7 +204,7 @@ void FolderMan::registerFolderWithSocketApi(Folder *folder)
         _socketApi->slotRegisterPath(folder);
 }
 
-std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
+Result<qsizetype, FolderMan::SetupFoldersError> FolderMan::setupFoldersFromConfig()
 {
     setSyncEnabled(false);
 
@@ -225,8 +225,9 @@ std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
         }
 
         // Process config for this account.
-        if (!addFoldersFromConfigByAccount(settings, account)) {
-            return {};
+        auto result = addFoldersFromConfigByAccount(settings, account);
+        if (!result) {
+            return result.error();
         }
     }
     settings.endGroup(); // "Accounts"
@@ -240,10 +241,10 @@ std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
     return _folders.size();
 }
 
-bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState *account)
+Result<void, FolderMan::SetupFoldersError> FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState *account)
 {
     if (!account || !account->account() || !account->account()->spacesManager())
-        return false;
+        return SetupFoldersError{SetupFoldersError::Reason::Downgrade};
 
     QList<QByteArray> deadFolders;
 
@@ -261,16 +262,15 @@ bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState 
         // this can only happen when loading from config
         // does not belong in general addFolder routine
         if (SyncJournalDb::dbIsTooNewForClient(folderDefinition.absoluteJournalPath())) {
-            return false;
+            return SetupFoldersError{SetupFoldersError::Reason::Downgrade};
         }
 
-        // A missing vfs plugin means a broken installation, not a dead folder. Keep the definition, so the folder comes back
-        // once the plugin is there again.
+        // A missing vfs plugin means a broken installation, not a dead folder. Stop before addFolder() fails and the folder
+        // is removed from the configuration below, so the folders are back once the plugin is installed again.
         if (!VfsPluginManager::instance().isVfsPluginAvailable(folderDefinition.virtualFilesMode())) {
-            qCWarning(lcFolderMan) << "No vfs plugin for mode" << folderDefinition.virtualFilesMode() << ", not loading folder"
-                                   << folderDefinition.localPath() << ". Its definition stays in the configuration.";
-            settings.endGroup(); // folder alias
-            continue;
+            qCCritical(lcFolderMan) << "No vfs plugin for mode" << folderDefinition.virtualFilesMode() << "of folder" << folderDefinition.localPath()
+                                    << ", not loading any folders";
+            return SetupFoldersError{SetupFoldersError::Reason::VfsPluginMissing, folderDefinition.virtualFilesMode()};
         }
 
         Folder *folder = addFolder(account, folderDefinition);
@@ -316,7 +316,7 @@ bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState 
     int unsyncedCount = _unsyncedSpaces.contains(accountId) ? _unsyncedSpaces[accountId].count() : 0;
     emit unsyncedSpaceCountChanged(accountId, unsyncedCount, spaceCount);
 
-    return true;
+    return {};
 }
 
 void FolderMan::setUpInitialSyncFolders(AccountState *accountState, bool useVfs)

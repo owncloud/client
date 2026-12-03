@@ -265,7 +265,7 @@ private Q_SLOTS:
         QVERIFY(!folderman->folder(newAccountState->account()->uuid(), definition.spaceId()));
     }
 
-    // A configured folder whose vfs plugin is missing is not loaded, but its definition must stay in the configuration,
+    // Loading a configured folder whose vfs plugin is missing must fail without removing the folder from the configuration,
     // so the folder is back once the plugin is installed again.
     void testLoadFolderWithoutVfsPluginKeepsSettings()
     {
@@ -293,7 +293,10 @@ private Q_SLOTS:
         }
 
         FolderMan *folderman = TestUtils::folderMan();
-        QVERIFY(folderman->setupFoldersFromConfig().has_value());
+        const auto result = folderman->setupFoldersFromConfig();
+        QVERIFY(!result);
+        QCOMPARE(result.error().reason, FolderMan::SetupFoldersError::Reason::VfsPluginMissing);
+        QCOMPARE(result.error().vfsMode, Vfs::WindowsCfApi);
         QVERIFY(!folderman->folder(newAccountState->account()->uuid(), definition.spaceId()));
 
         auto settings = ConfigFile::makeQSettings();

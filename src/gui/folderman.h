@@ -17,6 +17,7 @@
 
 #include "gui/owncloudguilib.h"
 
+#include "common/result.h"
 #include "folder.h"
 #include "scheduling/syncscheduler.h"
 
@@ -90,6 +91,22 @@ public:
         SpacesFolder,
     };
 
+    /**
+     * Why setupFoldersFromConfig() refused to load the configured folders.
+     */
+    struct SetupFoldersError
+    {
+        enum class Reason {
+            /// a folder's database was written by a newer client
+            Downgrade,
+            /// the vfs plugin for a folder's virtual files mode can't be loaded
+            VfsPluginMissing,
+        };
+        Reason reason;
+        /// the mode whose plugin is missing, for Reason::VfsPluginMissing
+        Vfs::Mode vfsMode = Vfs::Off;
+    };
+
     // Refactoring todo: why does this duplicate most of the folder definition?
     struct SyncConnectionDescription
     {
@@ -161,12 +178,13 @@ public:
     /**
      *  loads all folders from the config into the manager.
      *
-     *  returns empty if a downgrade of a folder was detected
-     *  otherwise it will return the number of folders that were set up (this can be zero when no folders were previously configured).
+     *  returns an error if a downgrade of a folder was detected or if the vfs plugin of a folder is missing, without touching the
+     *  configuration. Otherwise it returns the number of folders that were set up (this can be zero when no folders were previously
+     *  configured).
      *
      *  emits folderListChanged
      */
-    std::optional<qsizetype> setupFoldersFromConfig();
+    Result<qsizetype, SetupFoldersError> setupFoldersFromConfig();
 
     /**
      *
@@ -422,7 +440,7 @@ private:
      *
      *  returns false when a downgrade of the database is detected, true otherwise.
      */
-    bool addFoldersFromConfigByAccount(QSettings &settings, AccountState *account);
+    Result<void, SetupFoldersError> addFoldersFromConfigByAccount(QSettings &settings, AccountState *account);
 
     // tests folder def for minimum reqs
     bool validateFolderDefinition(const FolderDefinition &folderDefinition);
