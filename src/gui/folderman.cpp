@@ -20,6 +20,7 @@
 #include "accountstate.h"
 #include "common/asserts.h"
 #include "configfile.h"
+#include "filesystem.h"
 #include "folder.h"
 #include "foldermanagement/folderbuilder.h"
 #include "foldermanagement/foldermanagementutils.h"
@@ -38,6 +39,7 @@
 #include "common/utility_win.h"
 #endif
 
+#include <QFile>
 #include <QMessageBox>
 #include <QMutableSetIterator>
 #include <QNetworkProxy>

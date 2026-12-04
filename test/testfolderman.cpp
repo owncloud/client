@@ -11,6 +11,7 @@
 
 #include "common/utility.h"
 #include "folderman.h"
+#include "foldermanagement/foldermanagementutils.h"
 #include "accountstate.h"
 
 #include "common/vfs.h"
@@ -308,6 +309,66 @@ private Q_SLOTS:
         // But in our sync root that should just be fine
         QVERIFY(folderman->checkPathValidity(dirPath + QStringLiteral("/OurSpacesSyncRoot/OurSpacesFolder"), FolderMan::NewFolderType::SpacesFolder, ourUuid)
                 .isNull());
+    }
+
+    void testRemoveLocalFolder()
+    {
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir dir2(dir.path());
+        QVERIFY(dir2.mkpath(QStringLiteral("toRemove/sub")));
+        {
+            QFile f(dir2.filePath(QStringLiteral("toRemove/file.txt")));
+            QVERIFY(f.open(QFile::WriteOnly));
+            f.write("hello");
+        }
+
+        const QString toRemove = dir2.filePath(QStringLiteral("toRemove"));
+        QVERIFY(QFileInfo(toRemove).isDir());
+        FolderManagementUtils::removeLocalFolder(toRemove);
+        // Moved to trash or deleted recursively, either way it is gone.
+        QVERIFY(!QFileInfo::exists(toRemove));
+
+        // A missing folder is a no-op, and must not crash.
+        FolderManagementUtils::removeLocalFolder(dir2.filePath(QStringLiteral("does-not-exist")));
+
+        // Guard rails: the home directory and filesystem roots are never removed.
+        // Checked through the predicate so a broken guard cannot trash the home of the developer.
+        QVERIFY(FolderManagementUtils::isProtectedLocalFolderPath(QStringLiteral("/")));
+        const QString home = QFileInfo(QDir::homePath()).canonicalFilePath();
+        if (!home.isEmpty()) {
+            QVERIFY(FolderManagementUtils::isProtectedLocalFolderPath(home));
+        }
+        QVERIFY(!FolderManagementUtils::isProtectedLocalFolderPath(dir2.canonicalPath()));
+    }
+
+    void testLocalFoldersOfAccount()
+    {
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir dir2(dir.path());
+        QVERIFY(dir2.mkpath(QStringLiteral("ownCloud")));
+        QVERIFY(dir2.mkpath(QStringLiteral("elsewhere")));
+
+        auto accountState = createDummyAccount();
+        FolderMan *folderman = TestUtils::folderMan();
+
+        const QString first = dir2.filePath(QStringLiteral("ownCloud"));
+        const QString second = dir2.filePath(QStringLiteral("elsewhere"));
+        QVERIFY(folderman->addFolder(accountState.get(), TestUtils::createDummyFolderDefinition(accountState->account(), first)));
+        QVERIFY(folderman->addFolder(accountState.get(), TestUtils::createDummyFolderDefinition(accountState->account(), second)));
+
+        // A sync connection outside the default sync root is reported as well.
+        const auto canonical = [](const QString &path) { return QFileInfo(QDir::cleanPath(path)).canonicalFilePath(); };
+        QStringList reported;
+        for (const QString &path : FolderManagementUtils::localFoldersOfAccount(accountState.get())) {
+            reported << canonical(path);
+        }
+        QCOMPARE(reported.size(), 2);
+        QVERIFY(reported.contains(canonical(first)));
+        QVERIFY(reported.contains(canonical(second)));
+
+        QVERIFY(FolderManagementUtils::localFoldersOfAccount(nullptr).isEmpty());
     }
 };
 
