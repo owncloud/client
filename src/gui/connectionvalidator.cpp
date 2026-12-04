@@ -54,10 +54,6 @@ ConnectionValidator::ConnectionValidator(Account *account, QObject *parent)
 
 ConnectionValidator::~ConnectionValidator()
 {
-    if (_checkServerJob) {
-        delete _checkServerJob;
-        _checkServerJob = nullptr;
-    }
 }
 
 void ConnectionValidator::setClearCookies(bool clearCookies)
@@ -291,10 +287,6 @@ void ConnectionValidator::reportResult(Status status)
     if (OC_ENSURE(!_finished)) {
         _finished = true;
         qCDebug(lcConnectionValidator) << status << _duration.duration();
-        if (_checkServerJob) {
-            delete _checkServerJob;
-            _checkServerJob = nullptr;
-        }
         Q_EMIT connectionResult(status, _errors);
     }
 }
