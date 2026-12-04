@@ -576,6 +576,9 @@ private:
      */
     bool _vfsIsReady = false;
 
+    // set by wipeForRemoval(): the vfs must not be started any more
+    bool _wipedForRemoval = false;
+
     // does the folder have a corresponding space on the server? folderman will update the value based on info we get
     // from spaces manager.
     bool _available = true;

@@ -436,6 +436,10 @@ void Folder::createGuiLog(const QString &filename, LogStatus status, int count,
 
 void Folder::startVfs()
 {
+    // the constructor queues this call, so the folder may have been removed in the meantime
+    if (_wipedForRemoval)
+        return;
+
     if (!_accountState || !_accountState->account())
         return;
 
@@ -752,6 +756,11 @@ void Folder::slotTerminateSync(const QString &reason)
 
 void Folder::wipeForRemoval()
 {
+    // No vfs start from here on, nor any of its signals: waiting for an aborting sync below and the vfs' stop() both run
+    // the event loop, which can deliver a start still queued from the constructor or a started() of an async vfs setup.
+    _wipedForRemoval = true;
+    disconnect(_vfs, nullptr, this, nullptr);
+
     // note we don't have to abort any running sync here as the folderman aborts and pauses the folder before this function is ever called.
     // however, using an assert I identified that at this stage the sync may still be running as it has not finished aborting yet.
     // key to the delayed finish seems to be the OwncloudPropagator which runs it's abort async and has potentially many child jobs already in flight.
