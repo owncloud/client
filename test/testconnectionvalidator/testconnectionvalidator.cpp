@@ -26,6 +26,27 @@ using namespace std::chrono_literals;
 
 using namespace OCC;
 
+namespace {
+// QNetworkReplyHttpImpl::abort() emits finished() synchronously and keeps using the reply afterwards (d->state = Aborted; emit abortHttpRequest()).
+// Mimic that with a write to a member, so the access is in instrumented code and ASAN catches a reply deleted from within finished().
+class FakeHangingAbortReply : public FakeHangingReply
+{
+public:
+    using FakeHangingReply::FakeHangingReply;
+
+    void abort() override
+    {
+        FakeHangingReply::abort();
+        _abortReturned = true;
+    }
+
+    bool abortReturned() const { return _abortReturned; }
+
+private:
+    bool _abortReturned = false;
+};
+}
+
 class TestConnectionValidator : public QObject
 {
     Q_OBJECT
@@ -141,6 +162,30 @@ private Q_SLOTS:
         QVERIFY(spy.wait());
         QCOMPARE(spy.first().first().value<ConnectionValidator::Status>(), status);
         QCOMPARE(reachedStage, failStage);
+    }
+
+    void testTimeout()
+    {
+        QScopedValueRollback<std::chrono::seconds> rollback(AbstractNetworkJob::httpTimeout, 1s);
+
+        FakeFolder fakeFolder({});
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            const auto path = request.url().path();
+            if (op == QNetworkAccessManager::GetOperation) {
+                if (path.endsWith(QLatin1String("status.php"))) {
+                    return new FakeHangingAbortReply(op, request, &fakeFolder);
+                }
+            }
+            return nullptr;
+        });
+
+        ConnectionValidator val(fakeFolder.account(), nullptr);
+
+        val.checkServer(ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
+
+        QSignalSpy spy(&val, &ConnectionValidator::connectionResult);
+        QVERIFY(spy.wait());
+        QCOMPARE(spy.first().first().value<ConnectionValidator::Status>(), ConnectionValidator::Timeout);
     }
 };
 
