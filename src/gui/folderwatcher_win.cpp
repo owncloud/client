@@ -79,6 +79,12 @@ WatcherThread::WatchChanges WatcherThread::watchChanges(size_t fileNotifyBufferS
         }
 
         _parent->_ready = true;
+        if (_changesLostSinceError) {
+            // anything that changed while we could not watch went unnoticed
+            _changesLostSinceError = false;
+            Q_EMIT lostChanges();
+            Q_EMIT changed({_path});
+        }
 
         HANDLE handles[] = { _resultEvent, _stopEvent };
         DWORD result = WaitForMultipleObjects(
@@ -107,6 +113,14 @@ WatcherThread::WatchChanges WatcherThread::watchChanges(size_t fileNotifyBufferS
                 qCWarning(lcFolderWatcher) << "GetOverlappedResult error" << Utility::formatWinError(errorCode);
                 return WatchChanges::Error;
             }
+        }
+
+        if (dwBytesReturned == 0) {
+            // the system could not record the changes, the buffer does not hold any entries
+            qCDebug(lcFolderWatcher) << "No change entries were returned, triggering a generic change";
+            Q_EMIT lostChanges();
+            Q_EMIT changed({_path});
+            continue;
         }
 
         processEntries(pFileNotifyBuffer);
@@ -168,9 +182,6 @@ void WatcherThread::closeHandle()
 
 void WatcherThread::run()
 {
-    _resultEvent = CreateEvent(nullptr, true, false, nullptr);
-    _stopEvent = CreateEvent(nullptr, true, false, nullptr);
-
     // If this buffer fills up before we've extracted its data we will lose
     // change information. Therefore start big.
     size_t bufferSize = 4096 * 10;
@@ -184,10 +195,13 @@ void WatcherThread::run()
         case WatchChanges::Done:
             return;
         case WatchChanges::Error:
-            // Other errors shouldn't actually happen,
-            // so sleep a bit to avoid running into the same error case in a
-            // tight loop.
-            sleep(2);
+            // This happens for example when the watched directory is removed. Wait a bit before trying again
+            // to avoid running into the same error case in a tight loop, but stop right away when asked to.
+            _changesLostSinceError = true;
+            if (WaitForSingleObject(_stopEvent, 2000) == WAIT_OBJECT_0) {
+                return;
+            }
+            continue;
         default:
             Q_UNREACHABLE();
         }
@@ -200,14 +214,17 @@ WatcherThread::WatcherThread(FolderWatcherPrivate *parent, const QString &path)
     , _path(path + (path.endsWith(QLatin1Char('/')) ? QString() : QStringLiteral("/")))
     , _longPath(FileSystem::longWinPath(_path))
     , _directory(nullptr)
-    , _resultEvent(nullptr)
-    , _stopEvent(nullptr)
+    // create the events before the thread starts, stop() may be called before run() gets going
+    , _resultEvent(CreateEvent(nullptr, true, false, nullptr))
+    , _stopEvent(CreateEvent(nullptr, true, false, nullptr))
 {
 }
 
 WatcherThread::~WatcherThread()
 {
     closeHandle();
+    CloseHandle(_resultEvent);
+    CloseHandle(_stopEvent);
 }
 
 void WatcherThread::stop()

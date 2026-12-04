@@ -268,6 +268,49 @@ private Q_SLOTS:
         mkdir(dir);
         QVERIFY(waitForPathChanged(dir));
     }
+
+#ifdef Q_OS_WIN
+    // Removing the watched directory makes the pending ReadDirectoryChangesW call fail. The watcher thread has to retry
+    // until the directory is back, and still stop right away when the watcher is destroyed.
+    void testWatchedDirectoryRemoved()
+    {
+        auto tempDir = TestUtils::createTempDir();
+        QVERIFY(tempDir.isValid());
+        const QString watchedPath = QDir(tempDir.path()).canonicalPath() + QStringLiteral("/watched");
+        QVERIFY(QDir().mkpath(watchedPath));
+
+        auto watcher = std::make_unique<FolderWatcherForTests>();
+        watcher->init(watchedPath);
+        QSignalSpy spy(watcher.get(), &FolderWatcher::pathChanged);
+        const auto reported = [&spy](const QString &path) {
+            for (const auto &args : std::as_const(spy)) {
+                if (args.first().value<QSet<QString>>().contains(path)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        const QString before = watchedPath + QStringLiteral("/before");
+        // the watcher thread may not watch yet, so keep touching until it reports the file
+        QTRY_VERIFY_WITH_TIMEOUT((touch(before), reported(before)), 15000);
+
+        QSignalSpy lostChanges(watcher.get(), &FolderWatcher::lostChanges);
+        QVERIFY(QDir(watchedPath).removeRecursively());
+        QTRY_VERIFY(QDir().mkpath(watchedPath));
+        const QString after = watchedPath + QStringLiteral("/after");
+        // the watcher only notices the new directory on its next attempt, and has to report the gap as lost changes
+        QTRY_VERIFY_WITH_TIMEOUT((touch(after), reported(after)), 15000);
+        QVERIFY(!lostChanges.isEmpty());
+
+        QVERIFY(QDir(watchedPath).removeRecursively());
+        // give the watcher thread time to run into the error and start waiting before the next attempt
+        QTest::qWait(500);
+        Utility::ChronoElapsedTimer timer;
+        watcher.reset();
+        QVERIFY2(timer.duration() < 1500ms, "stopping the watcher waited for the retry delay");
+    }
+#endif
 };
 
 #ifdef Q_OS_MAC
