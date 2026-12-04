@@ -639,7 +639,7 @@ bool ProcessDirectoryJob::isMove(
 
     // Verify the checksum where possible
     if (!base._checksumHeader.isEmpty() && item->_type == ItemTypeFile && base._type == ItemTypeFile) {
-        if (computeLocalChecksum(base._checksumHeader, _discoveryData->_localDir + path._original, item)) {
+        if (computeLocalChecksum(base._checksumHeader, _discoveryData->_localDir + path._local, item)) {
             qCInfo(lcDisco) << "checking checksum of potential rename " << path._original << item->_checksumHeader << base._checksumHeader;
             if (item->_checksumHeader != base._checksumHeader) {
                 qCInfo(lcDisco) << "Not a move, checksums differ";

@@ -18,12 +18,12 @@
 <context>
     <name>ChecksumHeader</name>
     <message>
-        <location filename="../src/common/checksums.cpp" line="124"/>
+        <location filename="../src/common/checksums.cpp" line="123"/>
         <source>The checksum header is malformed: %1</source>
         <translation>Заглавната част на контролната сума е нарушена: %1</translation>
     </message>
     <message>
-        <location filename="../src/common/checksums.cpp" line="128"/>
+        <location filename="../src/common/checksums.cpp" line="127"/>
         <source>The checksum header contained an unknown checksum type &apos;%1&apos;</source>
         <translation>Заглавната част на контролната сума съдържа неизвестен тип контролна сума &apos;%1&apos;</translation>
     </message>
@@ -2219,26 +2219,26 @@ Note that using any logging command line options will override the settings.</so
         <translation>Изтегленият файл е празен, въпреки че сървърът е посочил, че би трябвало да е %1.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="775"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="772"/>
         <source>File %1 cannot be saved because of a local file name clash with %2!</source>
         <translation>Файлът %1 не може да бъде запазен, тъй като името на местния файл е в конфликт с името на файла %2!</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="860"/>
         <source>Error updating metadata: %1</source>
         <translation>Грешка при актуализирането на метаданните: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="420"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="799"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="831"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="866"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="796"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="828"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
         <source>The file %1 is currently in use</source>
         <translation>Файлът %1 се използва в момента</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="301"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="823"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="820"/>
         <source>File has changed since discovery</source>
         <translation>Файлът е променен от последната проверка</translation>
     </message>
@@ -3033,8 +3033,8 @@ Note that using any logging command line options will override the settings.</so
     </message>
     <message>
         <location filename="../src/gui/tlserrordialog.cpp" line="72"/>
-        <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %8Expiration Date: %9&lt;/div&gt;&lt;h3&gt;Issuer: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %11&lt;br/&gt;Unit: %12&lt;br/&gt;Country: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
-        <translation>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;със сертификат %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Организация: %2&lt;br/&gt;Отдел: %3&lt;br/&gt;Държава: %4&lt;/p&gt;&lt;p&gt;Отпечатък (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Първичен отпечатък (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Отпечатък (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Дата на влизане в сила: %8Дата на изтичане на срока на валидност: %9&lt;/div&gt;&lt;h3&gt;Издател: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Организация: %11&lt;br/&gt;Отдел: %12&lt;br/&gt;Държава: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</translation>
+        <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %7Expiration Date: %8&lt;/div&gt;&lt;h3&gt;Issuer: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %10&lt;br/&gt;Unit: %11&lt;br/&gt;Country: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -3170,7 +3170,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::ValidateChecksumHeader</name>
     <message>
-        <location filename="../src/common/checksums.cpp" line="388"/>
+        <location filename="../src/common/checksums.cpp" line="385"/>
         <source>The downloaded file does not match the checksum, it will be resumed. &apos;%1&apos; != &apos;%2&apos;</source>
         <translation>Изтегленият файл не съответства на контролната сума, той ще бъде възстановен. &apos;%1&apos; != &apos;%2&apos;</translation>
     </message>
@@ -3196,48 +3196,48 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::VfsWinPrivate</name>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="595"/>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="598"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="591"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="594"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="632"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="628"/>
         <source>Could not find StorageProviderState property %1</source>
         <translation>Свойството StorageProviderState %1 не бе намерено</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="646"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="642"/>
         <source>Could not find StorageFolder for %1 error: %2</source>
         <translation>StorageFolder за %1 не бе намерен, грешка: %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="656"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="652"/>
         <source>Could not retrieve StorageFolder for %1 %2 (0x%3)</source>
         <translation>StorageFolder за %1 %2 не можа да бъде изтеглен (0x%3)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="690"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="686"/>
         <source>The folder is used by a different client: %1</source>
         <translation>Папката се използва от друг клиент: %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="713"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="709"/>
         <source>Error registering StorageProvider for %1: %2 (0x%3)</source>
         <translation>Грешка при регистриране на StorageProvider за %1: %2 (0x%3)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="748"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="744"/>
         <source>Unable to connect sync root: %1 error: %2</source>
         <translation>Неуспешно свързване с корена за синхронизиране: %1 грешка: %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="685"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="681"/>
         <source>%1 is managed by another sync client</source>
         <translation>%1 се управлява от друг клиент за синхронизация</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="700"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="696"/>
         <source>Downgrading the folder from %1 to %2 is not supported</source>
         <translation>Понижаването на папката от %1 до %2 не се поддържа</translation>
     </message>

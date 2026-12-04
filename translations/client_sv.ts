@@ -18,12 +18,12 @@
 <context>
     <name>ChecksumHeader</name>
     <message>
-        <location filename="../src/common/checksums.cpp" line="124"/>
+        <location filename="../src/common/checksums.cpp" line="123"/>
         <source>The checksum header is malformed: %1</source>
         <translation>Kontrollsummehuvudet är felaktigt utformat: %1</translation>
     </message>
     <message>
-        <location filename="../src/common/checksums.cpp" line="128"/>
+        <location filename="../src/common/checksums.cpp" line="127"/>
         <source>The checksum header contained an unknown checksum type &apos;%1&apos;</source>
         <translation>Checksummans huvud innehåller en okänd checksumma av typ &apos;%1&apos;</translation>
     </message>
@@ -2219,26 +2219,26 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
         <translation>Den nedladdade filen är tom men servern sa att den skulle vara %1.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="775"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="772"/>
         <source>File %1 cannot be saved because of a local file name clash with %2!</source>
         <translation>Filen %1 kan inte sparas på grund av en lokal filnamnskonflikt med %2!</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="860"/>
         <source>Error updating metadata: %1</source>
         <translation>Fel vid uppdatering av metadata: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="420"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="799"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="831"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="866"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="796"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="828"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
         <source>The file %1 is currently in use</source>
         <translation>Filen %1 används för närvarande</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="301"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="823"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="820"/>
         <source>File has changed since discovery</source>
         <translation>Filen har ändrats sedan upptäckten</translation>
     </message>
@@ -3033,8 +3033,8 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     </message>
     <message>
         <location filename="../src/gui/tlserrordialog.cpp" line="72"/>
-        <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %8Expiration Date: %9&lt;/div&gt;&lt;h3&gt;Issuer: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %11&lt;br/&gt;Unit: %12&lt;br/&gt;Country: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
-        <translation>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;med certifikatet %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organisation: %2&lt;br/&gt;Enhet: %3&lt;br/&gt;Land: %4&lt;/p&gt;&lt;p&gt;Fingeravtryck (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingeravtryck (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Fingeravtryck (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Gäller från: %8Giltigt till: %9&lt;/div&gt;&lt;h3&gt;Utfärdare: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organisation: %11&lt;br/&gt;Enhet: %12&lt;br/&gt;Land: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</translation>
+        <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %7Expiration Date: %8&lt;/div&gt;&lt;h3&gt;Issuer: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %10&lt;br/&gt;Unit: %11&lt;br/&gt;Country: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -3170,7 +3170,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
 <context>
     <name>OCC::ValidateChecksumHeader</name>
     <message>
-        <location filename="../src/common/checksums.cpp" line="388"/>
+        <location filename="../src/common/checksums.cpp" line="385"/>
         <source>The downloaded file does not match the checksum, it will be resumed. &apos;%1&apos; != &apos;%2&apos;</source>
         <translation>Den hämtade filen stämmer inte överens med kontrollsumman. Hämtningen återupptas. &apos;%1&apos; != &apos;%2&apos;</translation>
     </message>
@@ -3196,48 +3196,48 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
 <context>
     <name>OCC::VfsWinPrivate</name>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="595"/>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="598"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="591"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="594"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="632"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="628"/>
         <source>Could not find StorageProviderState property %1</source>
         <translation>Det gick inte att hitta egenskapen StorageProviderState %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="646"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="642"/>
         <source>Could not find StorageFolder for %1 error: %2</source>
         <translation>Det gick inte att hitta StorageFolder för %1, fel: %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="656"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="652"/>
         <source>Could not retrieve StorageFolder for %1 %2 (0x%3)</source>
         <translation>Det gick inte att hämta StorageFolder för %1 %2 (0x%3)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="690"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="686"/>
         <source>The folder is used by a different client: %1</source>
         <translation>Mappen används av en annan klient: %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="713"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="709"/>
         <source>Error registering StorageProvider for %1: %2 (0x%3)</source>
         <translation>Fel vid registrering av StorageProvider för %1: %2 (0x%3)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="748"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="744"/>
         <source>Unable to connect sync root: %1 error: %2</source>
         <translation>Det gick inte att ansluta synkroniseringsroten: %1, fel: %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="685"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="681"/>
         <source>%1 is managed by another sync client</source>
         <translation>%1 hanteras av en annan synkroniseringsklient</translation>
     </message>
     <message>
-        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="700"/>
+        <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="696"/>
         <source>Downgrading the folder from %1 to %2 is not supported</source>
         <translation>Det går inte att nedgradera mappen från %1 till %2</translation>
     </message>

@@ -41,7 +41,7 @@ void Platform::migrate()
 void Platform::setApplication(QCoreApplication *application)
 {
 #ifdef CRASHREPORTER_EXECUTABLE
-    if (ConfigFile().crashReporter()) {
+    if (ConfigFile().crashReporterEnabled()) {
         auto *crashHandler =
             new CrashReporter::Handler(QDir::tempPath(), true, QStringLiteral("%1/" CRASHREPORTER_EXECUTABLE).arg(application->applicationDirPath()));
         connect(application, &QCoreApplication::aboutToQuit, this, [crashHandler] { delete crashHandler; });

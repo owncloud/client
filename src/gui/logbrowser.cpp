@@ -43,18 +43,18 @@ LogBrowser::LogBrowser(QWidget *parent)
 
     ui->locationLabel->setText(Logger::instance()->temporaryFolderLogDirPath());
 
-    ui->enableLoggingButton->setChecked(ConfigFile().automaticLogDir());
+    ui->enableLoggingButton->setChecked(ConfigFile().loggingEnabled());
     connect(ui->enableLoggingButton, &QCheckBox::toggled, this, &LogBrowser::togglePermanentLogging);
 
-    ui->httpLogButton->setChecked(ConfigFile().logHttp());
+    ui->httpLogButton->setChecked(ConfigFile().httpLoggingEnabled());
     connect(ui->httpLogButton, &QCheckBox::toggled, this, [](bool enable) {
         ConfigFile().configureHttpLogging(std::make_optional(enable));
     });
 
 
-    ui->spinBox_numberOflogsToKeep->setValue(ConfigFile().automaticDeleteOldLogs());
+    ui->spinBox_numberOflogsToKeep->setValue(ConfigFile().maxLogsToKeep());
     connect(ui->spinBox_numberOflogsToKeep, qOverload<int>(&QSpinBox::valueChanged), this, [](int i) {
-        ConfigFile().setAutomaticDeleteOldLogs(i);
+        ConfigFile().setMaxLogsToKeep(i);
         Logger::instance()->setMaxLogFiles(i);
     });
 
@@ -86,13 +86,13 @@ void LogBrowser::setupLoggingFromConfig()
     ConfigFile config;
     auto logger = Logger::instance();
 
-    if (config.automaticLogDir()) {
+    if (config.loggingEnabled()) {
         // Don't override other configured logging
         if (logger->isLoggingToFile())
             return;
 
         logger->setupTemporaryFolderLogDir();
-        Logger::instance()->setMaxLogFiles(config.automaticDeleteOldLogs());
+        Logger::instance()->setMaxLogFiles(config.maxLogsToKeep());
     } else {
         logger->disableTemporaryFolderLogDir();
     }
@@ -101,7 +101,7 @@ void LogBrowser::setupLoggingFromConfig()
 void LogBrowser::togglePermanentLogging(bool enabled)
 {
     ConfigFile config;
-    config.setAutomaticLogDir(enabled);
+    config.setLoggingEnabled(enabled);
     setupLoggingFromConfig();
 }
 

@@ -9,17 +9,17 @@ namespace OCC {
 Q_LOGGING_CATEGORY(lcResources, "sync.networkjob.resource")
 
 namespace {
-    QString hashMd5(const QString &data)
+    QString hashSha256(const QString &data)
     {
-        QCryptographicHash hash(QCryptographicHash::Algorithm::Md5);
-        hash.addData(data.toLatin1());
+        QCryptographicHash hash(QCryptographicHash::Algorithm::Sha256);
+        hash.addData(data.toUtf8());
         return QString::fromLatin1(hash.result().toHex());
     }
 
     QString cacheKey(QNetworkReply *reply)
     {
-        const QString urlHash = hashMd5(reply->url().toString());
-        const QString eTagHash = hashMd5(reply->header(QNetworkRequest::ETagHeader).toString());
+        const QString urlHash = hashSha256(reply->url().toString());
+        const QString eTagHash = hashSha256(reply->header(QNetworkRequest::ETagHeader).toString());
 
         const auto db = QMimeDatabase();
 
