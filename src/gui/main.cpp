@@ -16,6 +16,7 @@
 
 #include "accountmanager.h"
 #include "common/restartmanager.h"
+#include "common/utility.h"
 #include "gui/application.h"
 #include "gui/logbrowser.h"
 #include "gui/networkinformation.h"
@@ -172,6 +173,18 @@ void showDowngradeDialog()
         QCoreApplication::translate("version check",
             "Some settings were configured in newer versions of this client "
             "and use features that are not available in this version"));
+    box.addButton(OCC::Application::tr("Quit"), QMessageBox::AcceptRole);
+    box.exec();
+    QTimer::singleShot(0, qApp, &QApplication::quit);
+}
+
+void showVfsPluginMissingDialog(OCC::Vfs::Mode mode)
+{
+    QMessageBox box(QMessageBox::Critical, Theme::instance()->appNameGUI(),
+        QCoreApplication::translate("vfs plugin check",
+            "The plugin for the virtual files mode \"%1\" is missing, so your sync folders can't be loaded. "
+            "Reinstall %2 to fix this. Your sync folder settings were not changed.")
+            .arg(OCC::Utility::enumToString(mode), Theme::instance()->appNameGUI()));
     box.addButton(OCC::Application::tr("Quit"), QMessageBox::AcceptRole);
     box.exec();
     QTimer::singleShot(0, qApp, &QApplication::quit);
@@ -470,12 +483,18 @@ int main(int argc, char **argv)
         // We cannot do this earlier, because the UI needs to be set up in order to
         // show sync errors. We also want to wait for the auto-updater to finish, in case it needs
         // to install an update.
-        // Set up the folders and start syncing. This includes a downgrade-detection, in which case the return value
-        // is empty. Note that the value 0 (zero) is a valid return value (non-empty), in which case
-        // the dialog is not shown.
-        if (!FolderMan::instance()->setupFoldersFromConfig().has_value()) {
-            // Empty return value: there was a downgrade detected on one of the databases
-            showDowngradeDialog();
+        // Set up the folders and start syncing. This includes a downgrade-detection and a check for the vfs plugins,
+        // which return an error. Note that the value 0 (zero) is a valid return value, in which case no dialog is shown.
+        const auto folderSetup = FolderMan::instance()->setupFoldersFromConfig();
+        if (!folderSetup) {
+            switch (folderSetup.error().reason) {
+            case FolderMan::SetupFoldersError::Reason::Downgrade:
+                showDowngradeDialog();
+                break;
+            case FolderMan::SetupFoldersError::Reason::VfsPluginMissing:
+                showVfsPluginMissingDialog(folderSetup.error().vfsMode);
+                break;
+            }
             return -1;
         }
 

@@ -11,7 +11,9 @@
 
 #include "common/utility.h"
 #include "folderman.h"
+#include "accountmanager.h"
 #include "accountstate.h"
+#include "configfile.h"
 
 #include "common/vfs.h"
 #include "guiutility.h"
@@ -261,6 +263,45 @@ private Q_SLOTS:
         FolderMan *folderman = TestUtils::folderMan();
         QVERIFY(!folderman->addFolder(newAccountState.get(), definition));
         QVERIFY(!folderman->folder(newAccountState->account()->uuid(), definition.spaceId()));
+    }
+
+    // Loading a configured folder whose vfs plugin is missing must fail without removing the folder from the configuration,
+    // so the folder is back once the plugin is installed again.
+    void testLoadFolderWithoutVfsPluginKeepsSettings()
+    {
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::WindowsCfApi)) {
+            QSKIP("The test needs a vfs mode without a plugin, but this build has the WindowsCfApi plugin");
+        }
+
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir dir2(dir.path());
+        QVERIFY(dir2.mkpath(QStringLiteral("noplugin")));
+        const QString path = dir2.canonicalPath() + QStringLiteral("/noplugin");
+
+        auto newAccountState = createDummyAccount();
+        AccountManager::instance()->saveAccount(newAccountState->account());
+        auto definition = TestUtils::createDummyFolderDefinition(newAccountState->account(), path);
+        definition.setVirtualFilesMode(Vfs::WindowsCfApi);
+
+        const QString foldersGroup = QStringLiteral("Accounts/%1/Folders").arg(newAccountState->account()->groupIndex());
+        const QString folderId = QString::fromUtf8(definition.id());
+        {
+            auto settings = ConfigFile::makeQSettings();
+            settings.beginGroup(foldersGroup + QLatin1Char('/') + folderId);
+            FolderDefinition::save(settings, definition);
+        }
+
+        FolderMan *folderman = TestUtils::folderMan();
+        const auto result = folderman->setupFoldersFromConfig();
+        QVERIFY(!result);
+        QCOMPARE(result.error().reason, FolderMan::SetupFoldersError::Reason::VfsPluginMissing);
+        QCOMPARE(result.error().vfsMode, Vfs::WindowsCfApi);
+        QVERIFY(!folderman->folder(newAccountState->account()->uuid(), definition.spaceId()));
+
+        auto settings = ConfigFile::makeQSettings();
+        settings.beginGroup(foldersGroup);
+        QVERIFY(settings.childGroups().contains(folderId));
     }
 
     void testSpacesSyncRootAndFolderCreation()
