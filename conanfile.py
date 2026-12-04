@@ -23,7 +23,12 @@ required_conan_version = "=2.34.0"
 
 class OwncloudClientConan(ConanFile):
     settings = "os", "compiler", "arch", "build_type"
+    # crashreporter: the libcrashreporter-qt package for WITH_CRASHREPORTER. On by default, because
+    # some releases and brandings ship the crash reporter; a build without it can turn it off with
+    # -o "&:crashreporter=False".
+    options = {"crashreporter": [True, False]}
     default_options = {
+        "crashreporter": True,
         "*:fPIC": True,
         # Qt does not use harfbuzz's glib integration, and with it macOS and
         # Windows got a static glib inside Qt's harfbuzz.
@@ -57,6 +62,8 @@ class OwncloudClientConan(ConanFile):
         # qtkeychain_<lang>.qm, which the client loads next to Qt's translations
         # (src/gui/main.cpp); without them qtkeychain's messages stay English.
         "qtkeychain/*:with_translations": True,
+        # The client links the sqlite3 library only; its shell is neither used nor shipped.
+        "sqlite3/*:build_executable": False,
     }
 
     def configure(self):
@@ -79,6 +86,8 @@ class OwncloudClientConan(ConanFile):
     def requirements(self):
         self.requires("extra-cmake-modules/6.8.0")
         self.requires("kdsingleapplication/1.2.0")
+        if self.options.crashreporter:
+            self.requires("libcrashreporter-qt/cci.20261202")
         self.requires("libregraphapi/1.0.4")
         self.requires("nlohmann_json/3.11.3")
         # 3.4.8: the 3.4 patch the pinned openssl recipe offers. (The recipes'
