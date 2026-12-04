@@ -1,5 +1,6 @@
 # Table of Contents
 
+* [Changelog for unreleased](#changelog-for-owncloud-desktop-client-unreleased-unreleased)
 * [Changelog for 7.2.0](#changelog-for-owncloud-desktop-client-720-2026-11-09)
 * [Changelog for 7.1.1](#changelog-for-owncloud-desktop-client-711-2026-08-27)
 * [Changelog for 7.1.0](#changelog-for-owncloud-desktop-client-710-2026-06-08)
@@ -43,6 +44,93 @@
 * [Changelog for 2.6.3](#changelog-for-owncloud-desktop-client-263-2020-06-10)
 * [Changelog for 2.6.2](#changelog-for-owncloud-desktop-client-262-2020-02-21)
 * [Changelog for 2.6.1 versions and below](#changelog-for-261-versions-and-below)
+# Changelog for ownCloud Desktop Client [unreleased] (UNRELEASED)
+
+The following sections list the changes in ownCloud Desktop Client unreleased relevant to
+ownCloud admins and users.
+
+[unreleased]: https://github.com/owncloud/client/compare/v7.2.0...master
+
+## Summary
+
+* Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
+* Bugfix - Fix a crash when Windows virtual files are hydrated or validated: [#12707](https://github.com/owncloud/client/pull/12707)
+* Bugfix - Install the application icons of themes with legacy icon names on Linux: [#12711](https://github.com/owncloud/client/pull/12711)
+* Bugfix - Don't leave a Windows on-demand download unanswered: [#12713](https://github.com/owncloud/client/pull/12713)
+* Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
+* Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
+* Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
+
+## Details
+
+* Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
+
+   The Finder Sync extension's Xcode project still targeted macOS 10.15, which
+   Xcode 27 no longer accepts, so the macOS build failed there. The extension now
+   has the client's minimum macOS, 13.0.
+
+   https://github.com/owncloud/client/pull/12705
+
+* Bugfix - Fix a crash when Windows virtual files are hydrated or validated: [#12707](https://github.com/owncloud/client/pull/12707)
+
+   The Windows virtual files plugin passed Windows a pointer from a hydration or
+   validation request after that request had returned, and Windows could then crash
+   the client while it downloaded or checked a file on demand. This was most likely
+   when the file had changed on the server. The plugin now keeps only the request's
+   keys.
+
+   https://github.com/owncloud/client/pull/12707
+
+* Bugfix - Install the application icons of themes with legacy icon names on Linux: [#12711](https://github.com/owncloud/client/pull/12711)
+
+   Themes that name their icons `<name>-icon-<size>.png` got their application icon
+   built in, but on Linux no icon was installed into the hicolor theme, so the
+   desktop file and an AppImage had no icon. The icons are now installed for both
+   naming schemes.
+
+   https://github.com/owncloud/client/pull/12711
+
+* Bugfix - Don't leave a Windows on-demand download unanswered: [#12713](https://github.com/owncloud/client/pull/12713)
+
+   The Windows virtual files plugin gave Windows no answer to a download request
+   when it found no record of the file, or when the file had changed size on the
+   server and the plugin could not restart the download. The application that
+   opened the file then hung until Windows timed out the request. The plugin now
+   fails the request instead.
+
+   https://github.com/owncloud/client/pull/12713
+
+* Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
+
+   The Conan dependency configuration now uses Qt 6.8.5, brotli 1.2.1,
+   double-conversion 3.4.0, expat 2.11.0, fontconfig 2.17.1, freetype 2.15.0, glib
+   2.90.1, harfbuzz 15.2.0, icu 79.1, libmount 2.42.4, libpng 1.6.59, md4c 0.5.3,
+   pcre2 10.49, Sparkle 2.9.6, sqlite3 3.54.1 and zlib 1.4.
+
+   https://github.com/owncloud/client/pull/12710
+   https://github.com/owncloud/client/pull/12726
+
+* Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
+
+   The GUI acceptance tests in the GUI Tests workflow now run with CuteCumber
+   (https://github.com/owncloud/cutecumber), an open source test runner for Qt
+   applications, instead of Squish. They run on Linux, locally and in CI, without a
+   license.
+
+   https://github.com/owncloud/client/pull/12725
+
+* Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
+
+   The client's dependencies are now described for Conan 2: `conanfile.py` with an
+   exact Conan pin, profiles for the four release platforms, one `conan.lock`
+   covering all of them, and `conan/update-lock.sh`, which regenerates the lock and
+   checks it for drift. A new CI workflow builds and tests the client on Linux,
+   macOS arm64 and Windows x86_64 with these dependencies, next to the Craft build.
+   This prepares the move of the build from KDE Craft to Conan and does not change
+   the current build.
+
+   https://github.com/owncloud/client/pull/12689
+
 # Changelog for ownCloud Desktop Client [7.2.0] (2026-11-09)
 
 The following sections list the changes in ownCloud Desktop Client 7.2.0 relevant to
