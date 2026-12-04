@@ -1,4 +1,5 @@
 /branding/
+/bycsbranding/
 .gitmodules
 *build*/
 *flymake*
