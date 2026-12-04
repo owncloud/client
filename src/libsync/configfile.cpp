@@ -36,30 +36,20 @@
 #include <QOperatingSystemVersion>
 #include <QStandardPaths>
 
-#include <chrono>
-using namespace std::chrono_literals;
-
 namespace OCC {
-
-namespace chrono = std::chrono;
 
 Q_LOGGING_CATEGORY(lcConfigFile, "sync.configfile", QtInfoMsg)
 namespace  {
 const QString logHttpC() { return QStringLiteral("logHttp"); }
-const QString remotePollIntervalC() { return QStringLiteral("remotePollInterval"); }
-const QString forceSyncIntervalC() { return QStringLiteral("forceSyncInterval"); }
-const QString fullLocalDiscoveryIntervalC() { return QStringLiteral("fullLocalDiscoveryInterval"); }
 const QString monoIconsC() { return QStringLiteral("monoIcons"); }
-const QString promptDeleteC() { return QStringLiteral("promptDeleteAllFiles"); }
 const QString crashReporterC() { return QStringLiteral("crashReporter"); }
 const QString optionalDesktopNotificationsC()
 {
     return QStringLiteral("optionalDesktopNotifications");
 }
-const QString updateCheckIntervalC() { return QStringLiteral("updateCheckInterval"); }
+
 const QString uiLanguageC() { return QStringLiteral("uiLanguage"); }
 const QString geometryC() { return QStringLiteral("geometry"); }
-const QString timeoutC() { return QStringLiteral("timeout"); }
 const QString automaticLogDirC() { return QStringLiteral("logToTemporaryLogDir"); }
 const QString numberOfLogsToKeepC()
 {
@@ -97,17 +87,39 @@ QString excludeFileNameC()
 } // anonymous namespace
 
 QString ConfigFile::_confDir = QString();
-const std::chrono::seconds DefaultRemotePollInterval { 30 };
-
-static chrono::milliseconds millisecondsValue(const QSettings &setting, const QString &key,
-    chrono::milliseconds defaultValue)
-{
-    return chrono::milliseconds(setting.value(key, qlonglong(defaultValue.count())).toLongLong());
-}
 
 ConfigFile::ConfigFile()
 {
     QSettings::setDefaultFormat(QSettings::IniFormat);
+}
+
+QString ConfigFile::configFile()
+{
+    return configPath() + Theme::instance()->configFileName();
+}
+
+QSettings ConfigFile::makeQSettings()
+{
+    return {configFile(), QSettings::IniFormat};
+}
+
+bool ConfigFile::exists()
+{
+    return QFileInfo::exists(configFile());
+}
+
+QString ConfigFile::configPath()
+{
+    if (_confDir.isEmpty()) {
+        // On Unix, use the AppConfigLocation for the settings, that's configurable with the XDG_CONFIG_HOME env variable.
+        // On Windows, use AppDataLocation, that's where the roaming data is and where we should store the config file
+        _confDir = QStandardPaths::writableLocation(Utility::isWindows() ? QStandardPaths::AppDataLocation : QStandardPaths::AppConfigLocation);
+    }
+    QString dir = _confDir;
+
+    if (!dir.endsWith(QLatin1Char('/')))
+        dir.append(QLatin1Char('/'));
+    return dir;
 }
 
 bool ConfigFile::setConfDir(const QString &value)
@@ -130,10 +142,56 @@ bool ConfigFile::setConfDir(const QString &value)
     return false;
 }
 
+QString ConfigFile::backup() const
+{
+    QString baseFile = configFile();
+    auto versionString = clientVersionWithBuildNumberString();
+    if (!versionString.isEmpty())
+        versionString.prepend(QLatin1Char('_'));
+    const QString backupFile =
+        QStringLiteral("%1.backup_%2%3").arg(baseFile, QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd_HHmmss")), versionString);
+
+    // If this exact file already exists it's most likely that a backup was
+    // already done. (two backup calls directly after each other, potentially
+    // even with source alterations in between!)
+    if (!QFile::exists(backupFile)) {
+        QFile f(baseFile);
+        f.copy(backupFile);
+    }
+    return backupFile;
+}
+
+QString ConfigFile::clientVersionWithBuildNumberString() const
+{
+    auto settings = makeQSettings();
+    return settings.value(clientVersionC(), QString()).toString();
+}
+
+void ConfigFile::setClientVersionWithBuildNumberString(const QString &version)
+{
+    auto settings = makeQSettings();
+    settings.setValue(clientVersionC(), version);
+}
+
+std::unique_ptr<QSettings> ConfigFile::settingsWithGroup(const QString &group)
+{
+    // this actually works by move magic
+    std::unique_ptr<QSettings> settings(new QSettings(makeQSettings()));
+    settings->beginGroup(group);
+    return settings;
+}
+
 bool ConfigFile::optionalDesktopNotifications() const
 {
     auto settings = makeQSettings();
     return settings.value(optionalDesktopNotificationsC(), true).toBool();
+}
+
+void ConfigFile::setOptionalDesktopNotifications(bool show)
+{
+    auto settings = makeQSettings();
+    settings.setValue(optionalDesktopNotificationsC(), show);
+    settings.sync();
 }
 
 std::optional<QStringList> ConfigFile::issuesWidgetFilter() const
@@ -150,20 +208,6 @@ void ConfigFile::setIssuesWidgetFilter(const QStringList &checked)
 {
     auto settings = makeQSettings();
     settings.setValue(issuesWidgetFilterC(), checked);
-    settings.sync();
-}
-
-std::chrono::seconds ConfigFile::timeout() const
-{
-    auto settings = makeQSettings();
-    const auto val = settings.value(timeoutC()).toInt(); // default to 5 min
-    return val ? std::chrono::seconds(val) : 5min;
-}
-
-void ConfigFile::setOptionalDesktopNotifications(bool show)
-{
-    auto settings = makeQSettings();
-    settings.setValue(optionalDesktopNotificationsC(), show);
     settings.sync();
 }
 
@@ -206,21 +250,8 @@ bool ConfigFile::restoreGeometryHeader(QHeaderView *header)
     return false;
 }
 
-QString ConfigFile::configPath()
-{
-    if (_confDir.isEmpty()) {
-        // On Unix, use the AppConfigLocation for the settings, that's configurable with the XDG_CONFIG_HOME env variable.
-        // On Windows, use AppDataLocation, that's where the roaming data is and where we should store the config file
-        _confDir = QStandardPaths::writableLocation(Utility::isWindows() ? QStandardPaths::AppDataLocation : QStandardPaths::AppConfigLocation);
-    }
-    QString dir = _confDir;
 
-    if (!dir.endsWith(QLatin1Char('/')))
-        dir.append(QLatin1Char('/'));
-    return dir;
-}
-
-QString ConfigFile::excludeFile(Scope scope) const
+QString ConfigFile::excludeFile(ExcludedFileScope scope) const
 {
 #ifdef Q_OS_WIN
     QNtfsPermissionCheckGuard ntfs_perm;
@@ -254,161 +285,6 @@ QString ConfigFile::excludeFileFromSystem()
     return ":/libsync/sync-exclude.lst";
 }
 
-QString ConfigFile::backup() const
-{
-    QString baseFile = configFile();
-    auto versionString = clientVersionWithBuildNumberString();
-    if (!versionString.isEmpty())
-        versionString.prepend(QLatin1Char('_'));
-    const QString backupFile =
-        QStringLiteral("%1.backup_%2%3")
-            .arg(baseFile, QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd_HHmmss")), versionString);
-
-    // If this exact file already exists it's most likely that a backup was
-    // already done. (two backup calls directly after each other, potentially
-    // even with source alterations in between!)
-    if (!QFile::exists(backupFile)) {
-        QFile f(baseFile);
-        f.copy(backupFile);
-    }
-    return backupFile;
-}
-
-QString ConfigFile::configFile()
-{
-    return configPath() + Theme::instance()->configFileName();
-}
-
-QSettings ConfigFile::makeQSettings()
-{
-    return { configFile(), QSettings::IniFormat };
-}
-
-bool ConfigFile::exists()
-{
-    return QFileInfo::exists(configFile());
-}
-
-QString ConfigFile::defaultConnection() const
-{
-    return Theme::instance()->appName();
-}
-
-void ConfigFile::storeData(const QString &group, const QString &key, const QVariant &value)
-{
-    const QString con(group.isEmpty() ? defaultConnection() : group);
-    auto settings = makeQSettings();
-
-    settings.beginGroup(con);
-    settings.setValue(key, value);
-    settings.sync();
-}
-
-void ConfigFile::removeData(const QString &group, const QString &key)
-{
-    const QString con(group.isEmpty() ? defaultConnection() : group);
-    auto settings = makeQSettings();
-
-    settings.beginGroup(con);
-    settings.remove(key);
-}
-
-bool ConfigFile::dataExists(const QString &group, const QString &key) const
-{
-    const QString con(group.isEmpty() ? defaultConnection() : group);
-    auto settings = makeQSettings();
-
-    settings.beginGroup(con);
-    return settings.contains(key);
-}
-
-chrono::milliseconds ConfigFile::remotePollInterval(std::chrono::seconds defaultVal, const QString &connection) const
-{
-    QString con(connection);
-    if (connection.isEmpty())
-        con = defaultConnection();
-
-    auto settings = makeQSettings();
-    settings.beginGroup(con);
-
-    auto defaultPollInterval { DefaultRemotePollInterval };
-
-    // The server default-capabilities was set to 60 in some server releases,
-    // which, if interpreted in milliseconds, is pretty small.
-    // If the value is above 5 seconds, it was set intentionally.
-    // Server admins have to set the value in Milliseconds!
-    // i.e. set to greater than 5000 milliseconds on the server to be effective.
-    if (defaultVal > chrono::seconds(5)) {
-        defaultPollInterval = defaultVal;
-    }
-    auto remoteInterval = millisecondsValue(settings, remotePollIntervalC(), defaultPollInterval);
-    if (remoteInterval < chrono::seconds(5)) {
-        remoteInterval = defaultPollInterval;
-        qCWarning(lcConfigFile) << "Remote Interval is less than 5 seconds, reverting to" << remoteInterval.count();
-    }
-    return remoteInterval;
-}
-
-void ConfigFile::setRemotePollInterval(chrono::milliseconds interval, const QString &connection)
-{
-    QString con(connection);
-    if (connection.isEmpty())
-        con = defaultConnection();
-
-    if (interval < chrono::seconds(5)) {
-        qCWarning(lcConfigFile) << "Remote Poll interval of " << interval.count() << " is below five seconds.";
-        return;
-    }
-    auto settings = makeQSettings();
-    settings.beginGroup(con);
-    settings.setValue(remotePollIntervalC(), qlonglong(interval.count()));
-    settings.sync();
-}
-
-chrono::milliseconds ConfigFile::forceSyncInterval(std::chrono::seconds remoteFromCapabilities, const QString &connection) const
-{
-    auto pollInterval = remotePollInterval(remoteFromCapabilities, connection);
-
-    QString con(connection);
-    if (connection.isEmpty())
-        con = defaultConnection();
-    auto settings = makeQSettings();
-    settings.beginGroup(con);
-
-    auto defaultInterval = chrono::hours(2);
-    auto interval = millisecondsValue(settings, forceSyncIntervalC(), defaultInterval);
-    if (interval < pollInterval) {
-        qCWarning(lcConfigFile) << "Force sync interval is less than the remote poll inteval, reverting to" << pollInterval.count();
-        interval = pollInterval;
-    }
-    return interval;
-}
-
-chrono::milliseconds OCC::ConfigFile::fullLocalDiscoveryInterval() const
-{
-    auto settings = makeQSettings();
-    settings.beginGroup(defaultConnection());
-    return millisecondsValue(settings, fullLocalDiscoveryIntervalC(), 1h);
-}
-
-chrono::milliseconds ConfigFile::updateCheckInterval(const QString &connection) const
-{
-    QString con(connection);
-    if (connection.isEmpty())
-        con = defaultConnection();
-    auto settings = makeQSettings();
-    settings.beginGroup(con);
-
-    auto defaultInterval = chrono::hours(10);
-    auto interval = millisecondsValue(settings, updateCheckIntervalC(), defaultInterval);
-
-    auto minInterval = chrono::minutes(5);
-    if (interval < minInterval) {
-        qCWarning(lcConfigFile) << "Update check interval less than five minutes, resetting to 5 minutes";
-        interval = minInterval;
-    }
-    return interval;
-}
 
 QString ConfigFile::uiLanguage() const
 {
@@ -447,13 +323,6 @@ QVariant ConfigFile::getValue(const QString &param, const QString &group,
     return settings.value(param, defaultValue);
 }
 
-void ConfigFile::setValue(const QString &key, const QVariant &value)
-{
-    auto settings = makeQSettings();
-
-    settings.setValue(key, value);
-}
-
 int ConfigFile::proxyType() const
 {
     if (Theme::instance()->forceSystemNetworkProxy()) {
@@ -489,19 +358,8 @@ bool ConfigFile::pauseSyncWhenMetered() const
 
 void ConfigFile::setPauseSyncWhenMetered(bool isChecked)
 {
-    setValue(pauseSyncWhenMeteredC(), isChecked);
-}
-
-bool ConfigFile::promptDeleteFiles() const
-{
     auto settings = makeQSettings();
-    return settings.value(promptDeleteC(), true).toBool();
-}
-
-void ConfigFile::setPromptDeleteFiles(bool promptDeleteFiles)
-{
-    auto settings = makeQSettings();
-    settings.setValue(promptDeleteC(), promptDeleteFiles);
+    settings.setValue(pauseSyncWhenMeteredC(), isChecked);
 }
 
 bool ConfigFile::monoIcons() const
@@ -521,37 +379,37 @@ void ConfigFile::setMonoIcons(bool useMonoIcons)
     settings.setValue(monoIconsC(), useMonoIcons);
 }
 
-bool ConfigFile::crashReporter() const
+bool ConfigFile::crashReporterEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(crashReporterC(), true).toBool();
 }
 
-void ConfigFile::setCrashReporter(bool enabled)
+void ConfigFile::setCrashReporterEnabled(bool enabled)
 {
     auto settings = makeQSettings();
     settings.setValue(crashReporterC(), enabled);
 }
 
-bool ConfigFile::automaticLogDir() const
+bool ConfigFile::loggingEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(automaticLogDirC(), false).toBool();
 }
 
-void ConfigFile::setAutomaticLogDir(bool enabled)
+void ConfigFile::setLoggingEnabled(bool enabled)
 {
     auto settings = makeQSettings();
     settings.setValue(automaticLogDirC(), enabled);
 }
 
-int ConfigFile::automaticDeleteOldLogs() const
+int ConfigFile::maxLogsToKeep() const
 {
     auto settings = makeQSettings();
     return settings.value(numberOfLogsToKeepC()).toInt();
 }
 
-void ConfigFile::setAutomaticDeleteOldLogs(int number)
+void ConfigFile::setMaxLogsToKeep(int number)
 {
     auto settings = makeQSettings();
     settings.setValue(numberOfLogsToKeepC(), number);
@@ -560,7 +418,7 @@ void ConfigFile::setAutomaticDeleteOldLogs(int number)
 void ConfigFile::configureHttpLogging(std::optional<bool> enable)
 {
     if (enable == std::nullopt) {
-        enable = logHttp();
+        enable = httpLoggingEnabled();
     }
 
     auto settings = makeQSettings();
@@ -575,31 +433,12 @@ void ConfigFile::configureHttpLogging(std::optional<bool> enable)
     }
 }
 
-bool ConfigFile::logHttp() const
+bool ConfigFile::httpLoggingEnabled() const
 {
     auto settings = makeQSettings();
     return settings.value(logHttpC(), false).toBool();
 }
 
-QString ConfigFile::clientVersionWithBuildNumberString() const
-{
-    auto settings = makeQSettings();
-    return settings.value(clientVersionC(), QString()).toString();
-}
-
-void ConfigFile::setClientVersionWithBuildNumberString(const QString &version)
-{
-    auto settings = makeQSettings();
-    settings.setValue(clientVersionC(), version);
-}
-
-std::unique_ptr<QSettings> ConfigFile::settingsWithGroup(const QString &group)
-{
-    // this actually works by move magic
-    std::unique_ptr<QSettings> settings(new QSettings(makeQSettings()));
-    settings->beginGroup(group);
-    return settings;
-}
 
 void ConfigFile::setupDefaultExcludeFilePaths(ExcludedFiles &excludedFiles)
 {

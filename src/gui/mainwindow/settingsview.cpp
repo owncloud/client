@@ -91,8 +91,7 @@ void SettingsView::loadMiscSettings()
     ConfigFile cfgFile;
     _ui->monoIconsCheckBox->setChecked(cfgFile.monoIcons());
     _ui->desktopNotificationsCheckBox->setChecked(cfgFile.optionalDesktopNotifications());
-    _ui->crashreporterCheckBox->setChecked(cfgFile.crashReporter());
-    _ui->monoIconsCheckBox->setChecked(cfgFile.monoIcons());
+    _ui->crashreporterCheckBox->setChecked(cfgFile.crashReporterEnabled());
 
     // the dropdown has to be populated before we can can pick an entry below based on the stored setting
     loadLanguageNamesIntoDropdown();
@@ -114,7 +113,7 @@ void SettingsView::saveMiscSettings()
     ConfigFile cfgFile;
     bool isChecked = _ui->monoIconsCheckBox->isChecked();
     cfgFile.setMonoIcons(isChecked);
-    cfgFile.setCrashReporter(_ui->crashreporterCheckBox->isChecked());
+    cfgFile.setCrashReporterEnabled(_ui->crashreporterCheckBox->isChecked());
 
     // the first entry, identified by index 0, means "use default", which is a special case handled below
     const QString pickedLocale = _ui->languageDropdown->currentData().toString();

@@ -17,6 +17,7 @@
 #include <QDebug>
 #include <QVariantMap>
 
+#include <chrono>
 using namespace std::chrono;
 
 namespace OCC {
@@ -59,7 +60,8 @@ int Capabilities::defaultPermissions() const
 
 std::chrono::seconds Capabilities::remotePollInterval() const
 {
-    return duration_cast<seconds>(milliseconds(_capabilities.value(QStringLiteral("core")).toMap().value(QStringLiteral("pollinterval")).toInt()));
+    int capsInterval = _capabilities.value(QStringLiteral("core")).toMap().value(QStringLiteral("pollinterval"), 0).toInt();
+    return duration_cast<seconds>(milliseconds(capsInterval));
 }
 
 bool Capabilities::notificationsAvailable() const

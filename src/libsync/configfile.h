@@ -22,7 +22,6 @@
 #include <QString>
 #include <QVariant>
 
-#include <chrono>
 #include <memory>
 #include <optional>
 
@@ -48,14 +47,6 @@ public:
 
     ConfigFile();
 
-    enum Scope {
-        UserScope,
-        SystemScope
-    };
-
-    QString excludeFile(Scope scope) const;
-    static QString excludeFileFromSystem(); // doesn't access config dir
-
     /**
      * Creates a backup of the file
      *
@@ -63,46 +54,58 @@ public:
      */
     QString backup() const;
 
+    /// Used for testing, so we do not change the user's config file.
+    // this is *only* used for testing. Try to do something here as generally we should not allow changing the config location
+    // by any rando via a public interface.
+    static bool setConfDir(const QString &value);
 
-    QString defaultConnection() const;
+    /**  Returns a new settings pre-set in a specific group. */
+    // todo: having a pointer for this is questionable - it could just be an instance which will go out of scope in the caller,
+    // which is more "normal" for QSettings.
+    // having this at all is questionable too. Generally, the callers hold/define the group name they want to use, so it's more
+    // reasonable to have them get the settings then set the group as needed in their save/restore routine. It's already convenient
+    // enough in scope of settings, so imo having a convenience function is overkill.
+    // It's still in use in several areas so I will leave it alone for now, but future should get rid of this
+    // in favor of local group specification
+    static std::unique_ptr<QSettings> settingsWithGroup(const QString &group);
 
-    /* Server poll interval in milliseconds */
-    std::chrono::milliseconds remotePollInterval(std::chrono::seconds defaultVal, const QString &connection = QString()) const;
-    /* Set poll interval. Value in milliseconds has to be larger than 5000 */
-    void setRemotePollInterval(std::chrono::milliseconds interval, const QString &connection = QString());
+    /** The client version that last used this settings file.
+        Updated by configVersionMigration() at client startup. */
+    QString clientVersionWithBuildNumberString() const;
+    void setClientVersionWithBuildNumberString(const QString &version);
 
-    /* Force sync interval, in milliseconds */
-    std::chrono::milliseconds forceSyncInterval(std::chrono::seconds remoteFromCapabilities, const QString &connection = QString()) const;
-
-    /**
-     * Interval in milliseconds within which full local discovery is required
-     *
-     * Use -1 to disable regular full local discoveries.
-     */
-    std::chrono::milliseconds fullLocalDiscoveryInterval() const;
-
+    // the following are config values that are hosted in the general settings and its associated editors
+    // these should eventually be moved to the settings impl but for now it's fairly ok to leave them here.
+    // todo #63 - these persistence routines should be moved to General Settings impl and handled by a real controller, not this config
+    // and not the gui
+    // ---------------------------
     bool monoIcons() const;
     void setMonoIcons(bool);
 
-    bool promptDeleteFiles() const;
-    void setPromptDeleteFiles(bool promptDeleteFiles);
+    // gui elemement: "show desktop notifications" checkbox
+    bool optionalDesktopNotifications() const;
+    void setOptionalDesktopNotifications(bool show);
 
-    bool crashReporter() const;
-    void setCrashReporter(bool enabled);
+    // dropdown language selector
+    QString uiLanguage() const;
+    void setUiLanguage(const QString &uiLanguage);
+
+    bool crashReporterEnabled() const;
+    void setCrashReporterEnabled(bool enabled);
 
     /** Whether to set up logging to a temp directory on startup.
      *
      * Configured via the log window. Not used if command line sets up logging.
      */
-    bool automaticLogDir() const;
-    void setAutomaticLogDir(bool enabled);
+    bool loggingEnabled() const;
+    void setLoggingEnabled(bool enabled);
 
     /** Number of log files to keep */
-    int automaticDeleteOldLogs() const;
-    void setAutomaticDeleteOldLogs(int number);
+    int maxLogsToKeep() const;
+    void setMaxLogsToKeep(int number);
 
     /** Whether to log http traffic */
-    bool logHttp() const;
+    bool httpLoggingEnabled() const;
 
     /**
      * Set up HTTP logging.
@@ -110,67 +113,51 @@ public:
      */
     void configureHttpLogging(std::optional<bool> enable = std::nullopt);
 
-    // proxy settings
+    // proxy settings from the network area of gui
     void setProxyType(
         QNetworkProxy::ProxyType proxyType, const QString &host = QString(), int port = 0, bool needsAuth = false, const QString &user = QString());
-
     int proxyType() const;
     QString proxyHostName() const;
     int proxyPort() const;
     bool proxyNeedsAuth() const;
     QString proxyUser() const;
 
+    // metered connections are only available on windows and some linux configs. In case metered connections are not supported
+    // the associated checkbox is hidden in the gui/setting is not in play
     bool pauseSyncWhenMetered() const;
     void setPauseSyncWhenMetered(bool isChecked);
+    // -------------------------------------
+    // end general settings related values
 
-    /// Used for testing, so we do not change the user's config file.
-    static bool setConfDir(const QString &value);
-
-    bool optionalDesktopNotifications() const;
-    void setOptionalDesktopNotifications(bool show);
-
+    // these are related to the checked elements in the sync errors gui. todo DC-343: move this handling to the errors gui impl
     std::optional<QStringList> issuesWidgetFilter() const;
     void setIssuesWidgetFilter(const QStringList &checked);
 
-    std::chrono::seconds timeout() const;
-
+    // todo: best moved to main window controller
     void saveGeometry(QWidget *w);
     void restoreGeometry(QWidget *w);
 
-    // how often the check about new versions runs
-    std::chrono::milliseconds updateCheckInterval(const QString &connection = QString()) const;
-
-    QString uiLanguage() const;
-    void setUiLanguage(const QString &uiLanguage);
-
+    // todo: best moved to the header impl (or related controller once we have one)
     void saveGeometryHeader(QHeaderView *header);
     bool restoreGeometryHeader(QHeaderView *header);
 
-    /** The client version that last used this settings file.
-        Updated by configVersionMigration() at client startup. */
-    QString clientVersionWithBuildNumberString() const;
-    void setClientVersionWithBuildNumberString(const QString &version);
+    // file exclude impls. as far as I can see these are only supporting the setupDefaultExcludedFiles routine but
+    // needs more investigation.
+    // in general though, this logic belongs elsewhere - most likely in the ExcludedFiles impl as look - setupDefaultExcludeFilePaths
+    // is updating the ExludedFiles instance.
+    // I just...sigh
+    enum ExcludedFileScope { UserScope, SystemScope };
 
-    /**  Returns a new settings pre-set in a specific group. */
-    static std::unique_ptr<QSettings> settingsWithGroup(const QString &group);
-
+    QString excludeFile(ExcludedFileScope scope) const;
+    static QString excludeFileFromSystem(); // doesn't access config dir
     /// Add the system and user exclude file path to the ExcludedFiles instance.
     static void setupDefaultExcludeFilePaths(ExcludedFiles &excludedFiles);
-
-protected:
-    void storeData(const QString &group, const QString &key, const QVariant &value);
-    void removeData(const QString &group, const QString &key);
-    bool dataExists(const QString &group, const QString &key) const;
 
 private:
     QVariant getValue(const QString &param, const QString &group = QString(),
         const QVariant &defaultValue = QVariant()) const;
-    void setValue(const QString &key, const QVariant &value);
 
 private:
-    typedef QSharedPointer<AbstractCredentials> SharedCreds;
-
-    static QString _oCVersion;
     static QString _confDir;
 };
 }
