@@ -177,10 +177,11 @@ You need [ORAS](https://oras.land/) to pull them. Install it as its
    for a newer `master` is not published yet. In the second case, use the `master` your branch is based on,
    or wait.
 
-2. Restore it into your Conan cache, with no remotes. Everything has to come from the archive.
+2. Restore it into an empty Conan cache, with no remotes. Everything has to come from the archive.
 
    ```bash
    conan remote remove "*"
+   conan remove "*" -c
    conan cache restore /tmp/client-deps/cache.tgz
    ```
 
@@ -188,8 +189,13 @@ You need [ORAS](https://oras.land/) to pull them. Install it as its
 
    ```powershell
    conan remote remove "*"
+   conan remove "*" -c
    conan cache restore "$env:TEMP\client-deps\cache.tgz"
    ```
+
+   `conan remove "*" -c` empties the cache first. On macOS, restoring over packages already in the cache can
+   fail with `Operation not permitted`: the archives of both macOS profiles contain the same CMake package, and
+   macOS refuses to write into its existing `CMake.app`.
 
 3. Install the dependencies and generate the CMake files into `build/`. `--build=never` makes Conan fail
    rather than build anything that the archive doesn't hold.
@@ -271,8 +277,9 @@ Notes:
   Mac without Homebrew packages.
 - **macOS Intel** builds Qt natively for x86_64 and runs its tools under Rosetta. Use Xcode 27.2 or newer:
   the linker of Xcode 26.4.1 fails on OpenSSL's x86_64 assembly in Qt's TLS plugin.
-- **Xcode 27** also needs the dup3 fix from [#12705](https://github.com/owncloud/client/pull/12705) (merged).
-  It is in the macOS profiles now; this note explains why they set `FEATURE_dup3=OFF`.
+- **Xcode 27.2's SDK** declares `dup3`, and Qt then calls it without checking the macOS version, so `QProcess`
+  crashes on every start below macOS 27. The macOS profiles build Qt with `FEATURE_dup3=OFF` for this (see the
+  comment there); keep that line.
 - **Windows**: keep `CONAN_HOME` short (see [Prerequisites](#windows)).
 
 ### Changing the dependencies
