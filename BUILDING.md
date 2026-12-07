@@ -67,11 +67,11 @@ sudo apt-get install -y --no-install-recommends \
   libxcb-image0-dev libxcb-keysyms1-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-sync-dev \
   libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-dri3-dev uuid-dev libxcb-cursor-dev \
   libxcb-dri2-0-dev libxcb-present-dev libxcb-composite0-dev libxcb-ewmh-dev libxcb-res0-dev \
-  libxcb-util-dev libgl-dev libegl-dev xkb-data libopengl0
+  libxcb-util-dev libgl-dev libegl-dev xkb-data libopengl-dev
 ```
 
-`libopengl0` provides `libOpenGL.so.0`, which the prebuilt Qt links. Without it, the client and its tests do
-not start.
+`libopengl-dev` provides `libOpenGL.so`, which the prebuilt Qt links and the `opengl/system` recipe checks for.
+`libgl-dev` alone is not enough: without `libopengl-dev`, `conan install` fails in that recipe.
 
 On another distribution you need gcc 13 and the same libraries under that distribution's package names. The
 prebuilt archive's tools also need glibc 2.28 or newer.
@@ -145,8 +145,15 @@ The fingerprint is a hash of the Conan inputs listed above, so every combination
 about 150 MB. The archives are public, and pulling them needs no login.
 
 You need [ORAS](https://oras.land/docs/installation) to pull them. CI uses version 1.3.6. On macOS
-`brew install oras` works; on Linux and Windows, download it from the
-[ORAS releases](https://github.com/oras-project/oras/releases).
+`brew install oras` works; on Windows, download it from the
+[ORAS releases](https://github.com/oras-project/oras/releases). On Linux x86_64:
+
+```bash
+sudo apt-get install -y --no-install-recommends curl ca-certificates
+curl -fsSL https://github.com/oras-project/oras/releases/download/v1.3.6/oras_1.3.6_linux_amd64.tar.gz |
+  tar -xz -C /tmp oras
+sudo install /tmp/oras /usr/local/bin/
+```
 
 1. Pull the archive for your checkout's Conan inputs.
 
@@ -300,16 +307,19 @@ commit's Conan inputs". Say in the pull request that it changes the dependencies
 
 `conan install` wrote the CMake toolchain, a CMake preset `conan-release` and two environment scripts into
 `build/`. `conanbuild` puts Conan's CMake on `PATH`. `conanrun` adds the shared libraries from the Conan cache,
-Qt among them, which the client and the tests need at runtime.
+Qt and glib among them, which the client and the tests need at runtime. The configure step needs them too:
+it runs Qt's `qtpaths`, which fails to start without the glib from the Conan cache.
 
 Linux and macOS:
 
 ```bash
 source build/conanbuild.sh
+source build/conanrun.sh
 cmake --preset conan-release -DBUILD_TESTING=ON
 cmake --build --preset conan-release
 
-source build/conanrun.sh
+# Linux only: AppConfigTest writes /etc/ownCloud/ownCloud.ini.
+sudo install -d -o "$(id -u)" -g "$(id -g)" /etc/ownCloud
 ctest --preset conan-release --output-on-failure
 ```
 
@@ -324,8 +334,9 @@ cmake --build --preset conan-release
 ctest --preset conan-release --output-on-failure -j1
 ```
 
-Useful CMake options: `-DWITH_AUTO_UPDATER=ON` builds the updater (Sparkle on macOS), as CI does;
-`-DFORCE_ASSERTS=ON` keeps assertions on in the release build.
+Useful CMake options, all of which CI sets: `-DWITH_AUTO_UPDATER=ON` builds the updater (Sparkle on macOS);
+`-DWITH_CRASHREPORTER=ON` builds the crash reporter; `-DFORCE_ASSERTS=ON` keeps assertions on in the release
+build.
 
 To run the client you built, source `conanrun` first, in the same shell:
 
@@ -335,8 +346,7 @@ To run the client you built, source `conanrun` first, in the same shell:
 
 Notes on the tests:
 
-- On Linux, `AppConfigTest` writes `/etc/ownCloud/ownCloud.ini`. Give yourself that directory first:
-  `sudo install -d -o "$(id -u)" -g "$(id -g)" /etc/ownCloud`.
+- On Linux, `AppConfigTest` writes `/etc/ownCloud/ownCloud.ini`, hence the `/etc/ownCloud` directory above.
 - On Linux, `CredentialManagerTest` uses the Secret Service through D-Bus. With a session bus but no Secret
   Service running (e.g. no GNOME Keyring or KWallet), the keychain reports an error.
 - On macOS, `CredentialManagerTest` uses your login keychain and `UtilityTest` registers a login item. Both
