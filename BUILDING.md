@@ -146,18 +146,8 @@ builder publishes for the Conan inputs of `master`: `ghcr.io/owncloud/client-dep
 The fingerprint is a hash of the Conan inputs listed above, so every combination of them has its own archive,
 about 150 MB. The archives are public, and pulling them needs no login.
 
-You need [ORAS](https://oras.land/docs/installation) to pull them. CI uses version 1.3.6. On macOS
-`brew install oras` works; on Windows, download it from the
-[ORAS releases](https://github.com/oras-project/oras/releases). On Linux x86_64:
-
-```bash
-sudo apt-get install -y --no-install-recommends curl ca-certificates
-curl -fsSL -o /tmp/oras.tar.gz \
-  https://github.com/oras-project/oras/releases/download/v1.3.6/oras_1.3.6_linux_amd64.tar.gz
-echo "66fb0ad7206f3f6fa77ed5b552049d364ccf4b50b1684554f731f76302b52ca0  /tmp/oras.tar.gz" | sha256sum -c &&
-  tar -xzf /tmp/oras.tar.gz -C /tmp oras &&
-  sudo install /tmp/oras /usr/local/bin/
-```
+You need [ORAS](https://oras.land/) to pull them. Install it as its
+[installation guide](https://oras.land/docs/installation) describes. CI uses version 1.3.6.
 
 1. Pull the archive for your checkout's Conan inputs.
 
