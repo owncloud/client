@@ -80,8 +80,9 @@ prebuilt archive's tools also need glibc 2.28 or newer.
 
 ### macOS
 
-- An Xcode whose compiler is **Apple clang 21**, the `compiler.version=21` in the macOS profiles, such as
-  Xcode 26.4 or 27.2. Check the selected one with `xcrun clang --version`. If you have several, select one with:
+- An Xcode whose compiler is **Apple clang 21**, the `compiler.version=21` in the macOS profiles. Use Xcode 27.2
+  or newer for `macos-x86_64`: Xcode 26.4.1's linker fails on OpenSSL's x86_64 assembly. Xcode 26.4 or 27.2 works
+  for `macos-armv8`. Check the selected one with `xcrun clang --version`. If you have several, select one with:
 
   ```bash
   sudo xcode-select -s /Applications/Xcode-<version>.app/Contents/Developer
@@ -183,7 +184,12 @@ You need [ORAS](https://oras.land/) to pull them. Install it as its
    conan cache restore /tmp/client-deps/cache.tgz
    ```
 
-   On Windows, restore `"$env:TEMP\client-deps\cache.tgz"` instead.
+   Windows:
+
+   ```powershell
+   conan remote remove "*"
+   conan cache restore "$env:TEMP\client-deps\cache.tgz"
+   ```
 
 3. Install the dependencies and generate the CMake files into `build/`. `--build=never` makes Conan fail
    rather than build anything that the archive doesn't hold.
@@ -265,6 +271,8 @@ Notes:
   Mac without Homebrew packages.
 - **macOS Intel** builds Qt natively for x86_64 and runs its tools under Rosetta. Use Xcode 27.2 or newer:
   the linker of Xcode 26.4.1 fails on OpenSSL's x86_64 assembly in Qt's TLS plugin.
+- **Xcode 27** also needs the dup3 fix from [#12705](https://github.com/owncloud/client/pull/12705) (merged).
+  It is in the macOS profiles now; this note explains why they set `FEATURE_dup3=OFF`.
 - **Windows**: keep `CONAN_HOME` short (see [Prerequisites](#windows)).
 
 ### Changing the dependencies
@@ -301,8 +309,9 @@ commit's Conan inputs". Say in the pull request that it changes the dependencies
 
 `conan install` wrote the CMake toolchain, a CMake preset `conan-release` and two environment scripts into
 `build/`. `conanbuild` puts Conan's CMake on `PATH`. `conanrun` adds the shared libraries from the Conan cache,
-Qt and glib among them, which the client and the tests need at runtime. The configure step needs them too:
-it runs Qt's `qtpaths`, which fails to start without the glib from the Conan cache.
+Qt and glib among them, which the client and the tests need at runtime. On Linux and macOS the configure step
+needs them too: it runs Qt's `qtpaths`, which fails to start without the glib from the Conan cache. The Windows
+steps below configure without `conanrun`, as CI does.
 
 Linux and macOS:
 
@@ -327,6 +336,12 @@ cmake --build --preset conan-release
 . build\conanrun.ps1
 ctest --preset conan-release --output-on-failure -j1
 ```
+
+If `. build\conanbuild.ps1` fails with `'conanvcvars.bat' is not recognized`, your environment has
+`NoDefaultCurrentDirectoryInExePath=1`. That stops `cmd` from running `.bat` files in the current directory,
+which Conan's launcher relies on. CI does not set it. Unset it for the session with
+`Remove-Item Env:NoDefaultCurrentDirectoryInExePath`, then run the commands again. Alternatively, run them in a
+Developer PowerShell for VS 2022.
 
 Useful CMake options, all of which CI sets: `-DWITH_AUTO_UPDATER=ON` builds the updater (Sparkle on macOS);
 `-DWITH_CRASHREPORTER=ON` builds the crash reporter; `-DFORCE_ASSERTS=ON` keeps assertions on in the release
