@@ -46,8 +46,8 @@ settings, and the client links against the C++ libraries in them.
 
 - Git, and a clone of this repository.
 - Python 3.12 or newer, for Conan and `conan/fingerprint.py`. Ubuntu 24.04's `python3` is 3.12. macOS's
-  `/usr/bin/python3` is older: install one with `brew install python@3.12` and run `python3.12` where the
-  commands below say `python3`.
+  `/usr/bin/python3` is older: install one with `brew install python@3.12` and create the venv below with
+  `python3.12 -m venv`. After that, the venv's `python3` is 3.12.
 - Ninja, as the CMake generator.
 - CMake comes from Conan (the `cmake` tool requirement in `conanfile.py`), so you don't need your own.
 
@@ -295,9 +295,9 @@ OC_RECIPES_DIR=../conan-center-index conan/update-lock.sh 'openssl/*'
 ```
 
 The script needs bash, git, `python3` and the venv's `conan` on `PATH`. It runs in a throwaway Conan home of its
-own and leaves your `CONAN_HOME` alone. On Windows, run it from Git Bash or MSYS2, as its header says, with a
-`python3` on `PATH`; a python.org venv has only `python.exe`. In WSL or on a Linux or macOS machine it needs a
-Conan venv of its own there. See its header for the other options.
+own and leaves your `CONAN_HOME` alone. On Windows, run it in WSL or on a Linux or macOS machine, with a Conan
+venv set up there as above. Git Bash works only with a real `python3` on `PATH`: a python.org venv has only
+`python.exe`, and the `python3` of the Microsoft Store alias fails. See its header for the other options.
 
 Commit `conanfile.py` and `conan.lock` together. CI checks that the lock is what the script produces.
 
