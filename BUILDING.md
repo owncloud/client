@@ -30,8 +30,8 @@ These files are the only source of truth for the dependencies, and together they
 |------------------|-------------------------|---------------------------------|-----------------------------|
 | `linux-x86_64`   | Linux x86_64            | gcc 13                          | Ubuntu 24.04 x86_64         |
 | `windows-x86_64` | Windows x86_64          | MSVC 19.4x (Visual Studio 2022) | Windows x86_64              |
-| `macos-armv8`    | macOS 13 or newer, arm64 | Apple clang 21                 | an Apple silicon Mac        |
-| `macos-x86_64`   | macOS 13 or newer, Intel | Apple clang 21                 | an Apple silicon Mac, with Rosetta |
+| `macos-armv8`    | macOS 14.4 or newer, arm64 | Apple clang 21               | an Apple silicon Mac        |
+| `macos-x86_64`   | macOS 14.4 or newer, Intel | Apple clang 21               | an Apple silicon Mac, with Rosetta |
 
 The macOS Intel dependencies are cross-built on an arm64 Mac, with `macos-armv8` as the build profile. Their
 build tools are arm64 programs, so an Intel Mac cannot use them. The Intel client and its tests run under
@@ -45,7 +45,9 @@ settings, and the client links against the C++ libraries in them.
 ### All platforms
 
 - Git, and a clone of this repository.
-- Python 3.12 or newer, for Conan and `conan/fingerprint.py`.
+- Python 3.12 or newer, for Conan and `conan/fingerprint.py`. Ubuntu 24.04's `python3` is 3.12. macOS's
+  `/usr/bin/python3` is older: install one with `brew install python@3.12` and run `python3.12` where the
+  commands below say `python3`.
 - Ninja, as the CMake generator.
 - CMake comes from Conan (the `cmake` tool requirement in `conanfile.py`), so you don't need your own.
 
@@ -93,7 +95,7 @@ prebuilt archive's tools also need glibc 2.28 or newer.
 
 - **Visual Studio 2022** (17.10 or newer), or its Build Tools, with the "Desktop development with C++" workload.
   Its MSVC 19.4x is the profile's `compiler.version=194`. Visual Studio 2026 ships MSVC 19.5x, which does not
-  match, unless you add the VS 2022 (v143) toolset.
+  match, so install Visual Studio 2022 even if you also have 2026.
 - Ninja, e.g. `winget install Ninja-build.Ninja`.
 - Git for Windows and Python from [python.org](https://www.python.org/downloads/windows/).
 - PowerShell 7 (`pwsh`). The Windows commands below are for `pwsh`.
@@ -293,9 +295,9 @@ OC_RECIPES_DIR=../conan-center-index conan/update-lock.sh 'openssl/*'
 ```
 
 The script needs bash, git, `python3` and the venv's `conan` on `PATH`. It runs in a throwaway Conan home of its
-own and leaves your `CONAN_HOME` alone. On Windows, run it in WSL or on a Linux or macOS machine; Git Bash works
-only with a `python3` on `PATH`, which a python.org venv doesn't have (it has `python.exe`). See its header for
-the other options.
+own and leaves your `CONAN_HOME` alone. On Windows, run it from Git Bash or MSYS2, as its header says, with a
+`python3` on `PATH`; a python.org venv has only `python.exe`. In WSL or on a Linux or macOS machine it needs a
+Conan venv of its own there. See its header for the other options.
 
 Commit `conanfile.py` and `conan.lock` together. CI checks that the lock is what the script produces.
 
