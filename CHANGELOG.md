@@ -57,9 +57,13 @@ ownCloud admins and users.
 * Bugfix - Fix a crash when Windows virtual files are hydrated or validated: [#12707](https://github.com/owncloud/client/pull/12707)
 * Bugfix - Install the application icons of themes with legacy icon names on Linux: [#12711](https://github.com/owncloud/client/pull/12711)
 * Bugfix - Don't leave a Windows on-demand download unanswered: [#12713](https://github.com/owncloud/client/pull/12713)
+* Bugfix - Don't crash when a sync folder can't be set up: [#12763](https://github.com/owncloud/client/issues/12763)
+* Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
 * Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
+* Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
 * Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
+* Enhancement - Document building the client with Conan: [#12706](https://github.com/owncloud/client/pull/12706)
 
 ## Details
 
@@ -100,6 +104,24 @@ ownCloud admins and users.
 
    https://github.com/owncloud/client/pull/12713
 
+* Bugfix - Don't crash when a sync folder can't be set up: [#12763](https://github.com/owncloud/client/issues/12763)
+
+   The client crashed at start when it could not set up one of the configured sync
+   folders, for example because its virtual files plugin was missing. It now drops
+   that folder and starts.
+
+   https://github.com/owncloud/client/issues/12763
+   https://github.com/owncloud/client/pull/12764
+
+* Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
+
+   Qtkeychain's messages about storing and reading credentials were shown in
+   English: the Conan builds came without its translations, and of the Craft builds
+   only the Linux ones had them where the client looks for them. qtkeychain is now
+   built with them.
+
+   https://github.com/owncloud/client/pull/12766
+
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
 
    The Conan dependency configuration now uses Qt 6.8.5, brotli 1.2.1,
@@ -119,6 +141,15 @@ ownCloud admins and users.
 
    https://github.com/owncloud/client/pull/12725
 
+* Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
+
+   The Conan builds on GitHub now build the client with the crash reporter
+   (WITH_CRASHREPORTER), from a new libcrashreporter-qt Conan package. Since the
+   Craft CI was removed, no CI build compiled its code, so changes that broke it
+   went unnoticed.
+
+   https://github.com/owncloud/client/pull/12749
+
 * Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
 
    The client's dependencies are now described for Conan 2: `conanfile.py` with an
@@ -130,6 +161,15 @@ ownCloud admins and users.
    the current build.
 
    https://github.com/owncloud/client/pull/12689
+
+* Enhancement - Document building the client with Conan: [#12706](https://github.com/owncloud/client/pull/12706)
+
+   BUILDING.md describes how to build and test the client for development on Linux,
+   Windows, macOS arm64 and macOS Intel: with the prebuilt dependency archives from
+   ghcr.io, or with the dependencies built from source by Conan. The README points
+   there instead of KDE Craft.
+
+   https://github.com/owncloud/client/pull/12706
 
 # Changelog for ownCloud Desktop Client [7.2.0] (2026-11-09)
 
