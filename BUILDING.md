@@ -152,9 +152,11 @@ You need [ORAS](https://oras.land/docs/installation) to pull them. CI uses versi
 
 ```bash
 sudo apt-get install -y --no-install-recommends curl ca-certificates
-curl -fsSL https://github.com/oras-project/oras/releases/download/v1.3.6/oras_1.3.6_linux_amd64.tar.gz |
-  tar -xz -C /tmp oras
-sudo install /tmp/oras /usr/local/bin/
+curl -fsSL -o /tmp/oras.tar.gz \
+  https://github.com/oras-project/oras/releases/download/v1.3.6/oras_1.3.6_linux_amd64.tar.gz
+echo "66fb0ad7206f3f6fa77ed5b552049d364ccf4b50b1684554f731f76302b52ca0  /tmp/oras.tar.gz" | sha256sum -c &&
+  tar -xzf /tmp/oras.tar.gz -C /tmp oras &&
+  sudo install /tmp/oras /usr/local/bin/
 ```
 
 1. Pull the archive for your checkout's Conan inputs.
