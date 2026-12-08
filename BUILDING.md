@@ -73,7 +73,8 @@ sudo apt-get install -y --no-install-recommends \
 ```
 
 `libopengl-dev` provides `libOpenGL.so`, which the prebuilt Qt links and the `opengl/system` recipe checks for.
-`libgl-dev` alone is not enough: without `libopengl-dev`, `conan install` fails in that recipe.
+`libgl-dev` alone is not enough: without `libopengl-dev`, `conan install` stops in that recipe. At runtime the
+client and its tests need its `libOpenGL.so.0`; without it, none of them starts.
 
 On another distribution you need gcc 13 and the same libraries under that distribution's package names. The
 prebuilt archive's tools also need glibc 2.28 or newer.
@@ -114,7 +115,7 @@ Linux and macOS, in the repository root:
 
 ```bash
 version="$(sed -nE 's/^required_conan_version = "=([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' conanfile.py)"
-python3 -m venv ~/.venvs/conan-owncloud
+python3 -m venv ~/.venvs/conan-owncloud   # macOS: python3.12 -m venv, see Prerequisites
 ~/.venvs/conan-owncloud/bin/pip install "conan==$version"
 
 export PATH="$HOME/.venvs/conan-owncloud/bin:$PATH"
@@ -316,9 +317,10 @@ commit's Conan inputs". Say in the pull request that it changes the dependencies
 
 `conan install` wrote the CMake toolchain, a CMake preset `conan-release` and two environment scripts into
 `build/`. `conanbuild` puts Conan's CMake on `PATH`. `conanrun` adds the shared libraries from the Conan cache,
-Qt and glib among them, which the client and the tests need at runtime. On Linux and macOS the configure step
-needs them too: it runs Qt's `qtpaths`, which fails to start without the glib from the Conan cache. The Windows
-steps below configure without `conanrun`, as CI does.
+Qt and glib among them, which the client and the tests need at runtime. On Linux the configure step needs them
+too: it runs Qt's `qtpaths`, which fails to start without the glib from the Conan cache. CI configures without
+`conanrun` only because its Linux runners have a system glib. On macOS, which has no glib in the cache,
+sourcing it early does no harm.
 
 Linux and macOS:
 
