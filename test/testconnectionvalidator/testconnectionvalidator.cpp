@@ -162,7 +162,11 @@ private Q_SLOTS:
     // and when it timed out in a later test, it used the FakeAM that test had already deleted.
     void testAccountStateCheckEndsWithAccountState()
     {
+        // Longer than the waits below: the check must not end by timing out.
+        QScopedValueRollback<std::chrono::seconds> timeout(AbstractNetworkJob::httpTimeout, 1min);
+
         QPointer<QNetworkReply> hangingReply;
+        QPointer<QObject> validator;
         {
             FakeFolder fakeFolder({});
             fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
@@ -176,8 +180,17 @@ private Q_SLOTS:
 
             Q_EMIT NetworkInformation::instance()->reachabilityChanged(NetworkInformation::Reachability::Online);
             QTRY_VERIFY(hangingReply);
+
+            // The reply belongs to the check's job, and the job to the account state's validator.
+            const auto job = hangingReply->parent();
+            QVERIFY2(job, "the reply has no parent");
+            validator = job->parent();
+            QVERIFY2(qobject_cast<ConnectionValidator *>(validator.data()),
+                qPrintable(QStringLiteral("the job's parent is %1, not a ConnectionValidator")
+                        .arg(validator ? QString::fromLatin1(validator->metaObject()->className()) : QStringLiteral("null"))));
         }
-        QTRY_VERIFY(hangingReply.isNull());
+        QTRY_VERIFY(validator.isNull());
+        QVERIFY(hangingReply.isNull());
     }
 };
 
