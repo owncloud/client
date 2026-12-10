@@ -739,12 +739,33 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
     item->_inode = localEntry.inode;
     if (dbEntry.isValid()) {
         const bool typeChange = localEntry.isDirectory != dbEntry.isDirectory();
+        // A different inode means the file was replaced, e.g. by renaming another file onto this
+        // name. mtime (in seconds) and size can match by coincidence then, so compare the content.
+        const auto localContentUnchanged = [&] {
+            if (dbEntry._inode == localEntry.inode || dbEntry._checksumHeader.isEmpty() || dbEntry._type != ItemTypeFile
+                || localEntry.type != ItemTypeFile) {
+                return true;
+            }
+            QByteArray localChecksumHeader;
+            const auto checksumHeader = ChecksumHeader::parseChecksumHeader(dbEntry._checksumHeader);
+            if (checksumHeader.isValid()) {
+                const QByteArray checksum = ComputeChecksum::computeNowOnFile(_discoveryData->_localDir + path._local, checksumHeader.type());
+                if (!checksum.isEmpty()) {
+                    localChecksumHeader = ChecksumHeader(checksumHeader.type(), checksum).makeChecksumHeader();
+                }
+            }
+            qCInfo(lcDisco) << "inode changed, checking checksum" << path._local << localChecksumHeader << dbEntry._checksumHeader;
+            // If the checksum cannot be computed, we cannot assume the contents are the same.
+            return localChecksumHeader == dbEntry._checksumHeader;
+        };
         if (!typeChange && localEntry.isVirtualFile) {
             if (noServerEntry) {
                 item->setInstruction(CSYNC_INSTRUCTION_REMOVE);
                 item->_direction = SyncFileItem::Down;
             }
-        } else if (!typeChange && ((dbEntry._modtime == localEntry.modtime && dbEntry._fileSize == localEntry.size) || localEntry.isDirectory)) {
+        } else if (!typeChange
+            && ((dbEntry._modtime == localEntry.modtime && dbEntry._fileSize == localEntry.size && localContentUnchanged())
+                || localEntry.isDirectory)) {
             // Local file unchanged.
             if (noServerEntry) {
                 item->setInstruction(CSYNC_INSTRUCTION_REMOVE);

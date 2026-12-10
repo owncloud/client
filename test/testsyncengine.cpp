@@ -448,6 +448,46 @@ private Q_SLOTS:
     }
 
     /**
+     * A file that is replaced by renaming another file onto its name has to be uploaded, even if
+     * both files have the same size and the same mtime in seconds.
+     */
+    void testReplaceByRenameWithSameSizeAndMtime()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+
+        if (filesAreDehydrated) {
+            QSKIP("This test needs the file contents on disk.");
+        }
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
+        // The journal needs real checksums: the dummy one is the same for any content.
+        fakeFolder.account()->setCapabilities({fakeFolder.account()->url(), TestUtils::testCapabilities(CheckSums::Algorithm::SHA1)});
+
+        // A/a1 and A/a2 have the same size and mtime, but different contents.
+        auto mtime = QDateTime::currentDateTimeUtc().addDays(-4);
+        mtime.setMSecsSinceEpoch(mtime.toMSecsSinceEpoch() / 1000 * 1000);
+        fakeFolder.localModifier().setContents(QStringLiteral("A/a2"), 4_B, 'B');
+        fakeFolder.localModifier().setModTime(QStringLiteral("A/a1"), mtime);
+        fakeFolder.localModifier().setModTime(QStringLiteral("A/a2"), mtime);
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+
+        // rm A/a1 && mv A/a2 A/a1
+        fakeFolder.localModifier().remove(QStringLiteral("A/a1"));
+        fakeFolder.localModifier().rename(QStringLiteral("A/a2"), QStringLiteral("A/a1"));
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+
+        QVERIFY(!fakeFolder.currentRemoteState().find(QStringLiteral("A/a2")));
+        QCOMPARE(fakeFolder.currentRemoteState().find(QStringLiteral("A/a1"))->contentChar, 'B');
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+
+        // Nothing left to do.
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
+    /**
      * Checks whether SyncFileItems have the expected properties before start
      * of propagation.
      */
