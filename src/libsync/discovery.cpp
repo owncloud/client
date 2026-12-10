@@ -741,16 +741,18 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
         const bool typeChange = localEntry.isDirectory != dbEntry.isDirectory();
         // Renaming another file onto this name gives it the inode the journal has for that other
         // file. mtime (in seconds) and size can then match by coincidence, so compare the content.
-        // Inodes that change for every file, e.g. after a restore or on a filesystem without stable
-        // file ids, are not in the journal, and those files are not hashed.
-        const auto localContentUnchanged = [&] {
+        // Only those files are hashed, not every file whose inode changed (e.g. after a restore, or
+        // on a filesystem without stable file ids). Returns nothing on a database error.
+        const auto localContentUnchanged = [&]() -> std::optional<bool> {
             if (dbEntry._inode == localEntry.inode || dbEntry._checksumHeader.isEmpty() || dbEntry._type != ItemTypeFile
                 || localEntry.type != ItemTypeFile || localEntry.size == 0) {
                 return true;
             }
             SyncJournalFileRecord otherRecord;
-            if (!_discoveryData->_statedb->getFileRecordByInode(localEntry.inode, otherRecord) || !otherRecord.isValid()
-                || otherRecord._path == dbEntry._path) {
+            if (!_discoveryData->_statedb->getFileRecordByInode(localEntry.inode, otherRecord)) {
+                return {};
+            }
+            if (!otherRecord.isValid() || otherRecord._path == dbEntry._path) {
                 return true;
             }
             const auto dbChecksum = ChecksumHeader::parseChecksumHeader(dbEntry._checksumHeader);
@@ -762,24 +764,32 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
                             << dbEntry._checksumHeader;
             // If the checksum cannot be computed, we cannot assume the contents are the same.
             // The server's hex digest may differ in case, and servers zero-pad ADLER32.
-            const auto normalized = [](const QByteArray &hex) {
+            const auto normalized = [&dbChecksum](const QByteArray &hex) {
                 const QByteArray lower = hex.toLower();
                 qsizetype i = 0;
-                while (i < lower.size() - 1 && lower.at(i) == '0') {
+                while (dbChecksum.type() == CheckSums::Algorithm::ADLER32 && i < lower.size() - 1 && lower.at(i) == '0') {
                     ++i;
                 }
                 return lower.mid(i);
             };
             return !localChecksum.isEmpty() && normalized(localChecksum) == normalized(dbChecksum.checksum());
         };
+        bool localUnchanged = localEntry.isDirectory;
+        if (!typeChange && !localEntry.isVirtualFile && !localEntry.isDirectory && dbEntry._modtime == localEntry.modtime
+            && dbEntry._fileSize == localEntry.size) {
+            const auto contentUnchanged = localContentUnchanged();
+            if (!contentUnchanged) {
+                dbError();
+                return;
+            }
+            localUnchanged = *contentUnchanged;
+        }
         if (!typeChange && localEntry.isVirtualFile) {
             if (noServerEntry) {
                 item->setInstruction(CSYNC_INSTRUCTION_REMOVE);
                 item->_direction = SyncFileItem::Down;
             }
-        } else if (!typeChange
-            && ((dbEntry._modtime == localEntry.modtime && dbEntry._fileSize == localEntry.size && localContentUnchanged())
-                || localEntry.isDirectory)) {
+        } else if (!typeChange && localUnchanged) {
             // Local file unchanged.
             if (noServerEntry) {
                 item->setInstruction(CSYNC_INSTRUCTION_REMOVE);
