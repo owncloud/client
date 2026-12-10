@@ -79,6 +79,27 @@ private Q_SLOTS:
         QCOMPARE(oidCfg.scopes(), "openid offline_access email profile");
         QCOMPARE(oidCfg.prompt(), "select_account consent");
     }
+
+    void testPromptFallsBackToTheme_data()
+    {
+        QTest::addColumn<QByteArray>("promptLine");
+        QTest::newRow("missing") << QByteArray();
+        QTest::newRow("empty") << QByteArray("Prompt=\n");
+    }
+
+    void testPromptFallsBackToTheme()
+    {
+        if (!OCC::Utility::isLinux()) {
+            QSKIP("This test only works on Linux");
+        }
+        QFETCH(QByteArray, promptLine);
+
+        auto cleanup = qScopeGuard([this]() { TestAppConfig::cleanupConfigFile(); });
+        QVERIFY(createConfigFile("[OpenIDConnect]\nClientId=your-client-id\n" + promptLine));
+
+        // without a prompt, the IdP would reuse the browser session and the user couldn't pick another account
+        QCOMPARE(OCC::AppConfig().openIdConfig().prompt(), OCC::Theme::instance()->openIdConnectPrompt());
+    }
 };
 
 QTEST_GUILESS_MAIN(TestAppConfig)

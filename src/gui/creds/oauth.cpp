@@ -43,18 +43,19 @@ namespace {
 
 const QString wellKnownPathC = QStringLiteral("/.well-known/openid-configuration");
 
-// Unknown values are skipped: QMetaEnum::keyToValue() returns -1 for them, which as a flag would set every prompt value.
-OAuth::PromptValuesSupportedFlags parsePromptValues(const QStringList &values)
+// Values the client doesn't support go to unsupported. QMetaEnum::keyToValue() returns -1 for an unknown value, which as a flag would
+// set every prompt value. "none" is the enum's empty value, and prompt=none makes no sense for an interactive login.
+OAuth::PromptValuesSupportedFlags parsePromptValues(const QStringList &values, QStringList *unsupported)
 {
     const auto metaEnum = QMetaEnum::fromType<OAuth::PromptValuesSupported>();
     OAuth::PromptValuesSupportedFlags out = OAuth::PromptValuesSupported::none;
     for (const auto &value : values) {
         bool ok = false;
         const int flag = metaEnum.keyToValue(value.toUtf8().constData(), &ok);
-        if (ok) {
+        if (ok && flag != 0) {
             out |= static_cast<OAuth::PromptValuesSupported>(flag);
         } else {
-            qCWarning(lcOauth) << "Ignoring unsupported prompt value" << value;
+            unsupported->append(value);
         }
     }
     return out;
@@ -62,7 +63,12 @@ OAuth::PromptValuesSupportedFlags parsePromptValues(const QStringList &values)
 
 OAuth::PromptValuesSupportedFlags configuredPromptValues(const OpenIdConfig &config)
 {
-    return parsePromptValues(config.prompt().split(QLatin1Char(' '), Qt::SkipEmptyParts));
+    QStringList unsupported;
+    const auto out = parsePromptValues(config.prompt().split(QLatin1Char(' '), Qt::SkipEmptyParts), &unsupported);
+    if (!unsupported.isEmpty()) {
+        qCWarning(lcOauth) << "Ignoring unsupported values in the configured prompt:" << unsupported;
+    }
+    return out;
 }
 
 OAuth::TokenEndpointAuthMethods tokenEndpointAuthMethod(const QJsonArray &supportedMethods, const QString &clientSecret)
@@ -80,10 +86,8 @@ OAuth::TokenEndpointAuthMethods tokenEndpointAuthMethod(const QJsonArray &suppor
     if (supportedMethods.contains(QStringLiteral("client_secret_post"))) {
         return Method::client_secret_post;
     }
-    if (supportedMethods.contains(QStringLiteral("none"))) {
-        return Method::none;
-    }
-    qCWarning(lcOauth) << "None of the token_endpoint_auth_methods_supported is supported, trying client_secret_post:" << supportedMethods;
+    // a client with a secret is a confidential client and has to authenticate (RFC 6749, section 3.2.1), so never fall back to none
+    qCWarning(lcOauth) << "The IdP lists no supported method to send the client secret, trying client_secret_post:" << supportedMethods;
     return Method::client_secret_post;
 }
 
@@ -116,6 +120,8 @@ OAuth::OAuth(const QUrl &serverUrl, const QString &davUser, const OpenIdConfig& 
     , _openIdConfig(openIdConfig)
     , _networkAccessManager(networkAccessManager)
     , _redirectUrl(QString("http://localhost"))
+    // also used when the .well-known request fails, so a public client never sends a Basic header
+    , _endpointAuthMethod(tokenEndpointAuthMethod({}, openIdConfig.clientSecret()))
     , _supportedPromptValues(configuredPromptValues(openIdConfig))
 {
 }
@@ -446,8 +452,12 @@ void OAuth::fetchWellKnown()
 
             const auto promptValuesSupported = data.value(QStringLiteral("prompt_values_supported")).toVariant().toStringList();
             if (!promptValuesSupported.isEmpty()) {
+                QStringList unknown;
                 // only use the configured values that the IdP supports
-                _supportedPromptValues = configuredPromptValues(_openIdConfig) & parsePromptValues(promptValuesSupported);
+                _supportedPromptValues &= parsePromptValues(promptValuesSupported, &unknown);
+                if (!unknown.isEmpty()) {
+                    qCDebug(lcOauth) << "prompt_values_supported lists values the client doesn't use:" << unknown;
+                }
             }
 
             qCDebug(lcOauth) << "parsing .well-known reply successful, auth endpoint" << _authEndpoint << "and token endpoint" << _tokenEndpoint;
