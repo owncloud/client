@@ -739,24 +739,38 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
     item->_inode = localEntry.inode;
     if (dbEntry.isValid()) {
         const bool typeChange = localEntry.isDirectory != dbEntry.isDirectory();
-        // A different inode means the file was replaced, e.g. by renaming another file onto this
-        // name. mtime (in seconds) and size can match by coincidence then, so compare the content.
+        // Renaming another file onto this name gives it the inode the journal has for that other
+        // file. mtime (in seconds) and size can then match by coincidence, so compare the content.
+        // Inodes that change for every file, e.g. after a restore or on a filesystem without stable
+        // file ids, are not in the journal, and those files are not hashed.
         const auto localContentUnchanged = [&] {
             if (dbEntry._inode == localEntry.inode || dbEntry._checksumHeader.isEmpty() || dbEntry._type != ItemTypeFile
-                || localEntry.type != ItemTypeFile) {
+                || localEntry.type != ItemTypeFile || localEntry.size == 0) {
                 return true;
             }
-            QByteArray localChecksumHeader;
-            const auto checksumHeader = ChecksumHeader::parseChecksumHeader(dbEntry._checksumHeader);
-            if (checksumHeader.isValid()) {
-                const QByteArray checksum = ComputeChecksum::computeNowOnFile(_discoveryData->_localDir + path._local, checksumHeader.type());
-                if (!checksum.isEmpty()) {
-                    localChecksumHeader = ChecksumHeader(checksumHeader.type(), checksum).makeChecksumHeader();
-                }
+            SyncJournalFileRecord otherRecord;
+            if (!_discoveryData->_statedb->getFileRecordByInode(localEntry.inode, otherRecord) || !otherRecord.isValid()
+                || otherRecord._path == dbEntry._path) {
+                return true;
             }
-            qCInfo(lcDisco) << "inode changed, checking checksum" << path._local << localChecksumHeader << dbEntry._checksumHeader;
+            const auto dbChecksum = ChecksumHeader::parseChecksumHeader(dbEntry._checksumHeader);
+            if (!dbChecksum.isValid()) {
+                return true;
+            }
+            const QByteArray localChecksum = ComputeChecksum::computeNowOnFile(_discoveryData->_localDir + path._local, dbChecksum.type());
+            qCInfo(lcDisco) << "File replaced by" << otherRecord._path << "checking checksum" << path._local << localChecksum
+                            << dbEntry._checksumHeader;
             // If the checksum cannot be computed, we cannot assume the contents are the same.
-            return localChecksumHeader == dbEntry._checksumHeader;
+            // The server's hex digest may differ in case, and servers zero-pad ADLER32.
+            const auto normalized = [](const QByteArray &hex) {
+                const QByteArray lower = hex.toLower();
+                qsizetype i = 0;
+                while (i < lower.size() - 1 && lower.at(i) == '0') {
+                    ++i;
+                }
+                return lower.mid(i);
+            };
+            return !localChecksum.isEmpty() && normalized(localChecksum) == normalized(dbChecksum.checksum());
         };
         if (!typeChange && localEntry.isVirtualFile) {
             if (noServerEntry) {
