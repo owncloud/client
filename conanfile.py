@@ -90,9 +90,8 @@ class OwncloudClientConan(ConanFile):
             self.requires("libcrashreporter-qt/cci.20261202")
         self.requires("libregraphapi/1.0.4")
         self.requires("nlohmann_json/3.11.3")
-        # 3.4.8: the 3.4 patch the pinned openssl recipe offers. (The recipes'
-        # former root conanfile.py named 3.4.7, which the recipe no longer has.)
-        self.requires("openssl/3.4.8")
+        # 3.5: the OpenSSL LTS line.
+        self.requires("openssl/3.5.10")
         self.requires("qt/6.12.1")
         self.requires("qtkeychain/0.15.0")
         self.requires("sqlite3/3.54.1")
