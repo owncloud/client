@@ -21,6 +21,11 @@ can be found on the Internet, in particular on GitHub. However, the
 authoritative repository maintained by the developers is located at
 https://github.com/owncloud/client.
 
+### Building from source
+
+The client is built with CMake, and its dependencies come from Conan. See
+[BUILDING.md](BUILDING.md) for how to build and test it on Linux, Windows and macOS.
+
 ## Reporting issues and contributing
 
 If you find any bugs or have any suggestion for improvement, please

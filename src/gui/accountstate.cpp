@@ -190,7 +190,14 @@ AccountState::AccountState(AccountPtr account)
     });
 }
 
-AccountState::~AccountState() { }
+AccountState::~AccountState()
+{
+    // A check that is still running would outlive the account state: nothing else deletes the
+    // validator, and its job and reply are the validator's children.
+    if (_connectionValidator) {
+        _connectionValidator->deleteLater();
+    }
+}
 
 std::unique_ptr<AccountState> AccountState::loadFromSettings(AccountPtr account, const QSettings &settings)
 {
