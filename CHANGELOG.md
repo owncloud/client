@@ -52,9 +52,13 @@ ownCloud admins and users.
 
 * Bugfix - Replace icon from Remix Icon with the Font Awesome version: [#12664](https://github.com/owncloud/client/pull/12664)
 * Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
+* Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
+* Bugfix - Free a running connection check with its account: [#12784](https://github.com/owncloud/client/pull/12784)
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
 * Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
+* Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
 * Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
+* Enhancement - Document building the client with Conan: [#12706](https://github.com/owncloud/client/pull/12706)
 
 ## Details
 
@@ -79,6 +83,22 @@ ownCloud admins and users.
 
    https://github.com/owncloud/client/pull/12705
 
+* Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
+
+   Qtkeychain's messages about storing and reading credentials were shown in
+   English: the Conan builds came without its translations, and of the Craft builds
+   only the Linux ones had them where the client looks for them. qtkeychain is now
+   built with them.
+
+   https://github.com/owncloud/client/pull/12766
+
+* Bugfix - Free a running connection check with its account: [#12784](https://github.com/owncloud/client/pull/12784)
+
+   A connection check that was still running when its account was removed was never
+   freed, nor were its network objects.
+
+   https://github.com/owncloud/client/pull/12784
+
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
 
    The Conan dependency configuration now uses Qt 6.8.5, brotli 1.2.1,
@@ -98,6 +118,15 @@ ownCloud admins and users.
 
    https://github.com/owncloud/client/pull/12725
 
+* Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
+
+   The Conan builds on GitHub now build the client with the crash reporter
+   (WITH_CRASHREPORTER), from a new libcrashreporter-qt Conan package. Since the
+   Craft CI was removed, no CI build compiled its code, so changes that broke it
+   went unnoticed.
+
+   https://github.com/owncloud/client/pull/12749
+
 * Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
 
    The client's dependencies are now described for Conan 2: `conanfile.py` with an
@@ -109,6 +138,15 @@ ownCloud admins and users.
    the current build.
 
    https://github.com/owncloud/client/pull/12689
+
+* Enhancement - Document building the client with Conan: [#12706](https://github.com/owncloud/client/pull/12706)
+
+   BUILDING.md describes how to build and test the client for development on Linux,
+   Windows, macOS arm64 and macOS Intel: with the prebuilt dependency archives from
+   ghcr.io, or with the dependencies built from source by Conan. The README links
+   to it.
+
+   https://github.com/owncloud/client/pull/12706
 
 # Changelog for ownCloud Desktop Client [6.0.3] (2026-01-07)
 
