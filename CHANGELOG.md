@@ -102,9 +102,9 @@ ownCloud admins and users.
 
 * Change - Remove the update channel setting: [#12461](https://github.com/owncloud/client/pull/12461)
 
-   The About dialog no longer offers a choice of update channel. Releases check the
-   stable channel and pre-releases the beta channel. An updateChannel value in the
-   configuration file is reset to stable.
+   The About dialog no longer offers a choice of update channel. Releases check for
+   updates on the stable channel, pre-releases on stable-beta. The client writes
+   updateChannel=stable to the configuration file and ignores the value.
 
    https://github.com/owncloud/client/pull/12461
 
