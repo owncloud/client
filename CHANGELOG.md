@@ -54,6 +54,7 @@ ownCloud admins and users.
 * Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
 * Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
 * Bugfix - Free a running connection check with its account: [#12784](https://github.com/owncloud/client/pull/12784)
+* Change - Remove the update channel setting: [#12461](https://github.com/owncloud/client/pull/12461)
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
 * Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
 * Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
@@ -98,6 +99,14 @@ ownCloud admins and users.
    freed, nor were its network objects.
 
    https://github.com/owncloud/client/pull/12784
+
+* Change - Remove the update channel setting: [#12461](https://github.com/owncloud/client/pull/12461)
+
+   The About dialog no longer offers a choice of update channel. Releases check the
+   stable channel and pre-releases the beta channel. An updateChannel value in the
+   configuration file is reset to stable.
+
+   https://github.com/owncloud/client/pull/12461
 
 * Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
 
@@ -158,6 +167,7 @@ ownCloud admins and users.
 ## Summary
 
 * Security - Fixing medium security vulnerability in password input handling: [#12430](https://github.com/owncloud/client/pull/12430)
+* Bugfix - Fix compatibility with extra-cmake-modules-6.19.0: [#12374](https://github.com/owncloud/client/pull/12374)
 * Change - Third party upgrades in distributed binaries: [#12364](https://github.com/owncloud/client/pull/12364)
 
 ## Details
@@ -168,6 +178,12 @@ ownCloud admins and users.
 
    https://github.com/owncloud/client/pull/12430
    https://github.com/owncloud/client/pull/12431
+
+* Bugfix - Fix compatibility with extra-cmake-modules-6.19.0: [#12374](https://github.com/owncloud/client/pull/12374)
+
+   Fix runtime crash at startup with ECM 6.19.
+
+   https://github.com/owncloud/client/pull/12374
 
 * Change - Third party upgrades in distributed binaries: [#12364](https://github.com/owncloud/client/pull/12364)
 
