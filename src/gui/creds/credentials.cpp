@@ -87,6 +87,9 @@ Credentials::Credentials(const QString &token, const QString &refreshToken, Acco
     , _ready(false)
     , _openIdConfig(AppConfig().openIdConfig())
 {
+    _refreshRetry.setSingleShot(true);
+    connect(&_refreshRetry, &QTimer::timeout, this, &Credentials::refreshAccessToken);
+
     if (!token.isEmpty() && !refreshToken.isEmpty())
         _ready = true;
 }
@@ -192,20 +195,45 @@ void Credentials::slotAuthentication(QNetworkReply *reply, QAuthenticator *authe
 
 bool Credentials::refreshAccessToken()
 {
-    if (_refreshToken.isEmpty())
+    if (!_account || _refreshToken.isEmpty())
         return false;
-    if (_oAuthJob)
+    if (_oAuthJob || _refreshRetry.isActive())
         return true;
 
     refreshAccessTokenInternal();
     return true;
 }
 
+void Credentials::cancelRefresh()
+{
+    _refreshRetry.stop();
+    const auto job = _oAuthJob;
+    _oAuthJob = nullptr;
+    if (job) {
+        // Discovery may still finish before deferred deletion. Prevent a late token POST.
+        disconnect(job.data(), &OAuth::fetchWellKnownFinished, job.data(), nullptr);
+        job->deleteLater();
+    }
+}
+
+void Credentials::handleInvalidRequest()
+{
+    cancelRefresh();
+    // Network errors may reset their own counter between OAuth rejections.
+    if (_invalidRequestRetries >= TokenRefreshMaxRetries) {
+        finishFailedRefresh();
+        return;
+    }
+    ++_invalidRequestRetries;
+    _refreshRetry.start(TokenRefreshDefaultTimeout);
+    Q_EMIT authenticationFailed();
+}
+
 void Credentials::handleRefreshError(QNetworkReply::NetworkError error, const QString &message)
 {
     Q_UNUSED(message);
 
-    _oAuthJob->deleteLater();
+    cancelRefresh();
     _tokenRefreshRetriesCount++;
     std::chrono::seconds timeout = {};
 
@@ -242,13 +270,13 @@ void Credentials::handleRefreshError(QNetworkReply::NetworkError error, const QS
         _tokenRefreshRetriesCount = 0;
         return;
     }
-    QTimer::singleShot(timeout, this, [this] { refreshAccessTokenInternal(); });
+    _refreshRetry.start(timeout);
     Q_EMIT authenticationFailed();
 }
 
 void Credentials::handleRefreshSuccess(const QString &accessToken, const QString &refreshToken)
 {
-    _oAuthJob->deleteLater();
+    cancelRefresh();
     _tokenRefreshRetriesCount = 0;
     if (refreshToken.isEmpty()) {
         qCWarning(lcCredentials) << "Refresh job succeeded but refreshToken is empty -> log out";
@@ -257,6 +285,7 @@ void Credentials::handleRefreshSuccess(const QString &accessToken, const QString
     }
     _refreshToken = refreshToken;
     if (!accessToken.isNull()) {
+        _invalidRequestRetries = 0;
         _ready = true;
         _accessToken = accessToken;
         persist();
@@ -291,11 +320,24 @@ void Credentials::refreshAccessTokenInternal()
     // parent with nam to ensure we reset when the nam is reset
     // todo: #22 - the parenting here is highly questionable, as is the use of the shared account ptr
     _oAuthJob = new AccountBasedOAuth(_account, _openIdConfig, this);
-    connect(_oAuthJob, &AccountBasedOAuth::refreshError, this, &Credentials::handleRefreshError);
-    connect(_oAuthJob, &AccountBasedOAuth::refreshFinished, this, &Credentials::handleRefreshSuccess);
+    // A reply from a previous login can arrive while a different job owns the refresh.
+    const auto job = _oAuthJob;
+    connect(job.data(), &AccountBasedOAuth::refreshError, this, [this, job](QNetworkReply::NetworkError error, const QString &message) {
+        if (job && job == _oAuthJob)
+            handleRefreshError(error, message);
+    });
+    connect(job.data(), &AccountBasedOAuth::refreshInvalidRequest, this, [this, job] {
+        if (job && job == _oAuthJob)
+            handleInvalidRequest();
+    });
+    connect(job.data(), &AccountBasedOAuth::refreshFinished, this, [this, job](const QString &accessToken, const QString &refreshToken) {
+        if (job && job == _oAuthJob)
+            handleRefreshSuccess(accessToken, refreshToken);
+    });
 
     Q_EMIT authenticationStarted();
-    _oAuthJob->refreshAuthentication(_refreshToken);
+    if (job && job == _oAuthJob)
+        job->refreshAuthentication(_refreshToken);
 }
 
 void Credentials::askFromUser()
@@ -319,6 +361,9 @@ void Credentials::askFromUser()
 
 void Credentials::askFromUserSucceeded(const QString &token, const QString &refreshToken)
 {
+    cancelRefresh();
+    _tokenRefreshRetriesCount = 0;
+    _invalidRequestRetries = 0;
     _accessToken = token;
     _refreshToken = refreshToken;
     _ready = true;
@@ -333,6 +378,12 @@ void Credentials::askFromUserSucceeded(const QString &token, const QString &refr
 
 void Credentials::askFromUserLogout()
 {
+    const bool active = !_oAuthJob.isNull();
+    cancelRefresh();
+    _tokenRefreshRetriesCount = 0;
+    _invalidRequestRetries = 0;
+    if (active)
+        Q_EMIT authenticationFailed();
     Q_EMIT requestLogout();
     if (_requestAuth) {
         delete _requestAuth;
@@ -370,10 +421,16 @@ void Credentials::invalidateToken()
 
 void Credentials::forgetSensitiveData()
 {
+    const bool active = !_oAuthJob.isNull();
+    cancelRefresh();
+    _tokenRefreshRetriesCount = 0;
+    _invalidRequestRetries = 0;
     // need to be done before invalidateToken, so it actually deletes the refresh_token from the keychain
     // to do, make that more explicit
     _refreshToken.clear();
     invalidateToken();
+    if (active)
+        Q_EMIT authenticationFailed();
 }
 
 void Credentials::persist()

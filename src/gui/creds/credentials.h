@@ -20,9 +20,10 @@
 #include "oauth.h"
 
 #include <QMap>
+#include <QNetworkRequest>
 #include <QSslCertificate>
 #include <QSslKey>
-#include <QNetworkRequest>
+#include <QTimer>
 
 class QNetworkReply;
 class QAuthenticator;
@@ -76,7 +77,8 @@ public:
 protected:
     bool networkAvailable();
 
-
+    void cancelRefresh();
+    void handleInvalidRequest();
     void handleRefreshError(QNetworkReply::NetworkError error, const QString &message);
     void handleRefreshSuccess(const QString &accessToken, const QString &refreshToken);
     void finishFailedRefresh();
@@ -96,6 +98,8 @@ protected:
     bool _ready = false;
     const OpenIdConfig _openIdConfig;
     int _tokenRefreshRetriesCount = 0;
+    int _invalidRequestRetries = 0;
+    QTimer _refreshRetry;
 
     QPointer<AccountBasedOAuth> _oAuthJob;
 

@@ -156,6 +156,7 @@ Q_SIGNALS:
     // this can either come from refreshAuthentication or the fetchWellKnown's
     // checkServerJob
     void refreshError(QNetworkReply::NetworkError error, const QString &errorString);
+    void refreshInvalidRequest();
     void refreshFinished(const QString &accessToken, const QString &refreshToken);
 
 protected:
