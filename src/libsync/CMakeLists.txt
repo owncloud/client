@@ -73,8 +73,13 @@ INSTALL(
     FILES
         ${CMAKE_CURRENT_BINARY_DIR}/owncloudlib.h
         logger.h
-        network/accessmanager.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/${APPLICATION_SHORTNAME}/libsync
+)
+# Keep the installed layout identical to the source layout (libsync/network/...)
+INSTALL(
+    FILES
+        network/accessmanager.h
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/${APPLICATION_SHORTNAME}/libsync/network
 )
 
 add_library(libsync SHARED ${libsync_SRCS}
