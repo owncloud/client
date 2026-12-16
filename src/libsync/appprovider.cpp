@@ -20,7 +20,7 @@
 
 #include "common/utility.h"
 #include "libsync/account.h"
-#include "libsync/networkjobs/jsonjob.h"
+#include "libsync/network/networkjobs/jsonjob.h"
 
 #include <QCoreApplication>
 #include <QDesktopServices>

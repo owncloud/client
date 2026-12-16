@@ -21,8 +21,8 @@
 #include "common/syncjournalfilerecord.h"
 #include "common/utility.h"
 #include "libsync/filesystem.h"
-#include "libsync/httplogger.h"
-#include "libsync/networkjobs.h"
+#include "libsync/network/httplogger.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/sync/propagate/owncloudpropagator_p.h"
 #include "libsync/sync/syncengine.h"
 

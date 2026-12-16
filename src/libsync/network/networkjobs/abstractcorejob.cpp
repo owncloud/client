@@ -13,7 +13,7 @@
  * for more details.
  */
 
-#include "abstractcorejob.h"
+#include "libsync/network/networkjobs/abstractcorejob.h"
 #include "common/asserts.h"
 
 using namespace OCC;

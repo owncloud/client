@@ -12,8 +12,8 @@
  * for more details.
  */
 
-#include "filesystem.h"
-#include "uploaddevice.h"
+#include "libsync/filesystem.h"
+#include "libsync/network/uploaddevice.h"
 #include "common/asserts.h"
 
 #include <QFileInfo>

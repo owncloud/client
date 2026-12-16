@@ -14,7 +14,7 @@
 
 #include "folderman.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "account.h"
 #include "accountmanager.h"
 #include "accountstate.h"

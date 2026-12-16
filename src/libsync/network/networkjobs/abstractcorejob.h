@@ -18,7 +18,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 
-#include "abstractnetworkjob.h"
+#include "libsync/network/networkjobs/abstractnetworkjob.h"
 #include "owncloudlib.h"
 
 namespace OCC {

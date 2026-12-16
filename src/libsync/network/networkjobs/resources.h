@@ -1,7 +1,7 @@
 #pragma once
 
-#include "account.h"
-#include "networkjobs.h"
+#include "libsync/account.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 
 #include <QIcon>
 #include <QLoggingCategory>

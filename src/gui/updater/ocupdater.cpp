@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "application.h"
 #include "common/utility.h"
 #include "common/version.h"

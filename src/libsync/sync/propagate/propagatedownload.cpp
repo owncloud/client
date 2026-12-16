@@ -15,7 +15,7 @@
 #include "libsync/sync/propagate/propagatedownload.h"
 #include "libsync/account.h"
 #include "libsync/filesystem.h"
-#include "libsync/networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/sync/propagate/owncloudpropagator_p.h"
 #include "libsync/sync/propagate/propagatorjobs.h"
 

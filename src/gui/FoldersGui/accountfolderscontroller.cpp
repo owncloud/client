@@ -24,7 +24,7 @@
 #include "selectivesyncwidget.h"
 
 #include "guiutility.h"
-#include "networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 #include "openfilemanager.h"
 
 #include "theme.h"

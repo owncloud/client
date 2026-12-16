@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "cookiejar.h"
+#include "libsync/network/cookiejar.h"
 
 // todo: #31
 

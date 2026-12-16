@@ -16,8 +16,8 @@
 #pragma once
 
 #include "owncloudlib.h"
-#include "account.h"
-#include "jobqueue.h"
+#include "libsync/account.h"
+#include "libsync/network/jobqueue.h"
 
 #include <QDateTime>
 #include <QElapsedTimer>

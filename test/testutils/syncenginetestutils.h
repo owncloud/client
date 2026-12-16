@@ -25,7 +25,7 @@
 #include <QNetworkReply>
 #include <QTimer>
 #include <QtTest>
-#include <cookiejar.h>
+#include <libsync/network/cookiejar.h>
 
 #include <chrono>
 

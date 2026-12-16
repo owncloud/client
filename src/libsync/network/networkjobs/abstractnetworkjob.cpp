@@ -17,9 +17,9 @@
 #include <QNetworkRequest>
 
 #include "common/asserts.h"
-#include "networkjobs.h"
-#include "account.h"
-#include "httplogger.h"
+#include "libsync/network/networkjobs/networkjobs.h"
+#include "libsync/account.h"
+#include "libsync/network/httplogger.h"
 
 #include "creds/abstractcredentials.h"
 

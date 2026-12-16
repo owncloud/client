@@ -14,7 +14,7 @@
 #pragma once
 
 #include "libsync/sync/propagate/owncloudpropagator.h"
-#include "libsync/networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 
 #include <unordered_set>
 

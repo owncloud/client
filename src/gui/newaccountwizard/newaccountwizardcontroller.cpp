@@ -14,7 +14,7 @@
 
 #include "newaccountwizardcontroller.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "advancedsettingspagecontroller.h"
 #include "application.h"
 #include "authsuccesspagecontroller.h"

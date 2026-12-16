@@ -4,9 +4,9 @@
  *    any purpose.
  *
  */
-#include "jobqueue.h"
+#include "libsync/network/jobqueue.h"
 
-#include "abstractnetworkjob.h"
+#include "libsync/network/networkjobs/abstractnetworkjob.h"
 #include "account.h"
 
 #include "testutils/syncenginetestutils.h"

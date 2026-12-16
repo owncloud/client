@@ -13,7 +13,7 @@
  */
 #include "urlpagecontroller.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "config/appconfig.h"
 #include "iconresources.h"
 #include "networkadapters/determineauthtypeadapter.h"

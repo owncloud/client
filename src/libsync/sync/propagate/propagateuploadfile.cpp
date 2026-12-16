@@ -19,9 +19,9 @@
 #include "libsync/filesystem.h"
 #include "libsync/sync/propagate/owncloudpropagator_p.h"
 #include "libsync/sync/propagate/propagatorjobs.h"
-#include "libsync/putfilejob.h"
+#include "libsync/network/networkjobs/putfilejob.h"
 #include "libsync/sync/syncengine.h"
-#include "libsync/uploaddevice.h"
+#include "libsync/network/uploaddevice.h"
 
 #include <QDir>
 #include <QFileInfo>

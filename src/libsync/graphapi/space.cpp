@@ -15,8 +15,8 @@
 #include "space.h"
 
 #include "libsync/graphapi/spacesmanager.h"
-#include "libsync/networkjobs.h"
-#include "libsync/networkjobs/resources.h"
+#include "libsync/network/networkjobs/networkjobs.h"
+#include "libsync/network/networkjobs/resources.h"
 
 
 using namespace OCC;
