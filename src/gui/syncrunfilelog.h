@@ -20,7 +20,7 @@
 #include <QScopedPointer>
 #include <QElapsedTimer>
 
-#include "syncfileitem.h"
+#include "libsync/sync/syncfileitem.h"
 
 namespace OCC {
 class SyncFileItem;

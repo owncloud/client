@@ -9,8 +9,8 @@ set(libsync_SRCS
     account.cpp
     capabilities.cpp
     cookiejar.cpp
-    discovery.cpp
-    discoveryphase.cpp
+    sync/discovery.cpp
+    sync/discoveryphase.cpp
     filesystem.cpp
     httplogger.cpp
     jobqueue.cpp
@@ -19,25 +19,25 @@ set(libsync_SRCS
     configfile.cpp
     abstractnetworkjob.cpp
     networkjobs.cpp
-    owncloudpropagator.cpp
+    sync/propagate/owncloudpropagator.cpp
     owncloudtheme.cpp
     platform.cpp
-    progressdispatcher.cpp
-    propagatorjobs.cpp
-    propagatedownload.cpp
-    propagateuploadcommon.cpp
-    propagateuploadfile.cpp
-    propagateuploadtus.cpp
-    propagateremotedelete.cpp
-    propagateremotemove.cpp
-    propagateremotemkdir.cpp
+    sync/progressdispatcher.cpp
+    sync/propagate/propagatorjobs.cpp
+    sync/propagate/propagatedownload.cpp
+    sync/propagate/propagateuploadcommon.cpp
+    sync/propagate/propagateuploadfile.cpp
+    sync/propagate/propagateuploadtus.cpp
+    sync/propagate/propagateremotedelete.cpp
+    sync/propagate/propagateremotemove.cpp
+    sync/propagate/propagateremotemkdir.cpp
     putfilejob.cpp
-    syncengine.cpp
-    syncfileitem.cpp
-    syncfilestatustracker.cpp
-    localdiscoverytracker.cpp
-    syncresult.cpp
-    syncoptions.cpp
+    sync/syncengine.cpp
+    sync/syncfileitem.cpp
+    sync/syncfilestatustracker.cpp
+    sync/localdiscoverytracker.cpp
+    sync/syncresult.cpp
+    sync/syncoptions.cpp
     theme.cpp
     uploaddevice.cpp
 

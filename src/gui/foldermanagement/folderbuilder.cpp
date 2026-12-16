@@ -17,7 +17,7 @@
 #include "common/syncjournaldb.h"
 #include "common/vfs.h"
 #include "folder.h"
-#include "syncengine.h"
+#include "libsync/sync/syncengine.h"
 
 
 namespace OCC {

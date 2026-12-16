@@ -8,8 +8,8 @@
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <localdiscoverytracker.h>
-#include <syncengine.h>
+#include <libsync/sync/localdiscoverytracker.h>
+#include <libsync/sync/syncengine.h>
 
 #include <QtTest>
 

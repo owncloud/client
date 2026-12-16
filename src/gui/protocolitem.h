@@ -19,7 +19,7 @@
 #include <QPointer>
 
 #include "csync/csync.h"
-#include "libsync/syncfileitem.h"
+#include "libsync/sync/syncfileitem.h"
 
 #include "common/fixedsizeringbuffer.h"
 

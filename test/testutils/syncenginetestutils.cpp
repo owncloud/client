@@ -11,7 +11,7 @@
 #include "accessmanager.h"
 #include "accountmanager.h"
 #include "httplogger.h"
-#include "libsync/syncresult.h"
+#include "libsync/sync/syncresult.h"
 
 #include <thread>
 #include <vio/csync_vio_local.h>

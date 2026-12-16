@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "callbacks.h"
-#include "libsync/syncengine.h"
+#include "libsync/sync/syncengine.h"
 
 #include "vfs_win_p.h"
 

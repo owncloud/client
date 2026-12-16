@@ -15,7 +15,7 @@
 #pragma once
 
 #include "gui/owncloudguilib.h"
-#include "syncresult.h"
+#include "libsync/sync/syncresult.h"
 
 #include <QObject>
 #include <QPointer>
