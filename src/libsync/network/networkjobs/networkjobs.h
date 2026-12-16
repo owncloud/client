@@ -16,7 +16,7 @@
 #ifndef NETWORKJOBS_H
 #define NETWORKJOBS_H
 
-#include "abstractnetworkjob.h"
+#include "libsync/network/networkjobs/abstractnetworkjob.h"
 #include "common/result.h"
 #include <QJsonObject>
 #include <QUrlQuery>

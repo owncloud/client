@@ -12,10 +12,10 @@
  * for more details.
  */
 
-#include "jobqueue.h"
+#include "libsync/network/jobqueue.h"
 
-#include "abstractnetworkjob.h"
-#include "account.h"
+#include "libsync/network/networkjobs/abstractnetworkjob.h"
+#include "libsync/account.h"
 
 #include <QLoggingCategory>
 

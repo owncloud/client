@@ -15,9 +15,9 @@
 #include "checkserverjobfactory.h"
 
 #include "common/utility.h"
-#include "libsync/accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "libsync/account.h"
-#include "libsync/cookiejar.h"
+#include "libsync/network/cookiejar.h"
 #include "libsync/creds/abstractcredentials.h"
 
 #include <QJsonParseError>

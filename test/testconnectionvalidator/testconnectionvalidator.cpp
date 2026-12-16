@@ -15,8 +15,8 @@
 #include <QtTest>
 
 #include "gui/connectionvalidator.h"
-#include "libsync/abstractnetworkjob.h"
-#include "libsync/httplogger.h"
+#include "libsync/network/networkjobs/abstractnetworkjob.h"
+#include "libsync/network/httplogger.h"
 #include "resources/template.h"
 
 #include "testutils/syncenginetestutils.h"

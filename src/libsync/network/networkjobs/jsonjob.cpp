@@ -13,7 +13,7 @@
  */
 #include "jsonjob.h"
 
-#include "account.h"
+#include "libsync/account.h"
 
 #include <QJsonDocument>
 #include <QLoggingCategory>

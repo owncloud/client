@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "abstractcorejob.h"
+#include "libsync/network/networkjobs/abstractcorejob.h"
 
 #include <QJsonObject>
 

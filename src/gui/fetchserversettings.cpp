@@ -14,7 +14,7 @@
 
 #include "fetchserversettings.h"
 
-#include "libsync/networkjobs/jsonjob.h"
+#include "libsync/network/networkjobs/jsonjob.h"
 
 using namespace std::chrono_literals;
 

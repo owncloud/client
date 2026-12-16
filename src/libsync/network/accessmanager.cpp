@@ -16,10 +16,10 @@
 #include <QNetworkCookie>
 #include <QUuid>
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "common/utility.h"
-#include "cookiejar.h"
-#include "httplogger.h"
+#include "libsync/network/cookiejar.h"
+#include "libsync/network/httplogger.h"
 
 #include <algorithm>
 

@@ -13,7 +13,7 @@
  */
 #pragma once
 
-#include "networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 
 #include <QJsonObject>
 #include <QJsonParseError>

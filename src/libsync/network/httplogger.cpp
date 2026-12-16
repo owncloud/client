@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "httplogger.h"
+#include "libsync/network/httplogger.h"
 
 #include "common/chronoelapsedtimer.h"
 

@@ -12,7 +12,7 @@
 #include "common/checksums.h"
 #include "common/utility.h"
 #include "filesystem.h"
-#include "networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/sync/propagate/propagatorjobs.h"
 #include "testutils/testutils.h"
 

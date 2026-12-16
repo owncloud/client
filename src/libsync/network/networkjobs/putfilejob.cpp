@@ -12,9 +12,9 @@
  * for more details.
  */
 
-#include "account.h"
-#include "networkjobs.h"
-#include "putfilejob.h"
+#include "libsync/account.h"
+#include "libsync/network/networkjobs/networkjobs.h"
+#include "libsync/network/networkjobs/putfilejob.h"
 
 using namespace std::chrono_literals;
 

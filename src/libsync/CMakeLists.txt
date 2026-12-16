@@ -8,17 +8,17 @@ set_package_properties(LibreGraphAPI PROPERTIES
 set(libsync_SRCS
     account.cpp
     capabilities.cpp
-    cookiejar.cpp
+    network/cookiejar.cpp
     sync/discovery.cpp
     sync/discoveryphase.cpp
     filesystem.cpp
-    httplogger.cpp
-    jobqueue.cpp
+    network/httplogger.cpp
+    network/jobqueue.cpp
     logger.cpp
-    accessmanager.cpp
+    network/accessmanager.cpp
     configfile.cpp
-    abstractnetworkjob.cpp
-    networkjobs.cpp
+    network/networkjobs/abstractnetworkjob.cpp
+    network/networkjobs/networkjobs.cpp
     sync/propagate/owncloudpropagator.cpp
     owncloudtheme.cpp
     platform.cpp
@@ -31,7 +31,7 @@ set(libsync_SRCS
     sync/propagate/propagateremotedelete.cpp
     sync/propagate/propagateremotemove.cpp
     sync/propagate/propagateremotemkdir.cpp
-    putfilejob.cpp
+    network/networkjobs/putfilejob.cpp
     sync/syncengine.cpp
     sync/syncfileitem.cpp
     sync/syncfilestatustracker.cpp
@@ -39,17 +39,17 @@ set(libsync_SRCS
     sync/syncresult.cpp
     sync/syncoptions.cpp
     theme.cpp
-    uploaddevice.cpp
+    network/uploaddevice.cpp
 
     creds/credentialmanager.cpp
     creds/abstractcredentials.cpp
 
-    networkjobs/fetchuserinfojobfactory.cpp
-    networkjobs/checkserverjobfactory.cpp
-    networkjobs/jsonjob.cpp
-    networkjobs/resources.cpp
+    network/networkjobs/fetchuserinfojobfactory.cpp
+    network/networkjobs/checkserverjobfactory.cpp
+    network/networkjobs/jsonjob.cpp
+    network/networkjobs/resources.cpp
 
-    abstractcorejob.cpp
+    network/networkjobs/abstractcorejob.cpp
 
     appprovider.cpp
     config/appconfig.cpp
@@ -73,8 +73,13 @@ INSTALL(
     FILES
         ${CMAKE_CURRENT_BINARY_DIR}/owncloudlib.h
         logger.h
-        accessmanager.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/${APPLICATION_SHORTNAME}/libsync
+)
+# Keep the installed layout identical to the source layout (libsync/network/...)
+INSTALL(
+    FILES
+        network/accessmanager.h
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/${APPLICATION_SHORTNAME}/libsync/network
 )
 
 add_library(libsync SHARED ${libsync_SRCS}

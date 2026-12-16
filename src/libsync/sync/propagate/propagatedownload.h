@@ -14,7 +14,7 @@
 #pragma once
 
 #include "common/checksumalgorithms.h"
-#include "libsync/networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/sync/propagate/owncloudpropagator.h"
 
 #include <QFile>

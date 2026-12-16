@@ -19,8 +19,8 @@
 #include <QPainter>
 #include <QPainterPath>
 
-#include "account.h"
-#include "networkjobs.h"
+#include "libsync/account.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 
 
 using namespace std::chrono_literals;

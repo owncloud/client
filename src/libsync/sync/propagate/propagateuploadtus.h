@@ -15,7 +15,7 @@
 #pragma once
 
 #include "libsync/sync/propagate/propagateuploadfile.h"
-#include "libsync/uploaddevice.h"
+#include "libsync/network/uploaddevice.h"
 
 namespace OCC {
 Q_DECLARE_LOGGING_CATEGORY(lcPropagateUploadTUS)

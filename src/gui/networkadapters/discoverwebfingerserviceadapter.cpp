@@ -14,7 +14,7 @@
 
 #include "discoverwebfingerserviceadapter.h"
 
-#include "abstractcorejob.h"
+#include "libsync/network/networkjobs/abstractcorejob.h"
 #include "common/utility.h"
 
 #include <QEventLoop>

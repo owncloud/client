@@ -16,8 +16,8 @@
 #include "gui/networkinformation.h"
 #include "libsync/account.h"
 #include "libsync/creds/abstractcredentials.h"
-#include "libsync/networkjobs.h"
-#include "libsync/networkjobs/checkserverjobfactory.h"
+#include "libsync/network/networkjobs/networkjobs.h"
+#include "libsync/network/networkjobs/checkserverjobfactory.h"
 
 #include <QJsonObject>
 #include <QLoggingCategory>
