@@ -7,8 +7,8 @@
 #include <QtTest>
 #include <QDebug>
 
-#include "owncloudpropagator_p.h"
-#include "propagatedownload.h"
+#include "libsync/sync/propagate/owncloudpropagator_p.h"
+#include "libsync/sync/propagate/propagatedownload.h"
 #include "qchar.h"
 
 using namespace OCC;

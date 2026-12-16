@@ -20,7 +20,7 @@
 #include "guiutility.h"
 #include "openfilemanager.h"
 #include "localactivitywidget.h"
-#include "syncfileitem.h"
+#include "libsync/sync/syncfileitem.h"
 
 #include "models/expandingheaderview.h"
 

@@ -26,9 +26,9 @@
 #include "common/result.h"
 #include "common/utility.h"
 #include "libsync/filesystem.h"
-#include "owncloudpropagator_p.h" // for parseEtag()
-#include "propagatedownload.h"
-#include "propagatorjobs.h"
+#include "libsync/sync/propagate/owncloudpropagator_p.h" // for parseEtag()
+#include "libsync/sync/propagate/propagatedownload.h"
+#include "libsync/sync/propagate/propagatorjobs.h"
 
 #include "csync.h"
 

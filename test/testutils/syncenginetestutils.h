@@ -16,7 +16,7 @@
 #include "filesystem.h"
 #include "folder.h"
 #include "logger.h"
-#include "syncengine.h"
+#include "libsync/sync/syncengine.h"
 #include "testutils.h"
 #include <cstring>
 

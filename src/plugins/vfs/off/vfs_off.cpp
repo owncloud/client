@@ -15,7 +15,7 @@
 #include "vfs_off.h"
 
 #include "filesystem.h"
-#include "syncfileitem.h"
+#include "libsync/sync/syncfileitem.h"
 
 using namespace OCC;
 

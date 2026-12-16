@@ -23,8 +23,8 @@
 #include "libsync/configfile.h"
 #include "models/models.h"
 #include "localactivitywidget.h"
-#include "syncengine.h"
-#include "syncfileitem.h"
+#include "libsync/sync/syncengine.h"
+#include "libsync/sync/syncfileitem.h"
 #include "theme.h"
 
 #include <QActionGroup>

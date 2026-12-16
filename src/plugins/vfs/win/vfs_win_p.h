@@ -11,7 +11,7 @@
 #include "utility.h"
 #include "hydrationdevice.h"
 
-#include "propagatedownload.h"
+#include "libsync/sync/propagate/propagatedownload.h"
 #include "common/syncjournalfilerecord.h"
 
 #include <QThread>

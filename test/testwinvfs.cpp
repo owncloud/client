@@ -12,7 +12,7 @@
 #include "../src/plugins/vfs/win/vfs_win.h"
 
 #include "testutils/syncenginetestutils.h"
-#include <syncengine.h>
+#include <libsync/sync/syncengine.h>
 
 #include <QtTest>
 

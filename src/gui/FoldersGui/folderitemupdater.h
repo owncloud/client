@@ -16,7 +16,7 @@
 #include <QObject>
 
 #include "accountstate.h"
-#include "progressdispatcher.h"
+#include "libsync/sync/progressdispatcher.h"
 #include <chrono>
 
 namespace OCC {
