@@ -17,7 +17,7 @@
 #include <QObject>
 #include <QPointer>
 
-#include "account.h"
+#include "libsync/account/account.h"
 
 namespace OCC {
 // class Capabilities;

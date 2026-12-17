@@ -25,7 +25,7 @@
 #include <QWindow>
 
 #include "common/utility.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "iconresources.h"
 #include "modalwrapperwidget.h"
 #include "theme.h"

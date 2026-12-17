@@ -16,7 +16,7 @@
 
 #include "gui/owncloudguilib.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "accountstate.h"
 #include "newaccountwizard/newaccountmodel.h"
 

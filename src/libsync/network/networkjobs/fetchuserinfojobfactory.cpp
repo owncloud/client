@@ -14,7 +14,7 @@
 
 #include "fetchuserinfojobfactory.h"
 #include "common/utility.h"
-#include "creds/credentialssupport.h"
+#include "libsync/account/creds/credentialssupport.h"
 
 #include <QApplication>
 #include <QJsonObject>

@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "creds/credentialssupport.h"
+#include "libsync/account/creds/credentialssupport.h"
 #include <QObject>
 #include <QUrl>
 

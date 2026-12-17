@@ -17,7 +17,7 @@
 
 #include "application.h"
 #include "ignorelisteditor.h"
-#include "libsync/configfile.h"
+#include "libsync/config/configfile.h"
 #include "libsync/theme.h"
 #include "logbrowser.h"
 #include "mainwindow/colormanager.h"

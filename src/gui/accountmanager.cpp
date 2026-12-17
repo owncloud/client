@@ -13,10 +13,10 @@
  */
 
 #include "accountmanager.h"
-#include "account.h"
+#include "libsync/account/account.h"
 #include "common/asserts.h"
-#include "configfile.h"
-#include "creds/credentialmanager.h"
+#include "libsync/config/configfile.h"
+#include "libsync/account/creds/credentialmanager.h"
 #include "creds/credentials.h"
 #include "guiutility.h"
 

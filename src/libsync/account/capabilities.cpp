@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "capabilities.h"
+#include "libsync/account/capabilities.h"
 
 #include <QDebug>
 #include <QVariantMap>

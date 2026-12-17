@@ -16,9 +16,9 @@
 
 #include "common/utility.h"
 #include "libsync/network/accessmanager.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/cookiejar.h"
-#include "libsync/creds/abstractcredentials.h"
+#include "libsync/account/creds/abstractcredentials.h"
 
 #include <QJsonParseError>
 

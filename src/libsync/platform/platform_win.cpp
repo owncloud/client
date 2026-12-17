@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "platform_win.h"
+#include "libsync/platform/platform_win.h"
 
 #ifdef Q_OS_WIN
 #include "common/utility_win.h"
@@ -32,7 +32,7 @@
 #include "common/asserts.h"
 #include "common/utility.h"
 #include "iconresources.h"
-#include "theme.h"
+#include "libsync/theme.h"
 
 using namespace std::chrono;
 using namespace std::chrono_literals;

@@ -15,11 +15,11 @@
 #include "folderman.h"
 
 #include "libsync/network/accessmanager.h"
-#include "account.h"
+#include "libsync/account/account.h"
 #include "accountmanager.h"
 #include "accountstate.h"
 #include "common/asserts.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "folder.h"
 #include "foldermanagement/folderbuilder.h"
 #include "foldermanagement/foldermanagementutils.h"

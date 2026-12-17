@@ -14,8 +14,8 @@
 
 #include "spacesmanager.h"
 
-#include "libsync/account.h"
-#include "libsync/creds/abstractcredentials.h"
+#include "libsync/account/account.h"
+#include "libsync/account/creds/abstractcredentials.h"
 #include "libsync/graphapi/jobs/drives.h"
 
 

@@ -16,7 +16,7 @@
 #include "newaccountmodel.h"
 #include <QObject>
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "accountstate.h"
 
 #include "newaccountenums.h"
