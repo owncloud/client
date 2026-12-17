@@ -15,7 +15,7 @@
 #ifndef MIRALL_NETWORKSETTINGS_H
 #define MIRALL_NETWORKSETTINGS_H
 
-#include "libsync/creds/credentialmanager.h"
+#include "libsync/account/creds/credentialmanager.h"
 
 #include <QWidget>
 

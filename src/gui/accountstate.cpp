@@ -14,12 +14,12 @@
 
 #include "accountstate.h"
 #include "application.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 
 // #include "fetchserversettings.h"
 #include "libsync/network/networkjobs/jsonjob.h"
 
-#include "libsync/creds/abstractcredentials.h"
+#include "libsync/account/creds/abstractcredentials.h"
 
 #include "gui/tlserrordialog.h"
 

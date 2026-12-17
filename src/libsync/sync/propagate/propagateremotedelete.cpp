@@ -13,7 +13,7 @@
  */
 
 #include "libsync/sync/propagate/propagateremotedelete.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/asserts.h"
 #include "libsync/sync/propagate/owncloudpropagator_p.h"
 

@@ -16,7 +16,7 @@
 #pragma once
 
 #include "owncloudlib.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/jobqueue.h"
 
 #include <QDateTime>

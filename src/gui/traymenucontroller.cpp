@@ -14,10 +14,10 @@
 
 #include "traymenucontroller.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "application.h"
 #include "common/restartmanager.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "guiutility.h"
 #include "libsync/theme.h"
 

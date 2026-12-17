@@ -14,7 +14,7 @@
 
 #include "logger.h"
 #include "common/utility.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "theme.h"
 
 #include <QCoreApplication>

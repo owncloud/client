@@ -21,7 +21,7 @@
 
 #include <SearchAPI.h>    // needed for AddFolderToSearchIndexer
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "common/checksums.h"
 #include "common/result.h"
 #include "common/utility.h"

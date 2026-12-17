@@ -1,4 +1,4 @@
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "gui/networkinformation.h"
 #include "logger.h"
 #include "resources/loadresources.h"

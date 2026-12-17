@@ -16,10 +16,10 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
-#include "appprovider.h"
+#include "libsync/account/appprovider.h"
 
 #include "common/utility.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/networkjobs/jsonjob.h"
 
 #include <QCoreApplication>

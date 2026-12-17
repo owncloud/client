@@ -14,7 +14,7 @@
 #include "newaccountbuilder.h"
 
 #include "accountmanager.h"
-#include "creds/abstractcredentials.h"
+#include "libsync/account/creds/abstractcredentials.h"
 
 
 namespace OCC {

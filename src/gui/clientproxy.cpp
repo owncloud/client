@@ -14,7 +14,7 @@
 
 #include "clientproxy.h"
 
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include <QLoggingCategory>
 #include <QUrl>
 #include <QThreadPool>

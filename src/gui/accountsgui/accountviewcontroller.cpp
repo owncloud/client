@@ -20,7 +20,7 @@
 #include "accountmodalwidget.h"
 #include "accountview.h"
 #include "commonstrings.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "folderman.h"
 #include "folderwizard.h"
 #include "iconresources.h"

@@ -20,7 +20,7 @@
 
 #include "appimageupdater.h"
 #include "common/version.h"
-#include "libsync/configfile.h"
+#include "libsync/config/configfile.h"
 #include "mainwindow/modalwrapperwidget.h"
 #include "updater_private.h"
 

@@ -14,7 +14,7 @@
 #include "selectivesyncwidget.h"
 
 #include "gui/folderman.h"
-#include "libsync/configfile.h"
+#include "libsync/config/configfile.h"
 #include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/theme.h"
 

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: 2026 Thomas Müller <thomas.mueller@tmit.eu>
 
-#include "appconfig.h"
+#include "libsync/config/appconfig.h"
 
 #include "common/asserts.h"
 #include "common/utility.h"
-#include "openidconfig.h"
+#include "libsync/config/openidconfig.h"
 #include "theme.h"
 
 #include <QFile>

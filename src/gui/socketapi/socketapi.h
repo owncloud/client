@@ -18,7 +18,7 @@
 
 #include "common/syncfilestatus.h"
 #include "common/syncjournalfilerecord.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/sync/syncfileitem.h"
 
 #include <QPointer>

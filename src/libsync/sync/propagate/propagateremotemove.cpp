@@ -15,7 +15,7 @@
 #include "libsync/sync/propagate/propagateremotemove.h"
 #include "libsync/sync/propagate/propagatorjobs.h"
 #include "libsync/sync/propagate/owncloudpropagator_p.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/syncjournalfilerecord.h"
 #include "libsync/filesystem.h"
 #include "common/asserts.h"

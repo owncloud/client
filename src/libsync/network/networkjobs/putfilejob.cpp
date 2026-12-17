@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/network/networkjobs/putfilejob.h"
 

@@ -13,7 +13,7 @@
 #include "testutils/syncenginetestutils.h"
 #include "theme.h"
 
-#include <config/appconfig.h>
+#include <libsync/config/appconfig.h>
 
 using namespace std::chrono_literals;
 using namespace OCC;

@@ -22,7 +22,7 @@
 #include "fetchserversettings.h"
 #include "libsync/network/jobqueue.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 
 #include <QByteArray>
 #include <QElapsedTimer>

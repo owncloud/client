@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "platform.h"
+#include "libsync/platform/platform.h"
 
 namespace OCC {
 

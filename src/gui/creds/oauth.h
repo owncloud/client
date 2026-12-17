@@ -16,8 +16,8 @@
 
 #include "owncloudlib.h"
 
-#include "account.h"
-#include "config/openidconfig.h"
+#include "libsync/account/account.h"
+#include "libsync/config/openidconfig.h"
 
 #include <QNetworkReply>
 #include <QPointer>

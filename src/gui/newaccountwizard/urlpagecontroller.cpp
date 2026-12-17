@@ -14,7 +14,7 @@
 #include "urlpagecontroller.h"
 
 #include "libsync/network/accessmanager.h"
-#include "config/appconfig.h"
+#include "libsync/config/appconfig.h"
 #include "iconresources.h"
 #include "networkadapters/determineauthtypeadapter.h"
 #include "networkadapters/discoverwebfingerserviceadapter.h"
