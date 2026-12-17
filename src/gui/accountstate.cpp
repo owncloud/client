@@ -58,6 +58,7 @@ AccountState::AccountState(Account *account)
     , _connectionValidator(nullptr)
     , _maintenanceToConnectedDelay(1min + minutes(QRandomGenerator::global()->generate() % 4)) // 1-5min delay
     , _needsServerSettingsRefresh(true)
+    , _fetchServerSettingsTimer(this)
 {
     qRegisterMetaType<AccountState *>("AccountState*");
 
@@ -65,6 +66,9 @@ AccountState::AccountState(Account *account)
 
     connectAccount();
     connectNetworkInformation();
+
+    _fetchServerSettingsTimer.setSingleShot(true);
+    connect(&_fetchServerSettingsTimer, &QTimer::timeout, this, &AccountState::fetchServerSettings);
 
     if (NetworkInformation::instance()->isBehindCaptivePortal()) {
         _queueGuard.block();
@@ -193,14 +197,14 @@ void AccountState::setState(State state)
     // todo: need to investigate whether it's ever the case that we go from connected to connected.
     // so far it looks to me as if this happens when the connection validator confirms all is still well?
     if (_state == Connected) {
+        // unblock first: the settings jobs go through the same queue and would otherwise never be sent
+        _queueGuard.unblock();
         // the account is briefly connected when setting up. If we're in this setup state, don't fetch the
         // server settings yet!
         if (_needsServerSettingsRefresh && !_settingUp) {
             // update capabilities and fetch relevant settings
-            // in the code path we unblock the queue *after* the caps retrieval has succeeded
             fetchServerSettings();
-        } else
-            _queueGuard.unblock();
+        }
     }
 
     if (oldState != _state) {
@@ -221,7 +225,13 @@ void AccountState::fetchServerSettings()
         return;
     }
 
-    Q_ASSERT(_fetchServerSettingsRunner == nullptr);
+    if (_fetchServerSettingsRunner) {
+        // The newest fetch wins. The old one might be outdated by a re-authentication, or never finish because the job queue was cleared.
+        _fetchServerSettingsRunner->disconnect(this);
+        _fetchServerSettingsRunner->deleteLater();
+    }
+    _fetchServerSettingsTimer.start(_fetchServerSettingsInterval);
+
     _fetchServerSettingsRunner = new FetchServerSettingsRunner(_account, this);
 
     connect(_fetchServerSettingsRunner, &FetchServerSettingsRunner::finishedSignal, this, &AccountState::slotFetchServerSettingsResult);
@@ -302,8 +312,6 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
     }
 
     _needsServerSettingsRefresh = false;
-    // trying to keep this simple: just run it again in an hour (or whatever the _fetchServerSettingsInterval turns out to be)
-    QTimer::singleShot(_fetchServerSettingsInterval, this, &AccountState::fetchServerSettings);
     _queueGuard.unblock();
 }
 

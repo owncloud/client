@@ -27,6 +27,7 @@
 #include <QByteArray>
 #include <QElapsedTimer>
 #include <QPointer>
+#include <QTimer>
 #include <QtQmlIntegration/QtQmlIntegration>
 #include <memory>
 
@@ -239,6 +240,9 @@ private:
 
     // interval to run fetchServerSettings on a timer: default to 60 minutes
     int _fetchServerSettingsInterval = 3600000;
+
+    // the only poll timer. Restarted whenever a fetch starts, so the polling also survives failed or lost fetches
+    QTimer _fetchServerSettingsTimer;
 };
 }
 
