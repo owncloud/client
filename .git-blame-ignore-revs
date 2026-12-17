@@ -1,1 +1,3 @@
 c8d0f788e00bdae125a26d9159ce9efdd6325cd2 # Initial application of clang-format
+5a7bc2213b31833ae746db81c0a350a143da3e2e # Move sync and propagate classes into libsync/sync and sync/propagate
+48ca3da0d0f5ce413dbd69ccca4a71f434b054f5 # Move network classes into libsync/network and libsync/network/networkjobs
