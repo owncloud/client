@@ -17,7 +17,7 @@
 #include <QObject>
 #include <QPointer>
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "account.h"
 #include "owncloudlib.h"
 #include <csync.h>

@@ -14,12 +14,12 @@
 
 #include "oauth.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "common/asserts.h"
 #include "creds/credentialssupport.h"
 #include "gui/networkadapters/userinfoadapter.h"
 #include "libsync/creds/credentialmanager.h"
-#include "networkjobs/checkserverjobfactory.h"
+#include "libsync/network/networkjobs/checkserverjobfactory.h"
 #include "oauthhtmlpage.h"
 #include "theme.h"
 

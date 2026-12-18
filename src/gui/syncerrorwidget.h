@@ -16,7 +16,7 @@
 
 #include <QWidget>
 
-#include "progressdispatcher.h"
+#include "libsync/sync/progressdispatcher.h"
 
 namespace OCC {
 

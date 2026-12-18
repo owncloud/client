@@ -4,7 +4,7 @@
  *    any purpose.
  *
  */
-#include <syncengine.h>
+#include <libsync/sync/syncengine.h>
 #include <common/syncjournaldb.h>
 
 #include "testutils/syncenginetestutils.h"

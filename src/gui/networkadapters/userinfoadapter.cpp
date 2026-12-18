@@ -13,7 +13,7 @@
  */
 #include "userinfoadapter.h"
 
-#include "abstractcorejob.h"
+#include "libsync/network/networkjobs/abstractcorejob.h"
 #include "common/utility.h"
 #include "creds/credentialssupport.h"
 

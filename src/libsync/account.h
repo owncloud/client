@@ -19,7 +19,7 @@
 
 #include "appprovider.h"
 #include "capabilities.h"
-#include "jobqueue.h"
+#include "libsync/network/jobqueue.h"
 
 #include <QPointer>
 #include <QByteArray>

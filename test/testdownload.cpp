@@ -6,8 +6,8 @@
  */
 
 
-#include "owncloudpropagator.h"
-#include "syncengine.h"
+#include "libsync/sync/propagate/owncloudpropagator.h"
+#include "libsync/sync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
 
 #include <QtTest>

@@ -21,10 +21,10 @@
 #include "accountstate.h"
 #include "common/syncjournaldb.h"
 #include "libsync/graphapi/space.h"
-#include "networkjobs.h"
-#include "progressdispatcher.h"
-#include "syncoptions.h"
-#include "syncresult.h"
+#include "libsync/network/networkjobs/networkjobs.h"
+#include "libsync/sync/progressdispatcher.h"
+#include "libsync/sync/syncoptions.h"
+#include "libsync/sync/syncresult.h"
 
 #include <QDateTime>
 #include <QObject>

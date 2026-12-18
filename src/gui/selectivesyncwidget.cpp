@@ -15,7 +15,7 @@
 
 #include "gui/folderman.h"
 #include "libsync/configfile.h"
-#include "libsync/networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/theme.h"
 
 #include "resources/iconresources.h"

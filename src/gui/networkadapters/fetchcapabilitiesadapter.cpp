@@ -21,7 +21,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
-#include "abstractcorejob.h"
+#include "libsync/network/networkjobs/abstractcorejob.h"
 #include "creds/credentialssupport.h"
 
 namespace OCC {

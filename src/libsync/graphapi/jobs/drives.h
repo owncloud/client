@@ -13,7 +13,7 @@
  */
 #pragma once
 
-#include "networkjobs/jsonjob.h"
+#include "libsync/network/networkjobs/jsonjob.h"
 
 #include "owncloudlib.h"
 #include <OAIDrive.h>

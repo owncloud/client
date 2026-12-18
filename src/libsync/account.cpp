@@ -13,15 +13,15 @@
  */
 
 #include "account.h"
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "capabilities.h"
-#include "cookiejar.h"
+#include "libsync/network/cookiejar.h"
 #include "creds/abstractcredentials.h"
 #include "creds/credentialmanager.h"
 #include "graphapi/spacesmanager.h"
 #include "iconresources.h"
-#include "networkjobs.h"
-#include "networkjobs/resources.h"
+#include "libsync/network/networkjobs/networkjobs.h"
+#include "libsync/network/networkjobs/resources.h"
 
 #include <QAuthenticator>
 #include <QDir>

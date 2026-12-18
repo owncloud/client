@@ -8,48 +8,48 @@ set_package_properties(LibreGraphAPI PROPERTIES
 set(libsync_SRCS
     account.cpp
     capabilities.cpp
-    cookiejar.cpp
-    discovery.cpp
-    discoveryphase.cpp
+    network/cookiejar.cpp
+    sync/discovery.cpp
+    sync/discoveryphase.cpp
     filesystem.cpp
-    httplogger.cpp
-    jobqueue.cpp
+    network/httplogger.cpp
+    network/jobqueue.cpp
     logger.cpp
-    accessmanager.cpp
+    network/accessmanager.cpp
     configfile.cpp
-    abstractnetworkjob.cpp
-    networkjobs.cpp
-    owncloudpropagator.cpp
+    network/networkjobs/abstractnetworkjob.cpp
+    network/networkjobs/networkjobs.cpp
+    sync/propagate/owncloudpropagator.cpp
     owncloudtheme.cpp
     platform.cpp
-    progressdispatcher.cpp
-    propagatorjobs.cpp
-    propagatedownload.cpp
-    propagateuploadcommon.cpp
-    propagateuploadfile.cpp
-    propagateuploadtus.cpp
-    propagateremotedelete.cpp
-    propagateremotemove.cpp
-    propagateremotemkdir.cpp
-    putfilejob.cpp
-    syncengine.cpp
-    syncfileitem.cpp
-    syncfilestatustracker.cpp
-    localdiscoverytracker.cpp
-    syncresult.cpp
-    syncoptions.cpp
+    sync/progressdispatcher.cpp
+    sync/propagate/propagatorjobs.cpp
+    sync/propagate/propagatedownload.cpp
+    sync/propagate/propagateuploadcommon.cpp
+    sync/propagate/propagateuploadfile.cpp
+    sync/propagate/propagateuploadtus.cpp
+    sync/propagate/propagateremotedelete.cpp
+    sync/propagate/propagateremotemove.cpp
+    sync/propagate/propagateremotemkdir.cpp
+    network/networkjobs/putfilejob.cpp
+    sync/syncengine.cpp
+    sync/syncfileitem.cpp
+    sync/syncfilestatustracker.cpp
+    sync/localdiscoverytracker.cpp
+    sync/syncresult.cpp
+    sync/syncoptions.cpp
     theme.cpp
-    uploaddevice.cpp
+    network/uploaddevice.cpp
 
     creds/credentialmanager.cpp
     creds/abstractcredentials.cpp
 
-    networkjobs/fetchuserinfojobfactory.cpp
-    networkjobs/checkserverjobfactory.cpp
-    networkjobs/jsonjob.cpp
-    networkjobs/resources.cpp
+    network/networkjobs/fetchuserinfojobfactory.cpp
+    network/networkjobs/checkserverjobfactory.cpp
+    network/networkjobs/jsonjob.cpp
+    network/networkjobs/resources.cpp
 
-    abstractcorejob.cpp
+    network/networkjobs/abstractcorejob.cpp
 
     appprovider.cpp
     config/appconfig.cpp
@@ -73,8 +73,13 @@ INSTALL(
     FILES
         ${CMAKE_CURRENT_BINARY_DIR}/owncloudlib.h
         logger.h
-        accessmanager.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/${APPLICATION_SHORTNAME}/libsync
+)
+# Keep the installed layout identical to the source layout (libsync/network/...)
+INSTALL(
+    FILES
+        network/accessmanager.h
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/${APPLICATION_SHORTNAME}/libsync/network
 )
 
 add_library(libsync SHARED ${libsync_SRCS}

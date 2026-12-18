@@ -13,7 +13,7 @@
  */
 #include "oauthpagecontroller.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "accountmanager.h"
 #include "config/appconfig.h"
 #include "iconresources.h"
