@@ -1,5 +1,23 @@
 <?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="it">
 <context>
+    <name>AbstractNetworkJob</name>
+    <message>
+        <location filename="../src/libsync/network/networkjobs/abstractnetworkjob.cpp" line="264"/>
+        <source>Connection timed out</source>
+        <translation>Connessione scaduta</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/network/networkjobs/abstractnetworkjob.cpp" line="266"/>
+        <source>Unknown error: network reply was deleted</source>
+        <translation>Errore sconosciuto: la risposta di rete è stata eliminata</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/network/networkjobs/abstractnetworkjob.cpp" line="367"/>
+        <source>Server replied &quot;%1 %2&quot; to &quot;%3 %4&quot;</source>
+        <translation>Il server ha risposto &quot;%1 %2&quot; a &quot;%3 %4&quot;</translation>
+    </message>
+</context>
+<context>
     <name>AppImageUpdateAvailableWidgetUi</name>
     <message>
         <location filename="../src/gui/updater/appimageupdateavailablewidget.ui" line="123"/>
@@ -145,7 +163,7 @@ Utilità desktop per la sincronizzazione dei file.</translation>
 <context>
     <name>FetchUserInfoJobFactory</name>
     <message>
-        <location filename="../src/libsync/networkjobs/fetchuserinfojobfactory.cpp" line="63"/>
+        <location filename="../src/libsync/network/networkjobs/fetchuserinfojobfactory.cpp" line="63"/>
         <source>Failed to retrieve user info</source>
         <translation>Impossibile recuperare le informazioni dell&apos;utente</translation>
     </message>
@@ -322,6 +340,34 @@ Utilità desktop per la sincronizzazione dei file.</translation>
     </message>
 </context>
 <context>
+    <name>GETFileJob</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="99"/>
+        <source>Connection Timeout</source>
+        <translation>Connessione scaduta</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="177"/>
+        <source>No E-Tag received from server, check Proxy/Gateway</source>
+        <translation>Nessun e-tag ricevuto dal server, controlla il proxy/gateway</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="184"/>
+        <source>We received a different E-Tag for resuming. Retrying next time.</source>
+        <translation>Abbiamo ricevuto un e-tag diverso per il recupero. Riprova più tardi.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="195"/>
+        <source>We received an unexpected download Content-Length.</source>
+        <translation>Abbiamo ricevuto un inaspettato download Content-Length.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="223"/>
+        <source>Server returned wrong content-range</source>
+        <translation>Il server ha restituito un content-range errato</translation>
+    </message>
+</context>
+<context>
     <name>OCC::AboutView</name>
     <message>
         <location filename="../src/gui/mainwindow/aboutview.ui" line="48"/>
@@ -332,24 +378,6 @@ Utilità desktop per la sincronizzazione dei file.</translation>
         <location filename="../src/gui/mainwindow/aboutview.ui" line="121"/>
         <source>Versions</source>
         <translation>Versioni</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::AbstractNetworkJob</name>
-    <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="254"/>
-        <source>Connection timed out</source>
-        <translation>Connessione scaduta</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="256"/>
-        <source>Unknown error: network reply was deleted</source>
-        <translation>Errore sconosciuto: la risposta di rete è stata eliminata</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="357"/>
-        <source>Server replied &quot;%1 %2&quot; to &quot;%3 %4&quot;</source>
-        <translation>Il server ha risposto &quot;%1 %2&quot; a &quot;%3 %4&quot;</translation>
     </message>
 </context>
 <context>
@@ -889,27 +917,27 @@ L&apos;aggiornamento verrà eseguito in background e sovrascriverà il file AppI
 <context>
     <name>OCC::ConnectionValidator</name>
     <message>
-        <location filename="../src/gui/connectionvalidator.cpp" line="73"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="68"/>
         <source>No ownCloud account configured</source>
         <translation>Nessun account ownCloud configurato.</translation>
     </message>
     <message>
-        <location filename="../src/gui/connectionvalidator.cpp" line="170"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="165"/>
         <source>Authentication error: Either username or password are wrong.</source>
         <translation>Errore di autenticazione: nome utente o password errati.</translation>
     </message>
     <message>
-        <location filename="../src/gui/connectionvalidator.cpp" line="152"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="147"/>
         <source>timeout</source>
         <translation>timeout</translation>
     </message>
     <message>
-        <location filename="../src/gui/connectionvalidator.cpp" line="225"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="220"/>
         <source>No account configured</source>
         <translation>Nessuna utenza configurata</translation>
     </message>
     <message>
-        <location filename="../src/gui/connectionvalidator.cpp" line="260"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="255"/>
         <source>The provided credentials are not correct</source>
         <translation>Le credenziali fornite non sono corrette</translation>
     </message>
@@ -951,13 +979,13 @@ L&apos;aggiornamento verrà eseguito in background e sovrascriverà il file AppI
 <context>
     <name>OCC::DiscoverySingleDirectoryJob</name>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="271"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="271"/>
         <source>The account was deleted before we could start the propfind job</source>
         <translation>L&apos;account è stato eliminato prima che potessimo avviare il job propfind</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="304"/>
-        <location filename="../src/libsync/discoveryphase.cpp" line="416"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="304"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="416"/>
         <source>Server error: PROPFIND reply is not XML formatted!</source>
         <translation>Errore del server: La risposta di PROPFIND non è in formato XML!</translation>
     </message>
@@ -965,22 +993,22 @@ L&apos;aggiornamento verrà eseguito in background e sovrascriverà il file AppI
 <context>
     <name>OCC::DiscoverySingleLocalDirectoryJob</name>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="203"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="203"/>
         <source>Error while opening directory %1</source>
         <translation>Errore durante l&apos;apertura della cartella %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="205"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="205"/>
         <source>Directory not accessible on client, permission denied</source>
         <translation>Directory non accessibile sul client, autorizzazione negata</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="209"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="209"/>
         <source>Directory not found: %1</source>
         <translation>Cartella non trovata: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="244"/>
+        <location filename="../src/libsync/sync/discoveryphase.cpp" line="244"/>
         <source>Error while reading directory %1</source>
         <translation>Errore durante la lettura della cartella %1</translation>
     </message>
@@ -988,7 +1016,7 @@ L&apos;aggiornamento verrà eseguito in background e sovrascriverà il file AppI
 <context>
     <name>OCC::ExpandingHeaderView</name>
     <message>
-        <location filename="../src/gui/models/expandingheaderview.cpp" line="102"/>
+        <location filename="../src/gui/models/expandingheaderview.cpp" line="109"/>
         <source>Reset column sizes</source>
         <translation>Reimposta dimensioni colonne</translation>
     </message>
@@ -1108,17 +1136,17 @@ L&apos;aggiornamento verrà eseguito in background e sovrascriverà il file AppI
         <translation>Impossibile leggere il file di esclusione di sistema</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1049"/>
+        <location filename="../src/gui/folder.cpp" line="1050"/>
         <source>The folder %1 was created but was excluded from synchronization previously. Data inside it will not be synchronized.</source>
         <translation>La cattella %1 è stata creata ma esclusa dalla sincronizzazione in prevecedenza. I dati al suo interno non saranno sincronzzati.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1052"/>
+        <location filename="../src/gui/folder.cpp" line="1053"/>
         <source>The file %1 was created but was excluded from synchronization previously. It will not be synchronized.</source>
         <translation>Il file %1 è stato creato ma escluso in precedenza dalla sincronizzazione. Non sarà quindi sincronizzato.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1064"/>
+        <location filename="../src/gui/folder.cpp" line="1065"/>
         <source>Changes in synchronized folders could not be tracked reliably.
 
 This means that the synchronization client might not upload local changes immediately and will instead only scan for local changes and upload them occasionally (every two hours by default).
@@ -1318,34 +1346,6 @@ Ciò significa che il client di sincronizzazione potrebbe non inviare le modific
         <location filename="../src/gui/folderwizard/folderwizardselectivesync.cpp" line="45"/>
         <source>Use virtual files instead of downloading content immediately</source>
         <translation>Usa i file virtuali invece di scaricare il contenuto immediatamente</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::GETFileJob</name>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="99"/>
-        <source>Connection Timeout</source>
-        <translation>Connessione scaduta</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="177"/>
-        <source>No E-Tag received from server, check Proxy/Gateway</source>
-        <translation>Nessun e-tag ricevuto dal server, controlla il proxy/gateway</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="184"/>
-        <source>We received a different E-Tag for resuming. Retrying next time.</source>
-        <translation>Abbiamo ricevuto un e-tag diverso per il recupero. Riprova più tardi.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="195"/>
-        <source>We received an unexpected download Content-Length.</source>
-        <translation>Abbiamo ricevuto un inaspettato download Content-Length.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="223"/>
-        <source>Server returned wrong content-range</source>
-        <translation>Il server ha restituito un content-range errato</translation>
     </message>
 </context>
 <context>
@@ -1957,531 +1957,209 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
 <context>
     <name>OCC::OCUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="150"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="139"/>
         <source>Could not download update. Please click &lt;a href=&apos;%1&apos;&gt;here&lt;/a&gt; to download the update manually.</source>
         <translation>Impossibile scaricare l&apos;aggiornamento. Fai clic &lt;a href=&apos;%1&apos;&gt;qui&lt;/a&gt; per scaricare l&apos;aggiornamento manualmente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="141"/>
         <source>Could not check for new updates.</source>
         <translation>Impossibile verificare la presenza di nuovi aggiornamenti.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="142"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="131"/>
         <source>Downloading %1. Please wait…</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="145"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="134"/>
         <source>%1 installed successfully. Restart the application to finish installing the update.</source>
         <translation>%1 installato correttamente. Riavviare l&apos;applicazione per completare l&apos;installazione dell&apos;aggiornamento.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="147"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="136"/>
         <source>%1 available. Restart application to start the update.</source>
         <translation>%1 è disponibile. Riavvia l&apos;applicazione per iniziare l&apos;aggiornamento.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="158"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="147"/>
         <source>New %1 available. Please click &lt;a href=&apos;%2&apos;&gt;here&lt;/a&gt; to download the new AppImage manually.</source>
         <translation>Nuovo %1 disponibile. Clicca &lt;a href=&apos;%2&apos;&gt;qui&lt;/a&gt; per scaricare manualmente il nuovo AppImage.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="161"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="150"/>
         <source>New %1 available. Please use the system&apos;s update tool to install it.</source>
         <translation>Nuovo %1 disponibile. Utilizzare lo strumento di aggiornamento di sistema per installarlo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="163"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
         <source>Checking update server…</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="165"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="154"/>
         <source>Update status is unknown: Did not check for new updates.</source>
         <translation>Lo stato di aggiornamento è sconosciuto. Non è possibile verificare la presenza di nuovi aggiornamenti.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="169"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="158"/>
         <source>No updates available. Your installation is at the latest version.</source>
         <translation>Non ci sono aggiornamenti disponibili. La tua installazione è aggiornata all&apos;ultima versione.</translation>
     </message>
 </context>
 <context>
-    <name>OCC::OwncloudPropagator</name>
-    <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="771"/>
-        <source>File %1 is currently in use</source>
-        <translation>Il file %1 è al momento utilizzato</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="810"/>
-        <source>vfs instance is not available.</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>OCC::ProcessDirectoryJob</name>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="178"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="178"/>
         <source>Symbolic links are not supported in syncing.</source>
         <translation>I collegamenti simbolici non sono supportati dalla sincronizzazione.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="187"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="187"/>
         <source>File is listed on the ignore list.</source>
         <translation>Il file è stato aggiunto alla lista ignorati.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="192"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="192"/>
         <source>File names ending with a period are not supported on this file system.</source>
         <translation>I nomi del file che terminano con un punto non sono supportati su questo file system.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="205"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="205"/>
         <source>File names containing the character &apos;%1&apos; are not supported on this file system.</source>
         <translation>I nomi del file che contengono il carattere &apos;%1&apos; non sono supportati su questo file system.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="208"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="208"/>
         <source>File name contains at least one invalid character</source>
         <translation>Il nome del file contiene almeno un carattere non valido</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="210"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="210"/>
         <source>The file name is a reserved name on this file system.</source>
         <translation>Il nome del file è un nome riservato su questo file system.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="219"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="219"/>
         <source>Filename contains trailing spaces.</source>
         <translation>Il nome del file contiene spazi alla fine.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="222"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="222"/>
         <source>Filename is too long.</source>
         <translation>Il nome del file è troppo lungo.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="225"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="225"/>
         <source>File/Folder is ignored because it&apos;s hidden.</source>
         <translation>Il file/cartella è ignorato poiché è nascosto.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="229"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="229"/>
         <source>Stat failed.</source>
         <translation>Stat non riuscita.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="232"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="232"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
         <translation>Conflitto: versione del server scaricata, copia locale rinominata e non caricata</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="236"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="236"/>
         <source>The filename cannot be encoded on your file system.</source>
         <translation>Il nome del file non può essere codificato sul tuo file system.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="239"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="239"/>
         <source>The filename is blacklisted on the server.</source>
         <translation>Il nome del file non è permesso su questo server.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="340"/>
-        <location filename="../src/libsync/discovery.cpp" line="662"/>
-        <location filename="../src/libsync/discovery.cpp" line="1372"/>
-        <location filename="../src/libsync/discovery.cpp" line="1429"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="340"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="662"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1372"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1429"/>
         <source>the VFS instance is missing. Unable to continue.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="370"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="370"/>
         <source>server reported no %1</source>
         <translation>Il server non ha riportato alcun %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="549"/>
-        <location filename="../src/libsync/discovery.cpp" line="951"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="549"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="951"/>
         <source>account was deleted. Unable to continue</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1110"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1110"/>
         <source>SelectiveSync: Ignored because its path is deselected</source>
         <translation>SelectiveSync: Ignorato poiché il percorso è deselezionato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1184"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1184"/>
         <source>Moved to invalid target, restoring</source>
         <translation>Spostato a destinazione non consentita, elemento ripristinato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1197"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1197"/>
         <source>Not allowed to remove, restoring</source>
         <translation>Rimozione non consentita, ripristino</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1307"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1307"/>
         <source>Error while reading the database.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1313"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1313"/>
         <source>account was deleted. Unable to continue.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1143"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1143"/>
         <source>Not allowed because you don&apos;t have permission to add subfolders to that folder</source>
         <translation>Non consentito poiché non disponi dei permessi per aggiungere sottocartelle in quella cartella</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="574"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="574"/>
         <source>Error while doing a rename, unhandled status code: %1</source>
         <translation>Errore durante la ridenominazione, codice di stato non gestito: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1148"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1148"/>
         <source>Not allowed because you don&apos;t have permission to add files in that folder</source>
         <translation>Non consentito poiché non disponi dei permessi per aggiungere file in quella cartella</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1161"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1161"/>
         <source>Not allowed to upload this file because it is read-only on the server, restoring</source>
         <translation>Il caricamento di questo file non è consentito poiché è in sola lettura sul server, ripristino</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1339"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1339"/>
         <source>This Space is currently unavailable</source>
         <translation>Questo Spazio è momentaneamente indisponibile</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1360"/>
+        <location filename="../src/libsync/sync/discovery.cpp" line="1360"/>
         <source>Server replied with an error while reading directory &apos;%1&apos; : %2</source>
         <translation>Il sever ha riposto con un errore durante la lettura della cartella &apos;%1&apos; : %2</translation>
     </message>
 </context>
 <context>
-    <name>OCC::PropagateDirectory</name>
-    <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1122"/>
-        <source>Error updating metadata: %1</source>
-        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1125"/>
-        <source>%1 the folder is currently in use</source>
-        <translation>%1 la cartella è al momento in uso</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateDownloadFile</name>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="306"/>
-        <source>Failed to free up space, the file %1 is currently in use</source>
-        <translation>Impossibile liberare spazio, il file %1 è attualmente in uso</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="331"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="412"/>
-        <source>File %1 can not be downloaded because of a local file name clash with %2!</source>
-        <translation>Il file %1 non può essere scaricato a causa di un conflitto con il nome del file locale %2!</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="470"/>
-        <source>The download would reduce free local disk space below the limit</source>
-        <translation>Il download ridurrebbe lo spazio su disco al di sotto del limite</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="474"/>
-        <source>Free space on disk is less than %1</source>
-        <translation>Lo spazio libero su disco è inferiore a %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="595"/>
-        <source>File was deleted from server</source>
-        <translation>Il file è stato eliminato dal server</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="654"/>
-        <source>Broken webserver returned empty content length for non-empty file on resume</source>
-        <translation>Il server web danneggiato ha restituito una lunghezza di contenuto vuota per un file non vuoto durante la ripresa del download</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="661"/>
-        <source>The file could not be downloaded completely.</source>
-        <translation>Il file non può essere scaricato completamente.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="668"/>
-        <source>The downloaded file is empty despite the server announced it should have been %1.</source>
-        <translation>Il file scaricato è vuoto nonostante il server indicasse una dimensione di %1.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="772"/>
-        <source>File %1 cannot be saved because of a local file name clash with %2!</source>
-        <translation>Impossibile salvare il file %1 per un conflitto di nome del file locale %2!</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="860"/>
-        <source>Error updating metadata: %1</source>
-        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="420"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="796"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="828"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="863"/>
-        <source>The file %1 is currently in use</source>
-        <translation>Il file %1 è al momento utilizzato</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="301"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="820"/>
-        <source>File has changed since discovery</source>
-        <translation>Il file è stato modificato dal suo rilevamento</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateItemJob</name>
-    <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="235"/>
-        <source>; Restoration Failed: %1</source>
-        <translation>; Ripristino non riuscito:  %1</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateLocalMkdir</name>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="161"/>
-        <source>could not delete file %1, error: %2</source>
-        <translation>Impossibile eliminare il file %1, errore: %2</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="176"/>
-        <source>Can not create local folder %1 because of a local file name clash with %2</source>
-        <translation>Impossibile creare la cartella locale %1 per un conflitto di nome del file locale %2!</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="194"/>
-        <source>Error updating metadata: %1</source>
-        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="197"/>
-        <source>The file %1 is currently in use</source>
-        <translation>Il file %1 è al momento utilizzato</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="181"/>
-        <source>could not create folder %1</source>
-        <translation>impossibile creare la cartella %1</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateLocalRemove</name>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="75"/>
-        <source>%1 failed with: %2</source>
-        <translation>%1 fallito con: %2</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="105"/>
-        <source>Could not remove %1 because of a local file name clash with %2!</source>
-        <translation>Impossibile rimuovere %1 per un conflitto di nome del file locale %2!</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="121"/>
-        <source>Could not move &apos;%1&apos; to the trash bin</source>
-        <translation>Impossibile spostare &apos;%1&apos; nel cestino</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="85"/>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="112"/>
-        <source>%1 the file is currently in use</source>
-        <translation>%1 il file è al momento in uso</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateLocalRename</name>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="233"/>
-        <source>File %1 can not be renamed to %2 because of a local file name clash</source>
-        <translation>Il file %1 non può essere rinominato in %2 a causa di un conflitto con il nome di un file locale</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="240"/>
-        <source>Could not rename %1 to %2, the file is currently in use</source>
-        <translation>Impossibile rinominare %1 in %2, il file è al momento in uso</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="267"/>
-        <source>Error updating metadata: %1</source>
-        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="270"/>
-        <source>The file %1 is currently in use</source>
-        <translation>Il file %1 è al momento utilizzato</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="276"/>
-        <source>Failed to rename file</source>
-        <translation>Impossibile rinominare il file</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="282"/>
-        <source>Error setting pin state</source>
-        <translation>Errore ad impostare il pin state</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateRemoteDelete</name>
-    <message>
-        <location filename="../src/libsync/propagateremotedelete.cpp" line="95"/>
-        <source>Wrong HTTP code returned by server. Expected 204, but received &quot;%1 %2&quot;.</source>
-        <translation>Codice HTTP errato restituito dal server. Atteso 204, ma ricevuto &quot;%1 %2&quot;.</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateRemoteMkdir</name>
-    <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="104"/>
-        <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
-        <translation>Codice HTTP errato restituito dal server. Atteso 201, ma ricevuto &quot;%1 %2&quot;.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="140"/>
-        <source>Error writing metadata to the database: %1</source>
-        <translation>Errore durante la scrittura dei metadati nel database: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="182"/>
-        <source>Setting file status failed due to file lock</source>
-        <translation>L&apos;impostazione dello stato del file non è riuscita a causa del blocco del file</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateRemoteMove</name>
-    <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="113"/>
-        <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
-        <translation>Codice HTTP errato restituito dal server. Atteso 201, ma ricevuto &quot;%1 %2&quot;.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="155"/>
-        <source>Error updating metadata: %1</source>
-        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="158"/>
-        <source>The file %1 is currently in use</source>
-        <translation>Il file %1 è al momento utilizzato</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="170"/>
-        <source>Error writing metadata to the database</source>
-        <translation>Errore durante la scrittura dei metadati nel database</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="163"/>
-        <source>Error setting pin state</source>
-        <translation>Errore ad impostare il pin state</translation>
-    </message>
-</context>
-<context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1305"/>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1305"/>
         <source>Could not update file : %1</source>
         <translation>Impossibile aggiornare il file : %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1308"/>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1308"/>
         <source>The file %1 is currently in use</source>
         <translation>Il file %1 è al momento utilizzato</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateUploadCommon</name>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="61"/>
-        <source>Local file changed during sync. It will be resumed.</source>
-        <translation>File locale modificato durante la sincronizzazione. Sarà ripreso.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="78"/>
-        <source>File %1 cannot be uploaded because another file with the same name, differing only in case, exists</source>
-        <translation>Il file %1 non può essere caricato poiché esiste un altro file con lo stesso nome, ma con differenze tra maiuscole e minuscole</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="89"/>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="276"/>
-        <source>Upload of %1 exceeds the quota for the folder</source>
-        <translation>L&apos;upload eccede di %1 la quota della cartella</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="129"/>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="160"/>
-        <source>%1 the file is currently in use</source>
-        <translation>%1 il file è al momento in uso</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="195"/>
-        <source>File Removed</source>
-        <translation>File rimosso</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="370"/>
-        <source>The server did not provide the file permissions</source>
-        <translation>Il server non ha fornito le autorizzazioni per il file</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadcommon.cpp" line="378"/>
-        <source>Error updating metadata: %1</source>
-        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateUploadFile</name>
-    <message>
-        <location filename="../src/libsync/propagateuploadfile.cpp" line="41"/>
-        <source>%1 the file is currently in use</source>
-        <translation>%1 il file è al momento in uso</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadfile.cpp" line="121"/>
-        <source>The server did ask for a removed legacy feature(polling)</source>
-        <translation>Il server ha richiesto la rimozione di una funzionalità legacy (polling)</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadfile.cpp" line="141"/>
-        <source>The local file was removed during sync.</source>
-        <translation>Il file locale è stato rimosso durante la sincronizzazione.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadfile.cpp" line="161"/>
-        <source>The server did not acknowledge the file upload. (No e-tag was present)</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>OCC::PropagateUploadFileTUS</name>
-    <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="57"/>
-        <source>%1 the file is currently in use</source>
-        <translation>%1 il file è al momento in uso</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="113"/>
-        <source>Checksum computation failed</source>
-        <translation>Calcolo del checksum fallito</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="218"/>
-        <source>The local file was removed during sync.</source>
-        <translation>Il file locale è stato rimosso durante la sincronizzazione.</translation>
     </message>
 </context>
 <context>
@@ -2743,17 +2421,17 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
         <translation>Le modifiche della lingua richiedono un riavvio dell&apos;applicazione per essere effettuate.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow/settingsview.cpp" line="153"/>
+        <location filename="../src/gui/mainwindow/settingsview.cpp" line="152"/>
         <source>You cannot disable autostart because system-wide autostart is enabled.</source>
         <translation>Non puoi disattivare l&apos;avvio automatico perchè l&apos;auto-avvio a livello di sistema è attivo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow/settingsview.cpp" line="169"/>
+        <location filename="../src/gui/mainwindow/settingsview.cpp" line="168"/>
         <source>(use default)</source>
         <translation>(usa predefinito)</translation>
     </message>
     <message>
-        <location filename="../src/gui/mainwindow/settingsview.cpp" line="185"/>
+        <location filename="../src/gui/mainwindow/settingsview.cpp" line="184"/>
         <source>unknown (%1)</source>
         <translation>sconosciuto (%1)</translation>
     </message>
@@ -2890,57 +2568,57 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
 <context>
     <name>OCC::SyncEngine</name>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="143"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="143"/>
         <source>%1 (skipped due to earlier error, trying again in %2)</source>
         <translation>%1 (saltato per un errore, prova ancora tra %2)</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="324"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="324"/>
         <source>Unable to sync: the local folder is missing.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="336"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="336"/>
         <source>Only %1 are available, need at least %2 to start</source>
         <comment>Placeholders are postfixed with file sizes using Utility::octetsToString()</comment>
         <translation>Sono disponibili solo %1, servono almeno %2 per iniziare</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="348"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="348"/>
         <source>Unable to open or create the local sync database. Make sure you have write access in the sync folder.</source>
         <translation>Non posso aprire o creare il database locale di sincronizzazione. Assicurarsi di avere il i permessi di scrittura nella cartella di sincronizzazione</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="359"/>
-        <location filename="../src/libsync/syncengine.cpp" line="433"/>
-        <location filename="../src/libsync/syncengine.cpp" line="464"/>
-        <location filename="../src/libsync/syncengine.cpp" line="529"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="359"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="433"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="464"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="529"/>
         <source>Cannot open the sync journal.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="613"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="613"/>
         <source>Aborted due to %1</source>
         <translation>Annullato a causa di %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="799"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="799"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
         <translation>Lo spazio su disco è scarso: I downloads che ridurranno lo spazio libero al di sotto di %1 verranno saltati.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="806"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="806"/>
         <source>There is insufficient space available on the server for some uploads.</source>
         <translation>Non c&apos;è spazio disponibile sul server per effettuare caricamenti.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="72"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="72"/>
         <source>application exit</source>
         <comment>abort reason</comment>
         <translation>uscita dall&apos;applicazione</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="377"/>
+        <location filename="../src/libsync/sync/syncengine.cpp" line="377"/>
         <source>Unable to read the blacklist from the local database</source>
         <translation>Impossibile leggere la lista nera dal database locale</translation>
     </message>
@@ -3258,39 +2936,361 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
 <context>
     <name>OCC::WindowsUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="376"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="365"/>
         <source>&lt;p&gt;A new version of the %1 Client is available.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; is available for download. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Una nuova versione del client %1 è disponibile.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; è disponibile per lo scaricamento. La versione installata è %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="422"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="411"/>
         <source>Skip this version</source>
         <translation>Salta questa versione</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="403"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="392"/>
         <source>Update Failed</source>
         <translation>Aggiornamento non riuscito</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="409"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="398"/>
         <source>&lt;p&gt;A new version of the %1 Client is available but the updating process failed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; has been downloaded. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Una nuova versione di %1 Client è disponibile ma l&apos;aggiornamento è fallito. &lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; è stato scaricato. La versione installata e %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="423"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="412"/>
         <source>Ask again later</source>
         <translation>Chiedi ancora più tardi</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="424"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="413"/>
         <source>Restart and update</source>
         <translation>Riavvia e aggiorna</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="425"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="414"/>
         <source>Update manually</source>
         <translation>Aggiorna manualmente</translation>
+    </message>
+</context>
+<context>
+    <name>OwncloudPropagator</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="771"/>
+        <source>File %1 is currently in use</source>
+        <translation>Il file %1 è al momento utilizzato</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="810"/>
+        <source>vfs instance is not available.</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PropagateDirectory</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1122"/>
+        <source>Error updating metadata: %1</source>
+        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1125"/>
+        <source>%1 the folder is currently in use</source>
+        <translation>%1 la cartella è al momento in uso</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateDownloadFile</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="301"/>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="820"/>
+        <source>File has changed since discovery</source>
+        <translation>Il file è stato modificato dal suo rilevamento</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="306"/>
+        <source>Failed to free up space, the file %1 is currently in use</source>
+        <translation>Impossibile liberare spazio, il file %1 è attualmente in uso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="331"/>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="412"/>
+        <source>File %1 can not be downloaded because of a local file name clash with %2!</source>
+        <translation>Il file %1 non può essere scaricato a causa di un conflitto con il nome del file locale %2!</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="420"/>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="796"/>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="828"/>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="863"/>
+        <source>The file %1 is currently in use</source>
+        <translation>Il file %1 è al momento utilizzato</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="470"/>
+        <source>The download would reduce free local disk space below the limit</source>
+        <translation>Il download ridurrebbe lo spazio su disco al di sotto del limite</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="474"/>
+        <source>Free space on disk is less than %1</source>
+        <translation>Lo spazio libero su disco è inferiore a %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="595"/>
+        <source>File was deleted from server</source>
+        <translation>Il file è stato eliminato dal server</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="654"/>
+        <source>Broken webserver returned empty content length for non-empty file on resume</source>
+        <translation>Il server web danneggiato ha restituito una lunghezza di contenuto vuota per un file non vuoto durante la ripresa del download</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="661"/>
+        <source>The file could not be downloaded completely.</source>
+        <translation>Il file non può essere scaricato completamente.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="668"/>
+        <source>The downloaded file is empty despite the server announced it should have been %1.</source>
+        <translation>Il file scaricato è vuoto nonostante il server indicasse una dimensione di %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="772"/>
+        <source>File %1 cannot be saved because of a local file name clash with %2!</source>
+        <translation>Impossibile salvare il file %1 per un conflitto di nome del file locale %2!</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="860"/>
+        <source>Error updating metadata: %1</source>
+        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateItemJob</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="235"/>
+        <source>; Restoration Failed: %1</source>
+        <translation>; Ripristino non riuscito:  %1</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateLocalMkdir</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="161"/>
+        <source>could not delete file %1, error: %2</source>
+        <translation>Impossibile eliminare il file %1, errore: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="176"/>
+        <source>Can not create local folder %1 because of a local file name clash with %2</source>
+        <translation>Impossibile creare la cartella locale %1 per un conflitto di nome del file locale %2!</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="181"/>
+        <source>could not create folder %1</source>
+        <translation>impossibile creare la cartella %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="194"/>
+        <source>Error updating metadata: %1</source>
+        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="197"/>
+        <source>The file %1 is currently in use</source>
+        <translation>Il file %1 è al momento utilizzato</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateLocalRemove</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="75"/>
+        <source>%1 failed with: %2</source>
+        <translation>%1 fallito con: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="85"/>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="112"/>
+        <source>%1 the file is currently in use</source>
+        <translation>%1 il file è al momento in uso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="105"/>
+        <source>Could not remove %1 because of a local file name clash with %2!</source>
+        <translation>Impossibile rimuovere %1 per un conflitto di nome del file locale %2!</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="121"/>
+        <source>Could not move &apos;%1&apos; to the trash bin</source>
+        <translation>Impossibile spostare &apos;%1&apos; nel cestino</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateLocalRename</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="233"/>
+        <source>File %1 can not be renamed to %2 because of a local file name clash</source>
+        <translation>Il file %1 non può essere rinominato in %2 a causa di un conflitto con il nome di un file locale</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="240"/>
+        <source>Could not rename %1 to %2, the file is currently in use</source>
+        <translation>Impossibile rinominare %1 in %2, il file è al momento in uso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="267"/>
+        <source>Error updating metadata: %1</source>
+        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="270"/>
+        <source>The file %1 is currently in use</source>
+        <translation>Il file %1 è al momento utilizzato</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="276"/>
+        <source>Failed to rename file</source>
+        <translation>Impossibile rinominare il file</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="282"/>
+        <source>Error setting pin state</source>
+        <translation>Errore ad impostare il pin state</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateRemoteDelete</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotedelete.cpp" line="95"/>
+        <source>Wrong HTTP code returned by server. Expected 204, but received &quot;%1 %2&quot;.</source>
+        <translation>Codice HTTP errato restituito dal server. Atteso 204, ma ricevuto &quot;%1 %2&quot;.</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateRemoteMkdir</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemkdir.cpp" line="104"/>
+        <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
+        <translation>Codice HTTP errato restituito dal server. Atteso 201, ma ricevuto &quot;%1 %2&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemkdir.cpp" line="140"/>
+        <source>Error writing metadata to the database: %1</source>
+        <translation>Errore durante la scrittura dei metadati nel database: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemkdir.cpp" line="182"/>
+        <source>Setting file status failed due to file lock</source>
+        <translation>L&apos;impostazione dello stato del file non è riuscita a causa del blocco del file</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateRemoteMove</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="113"/>
+        <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
+        <translation>Codice HTTP errato restituito dal server. Atteso 201, ma ricevuto &quot;%1 %2&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="155"/>
+        <source>Error updating metadata: %1</source>
+        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="158"/>
+        <source>The file %1 is currently in use</source>
+        <translation>Il file %1 è al momento utilizzato</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="163"/>
+        <source>Error setting pin state</source>
+        <translation>Errore ad impostare il pin state</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="170"/>
+        <source>Error writing metadata to the database</source>
+        <translation>Errore durante la scrittura dei metadati nel database</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateUploadCommon</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="61"/>
+        <source>Local file changed during sync. It will be resumed.</source>
+        <translation>File locale modificato durante la sincronizzazione. Sarà ripreso.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="78"/>
+        <source>File %1 cannot be uploaded because another file with the same name, differing only in case, exists</source>
+        <translation>Il file %1 non può essere caricato poiché esiste un altro file con lo stesso nome, ma con differenze tra maiuscole e minuscole</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="89"/>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="276"/>
+        <source>Upload of %1 exceeds the quota for the folder</source>
+        <translation>L&apos;upload eccede di %1 la quota della cartella</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="129"/>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="160"/>
+        <source>%1 the file is currently in use</source>
+        <translation>%1 il file è al momento in uso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="195"/>
+        <source>File Removed</source>
+        <translation>File rimosso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="370"/>
+        <source>The server did not provide the file permissions</source>
+        <translation>Il server non ha fornito le autorizzazioni per il file</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="378"/>
+        <source>Error updating metadata: %1</source>
+        <translation>Errore durante l&apos;aggiornamento dei metadati: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PropagateUploadFile</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadfile.cpp" line="41"/>
+        <source>%1 the file is currently in use</source>
+        <translation>%1 il file è al momento in uso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadfile.cpp" line="121"/>
+        <source>The server did ask for a removed legacy feature(polling)</source>
+        <translation>Il server ha richiesto la rimozione di una funzionalità legacy (polling)</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadfile.cpp" line="141"/>
+        <source>The local file was removed during sync.</source>
+        <translation>Il file locale è stato rimosso durante la sincronizzazione.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadfile.cpp" line="161"/>
+        <source>The server did not acknowledge the file upload. (No e-tag was present)</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PropagateUploadFileTUS</name>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadtus.cpp" line="57"/>
+        <source>%1 the file is currently in use</source>
+        <translation>%1 il file è al momento in uso</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadtus.cpp" line="113"/>
+        <source>Checksum computation failed</source>
+        <translation>Calcolo del checksum fallito</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/sync/propagate/propagateuploadtus.cpp" line="218"/>
+        <source>The local file was removed during sync.</source>
+        <translation>Il file locale è stato rimosso durante la sincronizzazione.</translation>
     </message>
 </context>
 <context>
@@ -3326,7 +3326,7 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
         <translation><numerusform>%n minuto fa</numerusform><numerusform>%n minuti fa</numerusform><numerusform>%n minuti fa</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="152"/>
+        <location filename="../src/libsync/sync/syncresult.cpp" line="152"/>
         <source>%1: %2</source>
         <extracomment>this displays an error string (%2) for a file %1</extracomment>
         <translation>%1: %2</translation>
@@ -3359,63 +3359,63 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
 <context>
     <name>SyncFileItem::Status</name>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="96"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="96"/>
         <source>Undefined</source>
         <translation>Indefinito</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="98"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="98"/>
         <source>Fatal Error</source>
         <translation>Errore grave</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="100"/>
-        <location filename="../src/libsync/syncfileitem.cpp" line="112"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="100"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="112"/>
         <source>Error</source>
         <translation>Errore</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="102"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="102"/>
         <source>Info</source>
         <translation>Informazioni</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="104"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="104"/>
         <source>Success</source>
         <translation>Riuscito</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="106"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="106"/>
         <source>Conflict</source>
         <translation>Conflitto</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="108"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="108"/>
         <source>File Ignored</source>
         <translation>File ignorato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="110"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="110"/>
         <source>Restored</source>
         <translation>Riprisrinato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="114"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="114"/>
         <source>Blacklisted</source>
         <translation>Sulla lista nera</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="116"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="116"/>
         <source>Excluded</source>
         <translation>Escluso</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="118"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="118"/>
         <source>Message</source>
         <translation>Messaggio</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="120"/>
+        <location filename="../src/libsync/sync/syncfileitem.cpp" line="120"/>
         <source>Filename Reserved</source>
         <translation>Nome File Riservato</translation>
     </message>
@@ -3534,98 +3534,98 @@ Tieni presente che l&apos;utilizzo di qualsiasi opzione della riga di comando di
 <context>
     <name>progress</name>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="33"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="33"/>
         <source>Virtual file created</source>
         <translation>File virtuale creato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="35"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="35"/>
         <source>Replaced by virtual file</source>
         <translation>Sostituito dal file virtuale</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="37"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="37"/>
         <source>Downloaded</source>
         <translation>Scaricato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="40"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="40"/>
         <source>Uploaded</source>
         <translation>Caricato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="45"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="45"/>
         <source>Deleted</source>
         <translation>Eliminato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="52"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="52"/>
         <source>Ignored</source>
         <translation>Ignorato</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="43"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="43"/>
         <source>Server version downloaded, local copy was backed up as conflict file</source>
         <translation>Versione del server scaricata, è stato eseguito il backup della copia locale come file in conflitto</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="48"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="48"/>
         <source>Renamed %1 to %2</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="50"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="50"/>
         <source>Moved %1 to %2</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="54"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="54"/>
         <source>Error</source>
         <translation>Errore</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="56"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="56"/>
         <source>Updated local metadata</source>
         <translation>Metadati locali aggiornati</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="58"/>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="60"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="58"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="60"/>
         <source>Unknown</source>
         <translation>Sconosciuto</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="71"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="71"/>
         <source>downloading</source>
         <translation>scaricamento in corso</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="73"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="73"/>
         <source>uploading</source>
         <translation>caricamento in corso</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="75"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="75"/>
         <source>deleting</source>
         <translation>eliminazione</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="77"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="77"/>
         <source>moving</source>
         <translation>spostamento</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="79"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="79"/>
         <source>ignoring</source>
         <translation>ignorare</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="81"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="81"/>
         <source>error</source>
         <translation>errore</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="83"/>
+        <location filename="../src/libsync/sync/progressdispatcher.cpp" line="83"/>
         <source>updating local metadata</source>
         <translation>metadati locali aggiornati</translation>
     </message>
