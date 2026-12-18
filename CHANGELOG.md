@@ -1,5 +1,6 @@
 # Table of Contents
 
+* [Changelog for 6.0.4](#changelog-for-owncloud-desktop-client-604-2026-12-18)
 * [Changelog for 6.0.3](#changelog-for-owncloud-desktop-client-603-2026-01-07)
 * [Changelog for 6.0.2](#changelog-for-owncloud-desktop-client-602-2025-11-03)
 * [Changelog for 6.0.1](#changelog-for-owncloud-desktop-client-601-2025-10-10)
@@ -40,6 +41,122 @@
 * [Changelog for 2.6.3](#changelog-for-owncloud-desktop-client-263-2020-06-10)
 * [Changelog for 2.6.2](#changelog-for-owncloud-desktop-client-262-2020-02-21)
 * [Changelog for 2.6.1 versions and below](#changelog-for-261-versions-and-below)
+# Changelog for ownCloud Desktop Client [6.0.4] (2026-12-18)
+
+The following sections list the changes in ownCloud Desktop Client 6.0.4 relevant to
+ownCloud admins and users.
+
+[6.0.4]: https://github.com/owncloud/client/compare/v6.0.3...v6.0.4
+
+## Summary
+
+* Bugfix - Replace icon from Remix Icon with the Font Awesome version: [#12664](https://github.com/owncloud/client/pull/12664)
+* Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
+* Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
+* Bugfix - Free a running connection check with its account: [#12784](https://github.com/owncloud/client/pull/12784)
+* Change - Remove the update channel setting: [#12461](https://github.com/owncloud/client/pull/12461)
+* Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
+* Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
+* Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
+* Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
+* Enhancement - Document building the client with Conan: [#12706](https://github.com/owncloud/client/pull/12706)
+
+## Details
+
+* Bugfix - Replace icon from Remix Icon with the Font Awesome version: [#12664](https://github.com/owncloud/client/pull/12664)
+
+   The Remix Icon License has restrictions preventing their icons from being used
+   for several use cases. There may be restrictions on icons released even before
+   this recent license change.
+
+   We've fixed this by using an equivalent icon from Font Awesome, which we already
+   have been using for several icons.
+
+   https://github.com/Remix-Design/RemixIcon/issues/1069
+   https://github.com/owncloud/client/pull/12664
+   https://bugs.debian.org/1145682
+
+* Bugfix - Build the macOS Finder extension with Xcode 27: [#12705](https://github.com/owncloud/client/pull/12705)
+
+   The Finder Sync extension's Xcode project still targeted macOS 10.15, which
+   Xcode 27 no longer accepts, so the macOS build failed there. The extension now
+   has the client's minimum macOS, 13.0.
+
+   https://github.com/owncloud/client/pull/12705
+
+* Bugfix - Ship qtkeychain's translations: [#12766](https://github.com/owncloud/client/pull/12766)
+
+   Qtkeychain's messages about storing and reading credentials were shown in
+   English: the Conan builds came without its translations, and of the Craft builds
+   only the Linux ones had them where the client looks for them. qtkeychain is now
+   built with them.
+
+   https://github.com/owncloud/client/pull/12766
+
+* Bugfix - Free a running connection check with its account: [#12784](https://github.com/owncloud/client/pull/12784)
+
+   A connection check that was still running when its account was removed was never
+   freed, nor were its network objects.
+
+   https://github.com/owncloud/client/pull/12784
+
+* Change - Remove the update channel setting: [#12461](https://github.com/owncloud/client/pull/12461)
+
+   The About dialog no longer offers a choice of update channel. Releases check for
+   updates on the stable channel, pre-releases on stable-beta. The client writes
+   updateChannel=stable to the configuration file and ignores the value.
+
+   https://github.com/owncloud/client/pull/12461
+
+* Change - Update dependencies of the Conan build: [#12710](https://github.com/owncloud/client/pull/12710)
+
+   The Conan dependency configuration now uses Qt 6.8.5, brotli 1.2.1,
+   double-conversion 3.4.0, expat 2.11.0, fontconfig 2.17.1, freetype 2.15.0, glib
+   2.90.1, harfbuzz 15.2.0, icu 79.1, libmount 2.42.4, libpng 1.6.59, md4c 0.5.3,
+   pcre2 10.49, Sparkle 2.9.6, sqlite3 3.54.1 and zlib 1.4.
+
+   https://github.com/owncloud/client/pull/12710
+   https://github.com/owncloud/client/pull/12726
+
+* Change - Run GUI tests with CuteCumber instead of Squish: [#12725](https://github.com/owncloud/client/pull/12725)
+
+   The GUI acceptance tests in the GUI Tests workflow now run with CuteCumber
+   (https://github.com/owncloud/cutecumber), an open source test runner for Qt
+   applications, instead of Squish. They run on Linux, locally and in CI, without a
+   license.
+
+   https://github.com/owncloud/client/pull/12725
+
+* Change - Build the crash reporter in the Conan CI: [#12749](https://github.com/owncloud/client/pull/12749)
+
+   The Conan builds on GitHub now build the client with the crash reporter
+   (WITH_CRASHREPORTER), from a new libcrashreporter-qt Conan package. Since the
+   Craft CI was removed, no CI build compiled its code, so changes that broke it
+   went unnoticed.
+
+   https://github.com/owncloud/client/pull/12749
+
+* Enhancement - Add the Conan dependency configuration: [#12689](https://github.com/owncloud/client/pull/12689)
+
+   The client's dependencies are now described for Conan 2: `conanfile.py` with an
+   exact Conan pin, profiles for the four release platforms, one `conan.lock`
+   covering all of them, and `conan/update-lock.sh`, which regenerates the lock and
+   checks it for drift. A new CI workflow builds and tests the client on Linux,
+   macOS arm64 and Windows x86_64 with these dependencies, next to the Craft build.
+   This prepares the move of the build from KDE Craft to Conan and does not change
+   the current build.
+
+   https://github.com/owncloud/client/pull/12689
+
+* Enhancement - Document building the client with Conan: [#12706](https://github.com/owncloud/client/pull/12706)
+
+   BUILDING.md describes how to build and test the client for development on Linux,
+   Windows, macOS arm64 and macOS Intel: with the prebuilt dependency archives from
+   ghcr.io, or with the dependencies built from source by Conan. The README links
+   to it.
+
+   https://github.com/owncloud/client/pull/12706
+
 # Changelog for ownCloud Desktop Client [6.0.3] (2026-01-07)
 
 The following sections list the changes in ownCloud Desktop Client 6.0.3 relevant to
@@ -50,6 +167,7 @@ ownCloud admins and users.
 ## Summary
 
 * Security - Fixing medium security vulnerability in password input handling: [#12430](https://github.com/owncloud/client/pull/12430)
+* Bugfix - Fix compatibility with extra-cmake-modules-6.19.0: [#12374](https://github.com/owncloud/client/pull/12374)
 * Change - Third party upgrades in distributed binaries: [#12364](https://github.com/owncloud/client/pull/12364)
 
 ## Details
@@ -60,6 +178,12 @@ ownCloud admins and users.
 
    https://github.com/owncloud/client/pull/12430
    https://github.com/owncloud/client/pull/12431
+
+* Bugfix - Fix compatibility with extra-cmake-modules-6.19.0: [#12374](https://github.com/owncloud/client/pull/12374)
+
+   Fix runtime crash at startup with ECM 6.19.
+
+   https://github.com/owncloud/client/pull/12374
 
 * Change - Third party upgrades in distributed binaries: [#12364](https://github.com/owncloud/client/pull/12364)
 
