@@ -43,18 +43,52 @@ namespace {
 
 const QString wellKnownPathC = QStringLiteral("/.well-known/openid-configuration");
 
-OAuth::PromptValuesSupportedFlags defaultOauthPromptValue(const OpenIdConfig& config)
+// Values the client doesn't support go to unsupported. QMetaEnum::keyToValue() returns -1 for an unknown value, which as a flag would
+// set every prompt value. "none" is the enum's empty value, and prompt=none makes no sense for an interactive login.
+OAuth::PromptValuesSupportedFlags parsePromptValues(const QStringList &values, QStringList *unsupported)
 {
-    static const auto promptValue = [config] {
-        auto prompt = config.prompt();
-        OAuth::PromptValuesSupportedFlags out = OAuth::PromptValuesSupported::none;
-        // convert the legacy openIdConnectPrompt() to QFlags
-        for (const auto &x : prompt.split(QLatin1Char(' '))) {
-            out |= Utility::stringToEnum<OAuth::PromptValuesSupported>(x);
+    const auto metaEnum = QMetaEnum::fromType<OAuth::PromptValuesSupported>();
+    OAuth::PromptValuesSupportedFlags out = OAuth::PromptValuesSupported::none;
+    for (const auto &value : values) {
+        bool ok = false;
+        const int flag = metaEnum.keyToValue(value.toUtf8().constData(), &ok);
+        if (ok && flag != 0) {
+            out |= static_cast<OAuth::PromptValuesSupported>(flag);
+        } else {
+            unsupported->append(value);
         }
-        return out;
-    }();
-    return promptValue;
+    }
+    return out;
+}
+
+OAuth::PromptValuesSupportedFlags configuredPromptValues(const OpenIdConfig &config)
+{
+    QStringList unsupported;
+    const auto out = parsePromptValues(config.prompt().split(QLatin1Char(' '), Qt::SkipEmptyParts), &unsupported);
+    if (!unsupported.isEmpty()) {
+        qCWarning(lcOauth) << "Ignoring unsupported values in the configured prompt:" << unsupported;
+    }
+    return out;
+}
+
+OAuth::TokenEndpointAuthMethods tokenEndpointAuthMethod(const QJsonArray &supportedMethods, const QString &clientSecret)
+{
+    using Method = OAuth::TokenEndpointAuthMethods;
+    // A public client has no secret. It identifies itself with client_id in the request body (RFC 6749, section 4.1.3).
+    // Microsoft Entra ID, for example, still lists client_secret_basic for such clients.
+    if (clientSecret.isEmpty()) {
+        return Method::none;
+    }
+    // client_secret_basic is the default when the IdP does not list any methods (RFC 8414, section 2)
+    if (supportedMethods.isEmpty() || supportedMethods.contains(QStringLiteral("client_secret_basic"))) {
+        return Method::client_secret_basic;
+    }
+    if (supportedMethods.contains(QStringLiteral("client_secret_post"))) {
+        return Method::client_secret_post;
+    }
+    // a client with a secret is a confidential client and has to authenticate (RFC 6749, section 3.2.1), so never fall back to none
+    qCWarning(lcOauth) << "The IdP lists no supported method to send the client secret, trying client_secret_post:" << supportedMethods;
+    return Method::client_secret_post;
 }
 
 seconds defaultTimeout()
@@ -86,7 +120,9 @@ OAuth::OAuth(const QUrl &serverUrl, const QString &davUser, const OpenIdConfig& 
     , _openIdConfig(openIdConfig)
     , _networkAccessManager(networkAccessManager)
     , _redirectUrl(QString("http://localhost"))
-    , _supportedPromptValues(defaultOauthPromptValue(openIdConfig))
+    // also used when the .well-known request fails, so a public client never sends a Basic header
+    , _endpointAuthMethod(tokenEndpointAuthMethod({}, openIdConfig.clientSecret()))
+    , _supportedPromptValues(configuredPromptValues(openIdConfig))
 {
 }
 
@@ -332,6 +368,9 @@ QNetworkReply *OAuth::postTokenRequest(QUrlQuery &&queryItems)
         queryItems.addQueryItem(QStringLiteral("client_id"), _openIdConfig.clientId());
         queryItems.addQueryItem(QStringLiteral("client_secret"), _openIdConfig.clientSecret());
         break;
+    case TokenEndpointAuthMethods::none:
+        queryItems.addQueryItem(QStringLiteral("client_id"), _openIdConfig.clientId());
+        break;
     }
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded; charset=UTF-8"));
     req.setAttribute(DontAddCredentialsAttribute, true);
@@ -364,8 +403,13 @@ QUrl OAuth::authorisationLink() const
         {QStringLiteral("redirect_uri"), QStringLiteral("%1:%2").arg(_redirectUrl, QString::number(_server.serverPort()))},
         {QStringLiteral("code_challenge"), QString::fromLatin1(code_challenge)}, {QStringLiteral("code_challenge_method"), QStringLiteral("S256")},
         {QStringLiteral("scope"), QString::fromUtf8(QUrl::toPercentEncoding(_openIdConfig.scopes()))},
-        {QStringLiteral("prompt"), QString::fromUtf8(QUrl::toPercentEncoding(toString(_supportedPromptValues)))},
         {QStringLiteral("state"), QString::fromUtf8(_state)}};
+
+    // an empty prompt is not the same as no prompt for every IdP, so leave it out
+    const QString prompt = toString(_supportedPromptValues);
+    if (!prompt.isEmpty()) {
+        query.addQueryItem(QStringLiteral("prompt"), QString::fromUtf8(QUrl::toPercentEncoding(prompt)));
+    }
 
     if (!_davUser.isEmpty()) {
         const QString davUser = QString::fromUtf8(QUrl::toPercentEncoding(_davUser)); // Issue #7762;
@@ -403,22 +447,16 @@ void OAuth::fetchWellKnown()
             _tokenEndpoint = QUrl::fromEncoded(data[QStringLiteral("token_endpoint")].toString().toUtf8());
             _redirectUrl = QStringLiteral("http://127.0.0.1");
 
-            const auto authMethods = data.value(QStringLiteral("token_endpoint_auth_methods_supported")).toArray();
-            if (authMethods.contains(QStringLiteral("client_secret_basic"))) {
-                _endpointAuthMethod = TokenEndpointAuthMethods::client_secret_basic;
-            } else if (authMethods.contains(QStringLiteral("client_secret_post"))) {
-                _endpointAuthMethod = TokenEndpointAuthMethods::client_secret_post;
-            } else {
-                OC_ASSERT_X(false, qPrintable(QStringLiteral("Unsupported token_endpoint_auth_methods_supported: %1").arg(QDebug::toString(authMethods))));
-            }
-            const auto promptValuesSupported = data.value(QStringLiteral("prompt_values_supported")).toArray();
+            _endpointAuthMethod = tokenEndpointAuthMethod(
+                data.value(QStringLiteral("token_endpoint_auth_methods_supported")).toArray(), _openIdConfig.clientSecret());
+
+            const auto promptValuesSupported = data.value(QStringLiteral("prompt_values_supported")).toVariant().toStringList();
             if (!promptValuesSupported.isEmpty()) {
-                _supportedPromptValues = PromptValuesSupported::none;
-                for (const auto &x : promptValuesSupported) {
-                    const auto flag = Utility::stringToEnum<PromptValuesSupported>(x.toString());
-                    // only use flags present in _openIdConfig->openIdConnectPrompt()
-                    if (flag & defaultOauthPromptValue(_openIdConfig))
-                        _supportedPromptValues |= flag;
+                QStringList unknown;
+                // only use the configured values that the IdP supports
+                _supportedPromptValues &= parsePromptValues(promptValuesSupported, &unknown);
+                if (!unknown.isEmpty()) {
+                    qCDebug(lcOauth) << "prompt_values_supported lists values the client doesn't use:" << unknown;
                 }
             }
 
@@ -578,7 +616,8 @@ void AccountBasedOAuth::refreshAuthentication(const QString &refreshToken)
 QString OCC::toString(OAuth::PromptValuesSupportedFlags s)
 {
     QStringList out;
-    for (auto k : {OAuth::PromptValuesSupported::consent, OAuth::PromptValuesSupported::select_account})
+    for (auto k : {OAuth::PromptValuesSupported::consent, OAuth::PromptValuesSupported::select_account, OAuth::PromptValuesSupported::login,
+             OAuth::PromptValuesSupported::create})
         if (s & k) {
             out += Utility::enumToString(k);
         }

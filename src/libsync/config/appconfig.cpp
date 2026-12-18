@@ -70,6 +70,10 @@ OpenIdConfig AppConfig::loadOpenIdConfigFromSystemConfig(const QSettings &system
     QString clientSecret = system.value(OidcClientSecretKey, QString()).toString();
     QString scopes = system.value(OidcScopesKey, QString()).toString();
     QString prompt = system.value(OidcPromptKey, QString()).toString();
+    if (prompt.isEmpty()) {
+        // without a prompt, the IdP reuses the browser session and the user can't pick another account
+        prompt = Theme::instance()->openIdConnectPrompt();
+    }
 
     QVector<quint16> ports;
     QVariant portsVar = system.value(OidcPortsKey);
