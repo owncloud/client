@@ -1324,7 +1324,7 @@ Den här konfigurationen är känd för att kunna leda till dataförlust och st�
         <source>The Suffix-VFS plugin is deprecated and will be removed in the 7.0 release.
 Please use the context menu and select &quot;Disable virtual file support&quot; to ensure future access to your synced files.
 You are going to lose access to your sync folder if you do not do so!</source>
-        <translation>Insticksprogrammet Suffix-VFS är föråldrat och tas bort i version 7.0.
+        <translation>Insticksmodulen Suffix-VFS  är föråldrad och tas bort i version 7.0.
 Använd snabbmenyn och välj &quot;Inaktivera stöd för virtuella filer&quot; för att säkra framtida åtkomst till dina synkroniserade filer.
 Du förlorar åtkomsten till synkroniseringsmappen om du inte gör det!</translation>
     </message>
@@ -4200,7 +4200,7 @@ Are you sure you want to proceed?</source>
     <message>
         <location filename="../src/libsync/theme.cpp" line="312"/>
         <source>%1 %2%7%8Libraries Qt %3, %4%7Using virtual files plugin: %5%7%6</source>
-        <translation>%1 %2%7%8Qt-bibliotek %3, %4%7Använder insticksprogram för virtuella filer: %5%7%6</translation>
+        <translation>%1 %2%7%8Qt-bibliotek %3, %4%7Använder insticksmodul för virtuella filer: %5%7%6</translation>
     </message>
 </context>
 <context>
