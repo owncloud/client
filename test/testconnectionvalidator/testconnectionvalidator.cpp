@@ -166,8 +166,6 @@ private Q_SLOTS:
 
     void testTimeout()
     {
-        QScopedValueRollback<std::chrono::seconds> rollback(AbstractNetworkJob::testingHttpTimeoutOverride, 1s);
-
         FakeFolder fakeFolder({});
         fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
             const auto path = request.url().path();
