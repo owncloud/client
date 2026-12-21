@@ -17,12 +17,12 @@
 #include "application.h"
 
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "accountmanager.h"
 #include "accountsgui/accountsguicontroller.h"
 #include "accountstate.h"
 #include "common/vfs.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "folder.h"
 #include "folderman.h"
 #include "mainwindow/colormanager.h"

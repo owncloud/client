@@ -25,7 +25,7 @@
 #include "accountstate.h"
 #include "accountview.h"
 #include "application.h"
-#include "creds/abstractcredentials.h"
+#include "libsync/account/creds/abstractcredentials.h"
 #include "folderman.h"
 #include "iconresources.h"
 #include "mainwindow/colormanager.h"

@@ -4,8 +4,8 @@
  *    any purpose.
  *
  */
-#include "account.h"
-#include "libsync/creds/credentialmanager.h"
+#include "libsync/account/account.h"
+#include "libsync/account/creds/credentialmanager.h"
 
 #include "testutils/syncenginetestutils.h"
 

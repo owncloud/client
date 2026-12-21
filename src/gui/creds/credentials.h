@@ -14,8 +14,8 @@
 
 #pragma once
 
-#include "creds/abstractcredentials.h"
-#include "creds/credentialssupport.h"
+#include "libsync/account/creds/abstractcredentials.h"
+#include "libsync/account/creds/credentialssupport.h"
 #include "gui/owncloudguilib.h"
 #include "oauth.h"
 

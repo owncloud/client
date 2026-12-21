@@ -13,14 +13,14 @@
  */
 
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "accountmanager.h"
 #include "commonstrings.h"
 #include "expandingheaderview.h"
 #include "folder.h"
 #include "folderman.h"
 #include "syncerrorwidget.h"
-#include "libsync/configfile.h"
+#include "libsync/config/configfile.h"
 #include "models/models.h"
 #include "localactivitywidget.h"
 #include "libsync/sync/syncengine.h"

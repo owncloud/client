@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "platform.h"
+#include "libsync/platform/platform.h"
 
 #include <QProcess>
 #include <qglobal.h>

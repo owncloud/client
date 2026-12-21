@@ -17,7 +17,7 @@
 #include <QObject>
 #include <QUrl>
 
-#include "capabilities.h"
+#include "libsync/account/capabilities.h"
 
 class QNetworkAccessManager;
 

@@ -16,7 +16,7 @@
 
 #include <QObject>
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/sync/syncfileitem.h"
 #include "libsync/sync/syncoptions.h"

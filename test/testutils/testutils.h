@@ -1,6 +1,6 @@
 #pragma once
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "common/checksumalgorithms.h"
 #include "folder.h"
 #include "folderman.h"

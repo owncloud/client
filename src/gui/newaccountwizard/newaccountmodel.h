@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "capabilities.h"
+#include "libsync/account/capabilities.h"
 #include "newaccountenums.h"
 
 #include <QObject>

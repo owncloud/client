@@ -16,7 +16,7 @@
 // if this is included, to support a qpointer on the account, all hell breaks loose wrt endless "cannot open include file: 'owncloudlib.h'
 // No such file or directory" which is fundamental to the libsync exports
 // so unfortunately we can't make a qpointer for the account here - do the update described below asap to get rid of the dependency
-// #include "libsync/account.h"
+// #include "libsync/account/account.h"
 #include "assert.h"
 #include "csync/csync.h"
 #include "ocsynclib.h"

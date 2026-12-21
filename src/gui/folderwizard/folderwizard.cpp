@@ -20,7 +20,7 @@
 
 #include "spacespage.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "common/asserts.h"
 #include "common/vfs.h"
 #include "gui/application.h"

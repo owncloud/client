@@ -13,7 +13,7 @@
  */
 #include "protocolitemmodel.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "accountstate.h"
 #include "iconresources.h"
 #include "models.h"

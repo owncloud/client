@@ -14,9 +14,9 @@
 #include "credentials.h"
 
 #include "libsync/network/accessmanager.h"
-#include "account.h"
-#include "config/appconfig.h"
-#include "creds/credentialmanager.h"
+#include "libsync/account/account.h"
+#include "libsync/config/appconfig.h"
+#include "libsync/account/creds/credentialmanager.h"
 #include "oauth.h"
 #include "requestauthenticationcontroller.h"
 #include "requestauthenticationwidget.h"

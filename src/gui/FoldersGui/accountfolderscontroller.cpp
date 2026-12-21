@@ -18,7 +18,7 @@
 #include "accountsgui/accountmodalwidget.h"
 #include "application.h"
 #include "commonstrings.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "foldermodelcontroller.h"
 #include "mainwindow/colormanager.h"
 #include "selectivesyncwidget.h"

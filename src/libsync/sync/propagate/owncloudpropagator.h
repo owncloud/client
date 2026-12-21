@@ -22,7 +22,7 @@
 #include <QMap>
 #include <QTimer>
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/syncjournaldb.h"
 #include "csync.h"
 #include "libsync/sync/syncfileitem.h"

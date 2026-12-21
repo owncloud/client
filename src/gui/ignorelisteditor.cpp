@@ -15,7 +15,7 @@
 #include "ignorelisteditor.h"
 #include "ui_ignorelisteditor.h"
 
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "gui/folderman.h"
 
 #include <QDir>

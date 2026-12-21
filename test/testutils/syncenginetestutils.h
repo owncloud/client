@@ -6,12 +6,12 @@
  */
 #pragma once
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "common/filesystembase.h"
 #include "common/syncjournaldb.h"
 #include "common/syncjournalfilerecord.h"
 #include "common/vfs.h"
-#include "creds/abstractcredentials.h"
+#include "libsync/account/creds/abstractcredentials.h"
 #include "csync_exclude.h"
 #include "filesystem.h"
 #include "folder.h"

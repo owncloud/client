@@ -15,7 +15,7 @@
 
 #include "libsync/network/accessmanager.h"
 #include "accountmanager.h"
-#include "config/appconfig.h"
+#include "libsync/config/appconfig.h"
 #include "iconresources.h"
 #include "networkadapters/fetchcapabilitiesadapter.h"
 #include "networkadapters/userinfoadapter.h"
