@@ -96,20 +96,8 @@ CoreJob *CheckServerJobFactory::startJob(const QUrl &url, QObject *parent)
     req.setRawHeader(QByteArrayLiteral("OC-Connection-Validator"), QByteArrayLiteral("desktop"));
     req.setMaximumRedirectsAllowed(0);
 
+    _nam->setParent(parent);
     auto job = new CheckServerCoreJob(_nam->get(req), parent);
-    // this looks shady, but for the check server jobs we create a new nam on every run. The old approach was to parent it to the value
-    // passed to the factory but in fact that was often the connection validator which lives for a really long time, and hence is not the
-    // best parent for that temp nam.
-    // setting the job as parent is a more reasonable choice but this is not a great place for it -
-    _nam->setParent(job);
-
-    // make this handle maintenance mode - only if necessary
-    /*  QObject::connect(job->reply(), &QNetworkReply::redirected, job, [job] {
-          //  const auto code = job->reply()->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-          // if (code == 302 || code == 307) {
-          // job->_redirectDistinct = false;
-          //}
-      });*/
 
     QObject::connect(job->reply(), &QNetworkReply::finished, job, [url, job] {
 
