@@ -109,11 +109,20 @@ private Q_SLOTS:
         QCOMPARE(server.accountState->state(), AccountState::Connected);
     }
 
+    void testReconnectWhileFetchingServerSettings_data()
+    {
+        QTest::addColumn<int>("firstCapabilitiesStatus");
+        QTest::newRow("first fetch fails") << 500;
+        QTest::newRow("first fetch succeeds") << 200;
+    }
+
     // A fetch that was running when the connection got lost must not hold up the fetch for the next
-    // connection, and its late failure must not put that connection into an error state.
+    // connection. It is stopped: a late failure must not put that connection into an error state, and
+    // a late success must not go on to fetch the user info a second time.
     void testReconnectWhileFetchingServerSettings()
     {
-        FakeServer server(500);
+        QFETCH(int, firstCapabilitiesStatus);
+        FakeServer server(firstCapabilitiesStatus);
 
         server.accountState->report(ConnectionValidator::Connected);
         QCOMPARE(server.accountState->state(), AccountState::Connected);
@@ -123,10 +132,11 @@ private Q_SLOTS:
         QCOMPARE(server.accountState->state(), AccountState::Connected);
 
         QTRY_COMPARE(server.userRequests, 1);
-        // let the first fetch fail
+        // give the first fetch time to answer, had it not been stopped
         QTest::qWait(500);
 
         QCOMPARE(server.capabilitiesRequests, 2);
+        QCOMPARE(server.userRequests, 1);
         QCOMPARE(server.accountState->state(), AccountState::Connected);
     }
 };
