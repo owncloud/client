@@ -221,18 +221,33 @@ void AccountState::fetchServerSettings()
         return;
     }
 
-    Q_ASSERT(_fetchServerSettingsRunner == nullptr);
-    _fetchServerSettingsRunner = new FetchServerSettingsRunner(_account, this);
+    // every validator result that reports Connected lands here while _needsServerSettingsRefresh is set, and so does the
+    // periodic refresh. One fetch at a time: the running one reports back once its jobs finish or time out.
+    if (_fetchServerSettingsRunner) {
+        qCDebug(lcAccountState) << "Server settings are already being fetched, ignoring";
+        return;
+    }
 
-    connect(_fetchServerSettingsRunner, &FetchServerSettingsRunner::finishedSignal, this, &AccountState::slotFetchServerSettingsResult);
-    _fetchServerSettingsRunner->start();
+    auto *runner = new FetchServerSettingsRunner(_account, this);
+    _fetchServerSettingsRunner = runner;
+
+    connect(runner, &FetchServerSettingsRunner::finishedSignal, this, [runner, this](FetchServerSettingsRunner::Result result) {
+        // this step is done, delete after this slot finishes else the self deleting jobs inside get munged up -> crash. TODO: evaluate whether there is
+        // any value to use the parenting mechanism for the AbstractNetworkJobs inside the FetchServerSettingsJob - I find it really questionable to parent
+        // self deleting objects but this needs deeper investigation.
+        runner->deleteLater();
+        if (_fetchServerSettingsRunner == runner) {
+            _fetchServerSettingsRunner.clear();
+        }
+        slotFetchServerSettingsResult(result);
+    });
+    runner->start();
 }
 
 void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Result result)
 {
     if (_state != Connected) {
-        // kill the last runner as something clearly went wrong
-        _fetchServerSettingsRunner->deleteLater();
+        // something clearly went wrong, run it again on the next successful reconnect
         _needsServerSettingsRefresh = true;
         return;
     }
@@ -263,11 +278,6 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
     case FetchServerSettingsRunner::Result::Success:
         break;
     }
-
-    // this step is done, delete after this slot finishes else the self deleting jobs inside get munged up -> crash. TODO: evaluate whether there is any
-    // value to use the parenting mechanism for the AbstractNetworkJobs inside the FetchServerSettingsJob - I find it really questionable to parent
-    // self deleting objects but this needs deeper investigation.
-    _fetchServerSettingsRunner->deleteLater();
 
     if (newState != Connected) {
         setState(newState);

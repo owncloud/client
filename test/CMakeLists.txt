@@ -72,6 +72,8 @@ configure_file(test_journal.db "${PROJECT_BINARY_DIR}/bin/test_journal.db" COPYO
 
 owncloud_add_test(JobQueue)
 
+owncloud_add_test(AccountState)
+
 add_subdirectory(modeltests)
 
 if(WIN32)
