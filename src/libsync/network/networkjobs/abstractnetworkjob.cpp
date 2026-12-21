@@ -156,6 +156,10 @@ void AbstractNetworkJob::sendRequest(const QByteArray &verb,
     }
 
     _requestBody = requestBody;
+    if (_requestBody) {
+        // Owned by the job while it waits in the job queue, by the reply once it has been sent.
+        _requestBody->setParent(this);
+    }
 
     Q_ASSERT(_request.url().isEmpty() || _request.url() == url());
     Q_ASSERT(_request.transferTimeout() == 0 || _request.transferTimeout() == duration_cast<milliseconds>(_timeout).count());
@@ -171,7 +175,9 @@ void AbstractNetworkJob::sendRequest(const QByteArray &verb,
     auto reply = _account->sendRawRequest(verb, _request.url(), _request, requestBody);
 
     if (_requestBody) {
-        _requestBody->setParent(this);
+        // Qt reads the body from the HTTP thread through queued calls on the reply, which can
+        // still arrive after the reply was aborted, so the body must not die before the reply.
+        _requestBody->setParent(reply);
     }
 
     adoptRequest(reply);
@@ -181,7 +187,7 @@ void AbstractNetworkJob::adoptRequest(QPointer<QNetworkReply> reply)
 {
     std::swap(_reply, reply);
     if (reply) {
-        reply->disconnect();
+        QObject::disconnect(reply, nullptr, this, nullptr);
         reply->abort();
         reply->deleteLater();
     }
@@ -298,7 +304,9 @@ AbstractNetworkJob::~AbstractNetworkJob()
         qCCritical(lcNetworkJob) << "Deleting running job" << this;
     }
     if (_reply) {
-        _reply->disconnect();
+        // Only drop our own connections: the reply's connections to Qt's HTTP thread are needed
+        // to deliver the abort.
+        QObject::disconnect(_reply, nullptr, this, nullptr);
         _reply->abort();
         _reply->deleteLater();
         _reply.clear();

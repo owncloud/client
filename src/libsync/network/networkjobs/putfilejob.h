@@ -30,7 +30,7 @@ class PUTFileJob : public AbstractNetworkJob
     Q_OBJECT
 
 private:
-    QIODevice *_device;
+    QPointer<QIODevice> _device; // owned by the reply once the request is sent
     QMap<QByteArray, QByteArray> _headers;
     QString _errorString;
     QElapsedTimer _requestTimer;

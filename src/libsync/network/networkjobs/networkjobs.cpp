@@ -25,6 +25,16 @@
 
 using namespace std::chrono_literals;
 
+namespace {
+// The buffer holds its own copy of the data: it is owned by the reply and can outlive the job.
+QBuffer *makeBuffer(QByteArray &&data)
+{
+    auto *buffer = new QBuffer;
+    buffer->setData(std::move(data));
+    return buffer;
+}
+}
+
 namespace OCC {
 
 Q_LOGGING_CATEGORY(lcEtagJob, "sync.networkjob.etag", QtInfoMsg)
@@ -418,8 +428,7 @@ SimpleNetworkJob::SimpleNetworkJob(
         }
         if (verb == QByteArrayLiteral("POST") || verb == QByteArrayLiteral("PUT") || verb == QByteArrayLiteral("PATCH")) {
             _request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded; charset=UTF-8"));
-            _body = args.query(QUrl::FullyEncoded).toUtf8();
-            _device = new QBuffer(&_body);
+            _device = makeBuffer(args.query(QUrl::FullyEncoded).toUtf8());
         } else {
             setQuery(args);
         }
@@ -442,9 +451,8 @@ SimpleNetworkJob::SimpleNetworkJob(
 
 SimpleNetworkJob::SimpleNetworkJob(
     Account *account, const QUrl &rootUrl, const QString &path, const QByteArray &verb, QByteArray &&requestBody, const QNetworkRequest &req, QObject *parent)
-    : SimpleNetworkJob(account, rootUrl, path, verb, new QBuffer(&_body), req, parent)
+    : SimpleNetworkJob(account, rootUrl, path, verb, makeBuffer(std::move(requestBody)), req, parent)
 {
-    _body = std::move(requestBody);
 }
 
 SimpleNetworkJob::~SimpleNetworkJob()

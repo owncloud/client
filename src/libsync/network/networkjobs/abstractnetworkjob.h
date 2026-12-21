@@ -177,7 +177,8 @@ protected:
      *
      * Calls setReply() and setupConnections() on it.
      *
-     * Takes ownership of the requestBody (to allow redirects).
+     * Takes ownership of the requestBody (to allow redirects) and hands it to the
+     * QNetworkReply, so it stays alive as long as Qt may still read from it.
      */
     void sendRequest(const QByteArray &verb,
         const QNetworkRequest &req = QNetworkRequest(),
