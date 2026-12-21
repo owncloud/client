@@ -24,7 +24,7 @@ class TestableAccountState : public AccountState
 public:
     using AccountState::AccountState;
 
-    void reportConnected() { slotConnectionValidatorResult(ConnectionValidator::Connected, {}); }
+    void report(ConnectionValidator::Status status) { slotConnectionValidatorResult(status, {}); }
 };
 
 QByteArray ocsReply(const QVariantMap &data)
@@ -33,6 +33,54 @@ QByteArray ocsReply(const QVariantMap &data)
         QVariantMap{{QStringLiteral("ocs"), QVariantMap{{QStringLiteral("meta"), QVariantMap{{QStringLiteral("statuscode"), 200}}}, {QStringLiteral("data"), data}}}})
         .toJson();
 }
+
+// An account whose server answers the requests of FetchServerSettingsRunner. The first capabilities request is
+// answered late, with firstCapabilitiesStatus, so that anything started after it finishes first.
+struct FakeServer
+{
+    explicit FakeServer(int firstCapabilitiesStatus)
+    {
+        std::ignore = TestUtils::folderMan();
+
+        account = new Account(QUuid::createUuid(), QStringLiteral("admin"), QUrl(QStringLiteral("http://localhost/owncloud")));
+        auto *am = new FakeAM({}, nullptr);
+        account->setCredentials(new FakeCredentials(account, am, account));
+        account->setCapabilities({account->url(), TestUtils::testCapabilities()});
+
+        am->setOverride([this, am, firstCapabilitiesStatus](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            const QString path = request.url().path();
+            if (path.endsWith(QLatin1String("ocs/v2.php/cloud/capabilities"))) {
+                if (capabilitiesRequests++ == 0) {
+                    if (firstCapabilitiesStatus != 200) {
+                        return new DelayedReply<FakeErrorReply>(200ms, op, request, am, firstCapabilitiesStatus);
+                    }
+                    return new DelayedReply<FakePayloadReply>(
+                        200ms, op, request, ocsReply({{QStringLiteral("capabilities"), TestUtils::testCapabilities()}}), am);
+                }
+                return new FakePayloadReply(op, request, ocsReply({{QStringLiteral("capabilities"), TestUtils::testCapabilities()}}), am);
+            }
+            if (path.endsWith(QLatin1String("ocs/v2.php/cloud/user"))) {
+                ++userRequests;
+                return new FakePayloadReply(
+                    op, request, ocsReply({{QStringLiteral("id"), QStringLiteral("admin")}, {QStringLiteral("display-name"), QStringLiteral("Admin")}}), am);
+            }
+            return new FakeHangingReply(op, request, am);
+        });
+
+        accountState = new TestableAccountState(account);
+    }
+
+    ~FakeServer()
+    {
+        delete accountState;
+        delete account;
+    }
+
+    Account *account;
+    TestableAccountState *accountState;
+    int capabilitiesRequests = 0;
+    int userRequests = 0;
+};
 
 }
 
@@ -46,47 +94,40 @@ private Q_SLOTS:
     // finishing out of order left the AccountState calling deleteLater() on a null pointer.
     void testConnectedTwiceWhileFetchingServerSettings()
     {
-        std::ignore = TestUtils::folderMan();
+        FakeServer server(200);
 
-        auto *account = new Account(QUuid::createUuid(), QStringLiteral("admin"), QUrl(QStringLiteral("http://localhost/owncloud")));
-        auto *am = new FakeAM({}, nullptr);
-        account->setCredentials(new FakeCredentials(account, am, account));
-        account->setCapabilities({account->url(), TestUtils::testCapabilities()});
+        server.accountState->report(ConnectionValidator::Connected);
+        QCOMPARE(server.accountState->state(), AccountState::Connected);
+        server.accountState->report(ConnectionValidator::Connected);
 
-        int capabilitiesRequests = 0;
-        int userRequests = 0;
-        am->setOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
-            const QString path = request.url().path();
-            if (path.endsWith(QLatin1String("ocs/v2.php/cloud/capabilities"))) {
-                // the first fetch answers late, so that a second one would finish first
-                const auto delay = capabilitiesRequests++ == 0 ? 200ms : 0ms;
-                return new DelayedReply<FakePayloadReply>(
-                    delay, op, request, ocsReply({{QStringLiteral("capabilities"), TestUtils::testCapabilities()}}), am);
-            }
-            if (path.endsWith(QLatin1String("ocs/v2.php/cloud/user"))) {
-                ++userRequests;
-                return new FakePayloadReply(
-                    op, request, ocsReply({{QStringLiteral("id"), QStringLiteral("admin")}, {QStringLiteral("display-name"), QStringLiteral("Admin")}}), am);
-            }
-            return new FakeHangingReply(op, request, am);
-        });
-
-        auto *accountState = new TestableAccountState(account);
-
-        accountState->reportConnected();
-        QCOMPARE(accountState->state(), AccountState::Connected);
-        accountState->reportConnected();
-
-        QTRY_COMPARE(userRequests, 1);
+        QTRY_COMPARE(server.userRequests, 1);
         // let the deferred deletes and any late reply run
         QTest::qWait(500);
 
-        QCOMPARE(capabilitiesRequests, 1);
-        QCOMPARE(userRequests, 1);
-        QCOMPARE(accountState->state(), AccountState::Connected);
+        QCOMPARE(server.capabilitiesRequests, 1);
+        QCOMPARE(server.userRequests, 1);
+        QCOMPARE(server.accountState->state(), AccountState::Connected);
+    }
 
-        delete accountState;
-        delete account;
+    // A fetch that was running when the connection got lost must not hold up the fetch for the next
+    // connection, and its late failure must not put that connection into an error state.
+    void testReconnectWhileFetchingServerSettings()
+    {
+        FakeServer server(500);
+
+        server.accountState->report(ConnectionValidator::Connected);
+        QCOMPARE(server.accountState->state(), AccountState::Connected);
+        server.accountState->report(ConnectionValidator::Timeout);
+        QCOMPARE(server.accountState->state(), AccountState::NetworkError);
+        server.accountState->report(ConnectionValidator::Connected);
+        QCOMPARE(server.accountState->state(), AccountState::Connected);
+
+        QTRY_COMPARE(server.userRequests, 1);
+        // let the first fetch fail
+        QTest::qWait(500);
+
+        QCOMPARE(server.capabilitiesRequests, 2);
+        QCOMPARE(server.accountState->state(), AccountState::Connected);
     }
 };
 

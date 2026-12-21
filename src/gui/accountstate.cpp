@@ -189,6 +189,13 @@ void AccountState::setState(State state)
         }
     }
 
+    // a running fetch belongs to the connection that was just lost: its result says nothing about the next one, and its
+    // jobs may never report back. Forget it, and fetch again on the next reconnect.
+    if (oldState == Connected && _state != Connected && _fetchServerSettingsRunner) {
+        _fetchServerSettingsRunner.clear();
+        _needsServerSettingsRefresh = true;
+    }
+
     // only do this once when the state actually changes from something to connected
     // todo: need to investigate whether it's ever the case that we go from connected to connected.
     // so far it looks to me as if this happens when the connection validator confirms all is still well?
@@ -222,7 +229,7 @@ void AccountState::fetchServerSettings()
     }
 
     // every validator result that reports Connected lands here while _needsServerSettingsRefresh is set, and so does the
-    // periodic refresh. One fetch at a time: the running one reports back once its jobs finish or time out.
+    // periodic refresh. One fetch at a time; setState() forgets the running one when the connection is lost.
     if (_fetchServerSettingsRunner) {
         qCDebug(lcAccountState) << "Server settings are already being fetched, ignoring";
         return;
@@ -236,9 +243,11 @@ void AccountState::fetchServerSettings()
         // any value to use the parenting mechanism for the AbstractNetworkJobs inside the FetchServerSettingsJob - I find it really questionable to parent
         // self deleting objects but this needs deeper investigation.
         runner->deleteLater();
-        if (_fetchServerSettingsRunner == runner) {
-            _fetchServerSettingsRunner.clear();
+        if (_fetchServerSettingsRunner != runner) {
+            // forgotten by setState() when the connection was lost
+            return;
         }
+        _fetchServerSettingsRunner.clear();
         slotFetchServerSettingsResult(result);
     });
     runner->start();
