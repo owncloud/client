@@ -165,7 +165,9 @@ void MainWindow::endModalWidget()
     target->deleteLater();
     stopModal();
     // ensure the current stack widget matches the currently "checked" action in the toolbar
-    _actionGroup->checkedAction()->toggled(true);
+    // nothing is checked if the checked action was removed meanwhile, e.g. together with its account
+    if (QAction *checkedAction = _actionGroup->checkedAction())
+        checkedAction->toggled(true);
 }
 
 void MainWindow::addMoreAction(QAction *action)
