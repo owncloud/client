@@ -220,8 +220,7 @@ private:
     explicit SimpleNetworkJob(Account *account, const QUrl &rootUrl, const QString &path, const QByteArray &verb, const QNetworkRequest &req, QObject *parent);
 
     QByteArray _verb;
-    QByteArray _body;
-    QIODevice *_device = nullptr;
+    QPointer<QIODevice> _device; // owned by the job, then by the reply once the job is deleted
     std::vector<std::function<void(QNetworkReply *)>> _replyHooks;
 };
 
