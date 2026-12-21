@@ -157,6 +157,35 @@ private Q_SLOTS:
         deleteJobDuringUpload(
             [&](Account *account) { return new SimpleNetworkJob(account, account->davUrl(), QStringLiteral("A/a1"), "POST", QByteArray(payload)); }, payload);
     }
+
+    // A job that waits for a retry still needs its body, even if its old reply is destroyed
+    // meanwhile, for example together with the access manager when the credentials change.
+    void testBodySurvivesReplyWhileJobLives()
+    {
+        FakeFolder fakeFolder{FileInfo{}};
+        BodyAccess access;
+        QPointer<QNetworkReply> reply;
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *outgoingData) -> QNetworkReply * {
+            if (outgoingData) {
+                reply = new BodyReadingReply(op, request, outgoingData, &access);
+                return reply;
+            }
+            return nullptr;
+        });
+
+        auto *device = new PlainDevice(QByteArrayLiteral("file content"));
+        device->open(QIODevice::ReadOnly);
+        QPointer<QIODevice> body(device);
+        auto *job = new SimpleNetworkJob(fakeFolder.account(), fakeFolder.account()->davUrl(), QStringLiteral("A/a1"), "PATCH", device);
+        job->start();
+        QVERIFY(reply);
+
+        delete reply.data();
+        QVERIFY(body);
+
+        delete job;
+        QVERIFY(!body);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestNetworkJobs)

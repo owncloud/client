@@ -26,7 +26,7 @@
 using namespace std::chrono_literals;
 
 namespace {
-// The buffer holds its own copy of the data: it is owned by the reply and can outlive the job.
+// The buffer holds its own copy of the data: the reply may read it after the job is gone.
 QBuffer *makeBuffer(QByteArray &&data)
 {
     auto *buffer = new QBuffer;
