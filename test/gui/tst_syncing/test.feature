@@ -114,16 +114,15 @@ Feature: Syncing files
         And as "Alice" folder "simple-folder" should not exist in the server
 
     @predefined_users
-    Scenario: a file added on the server during the initial sync is synced without a manual sync
-        Given user "Alice" has created 200 files in folder "bulk" in the server
-        And user "Alice" has started setting up a client with default settings
-        When the user waits for the initial sync to start
-        And user "Alice" uploads file with content "added during initial sync" to "remote-during-initial-sync.txt" in the server
-        And the user waits for the initial sync to complete
-        And the user waits up to 120 seconds for file "remote-during-initial-sync.txt" to be downloaded
-        Then the file "remote-during-initial-sync.txt" should exist on the file system with the following content
+    Scenario: a file added on the server while the client is idle is synced without a manual sync
+        Given user "Alice" has uploaded file with content "initial content" to "initial.txt" in the server
+        And user "Alice" has set up a client with default settings
+        When the user waits until the client has not synced for 20 seconds
+        And user "Alice" uploads file with content "added while idle" to "remote-while-idle.txt" in the server
+        And the user waits up to 60 seconds for file "remote-while-idle.txt" to be downloaded
+        Then the file "remote-while-idle.txt" should exist on the file system with the following content
             """
-            added during initial sync
+            added while idle
             """
 
     @issue-9733

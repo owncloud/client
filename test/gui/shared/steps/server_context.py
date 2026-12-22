@@ -79,21 +79,6 @@ def step(context, user, file_content, file_name):
         webdav.create_file(user, file_name, file_content)
 
 
-@Given('user "|any|" has created |any| files in folder "|any|" in the server')
-def step(context, user, file_count, folder_name):
-    if not is_owncloud_client():
-        ext.create_folder(user, folder_name)
-    else:
-        webdav.create_folder(user, folder_name)
-    for idx in range(int(file_count)):
-        file_name = f'{folder_name}/file-{idx}.txt'
-        file_content = f'file {idx}'
-        if not is_owncloud_client():
-            ext.upload_file(user, file_name, file_content)
-        else:
-            webdav.create_file(user, file_name, file_content)
-
-
 @When('the user clicks on the settings tab')
 def step(context):
     Toolbar.open_settings_tab()

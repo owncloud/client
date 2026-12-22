@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import squish
 
 from pageObjects.SyncConnectionWizard import SyncConnectionWizard
@@ -13,7 +14,6 @@ from helpers.SyncHelper import (
     wait_for_resource_to_sync,
     wait_for_resource_to_have_sync_error,
     wait_for_initial_sync_to_complete,
-    wait_for_resource_to_have_sync_status,
     listen_sync_status_for_item,
     read_socket_messages,
     filter_messages_for_item,
@@ -63,47 +63,38 @@ def step(context):
     wait_for_resource_to_sync(get_resource_path('/'))
 
 
-@When('the user waits for the initial sync to start')
-def step(context):
+@When('the user waits until the client has not synced for |any| seconds')
+def step(context, seconds):
+    # After the initial sync, the folder watcher reports the client's own
+    # downloads and queues another sync. A server change made before that has
+    # settled would arrive through it, whether or not remote changes are noticed.
     root = sanitize_path(get_resource_path('/'))
-    # The root reports OK until discovery is done, so only an OK that follows
-    # a SYNC means the initial sync has finished. Socket messages arrive in
-    # order: the newest root line read is the newest state the client sent.
-    seen_sync = False
-    state = ''
+    quiet_for = int(seconds)
+    last_sync = time.monotonic()
+    status = ''
 
-    def started_or_finished():
-        nonlocal seen_sync, state
+    def quiet_long_enough():
+        nonlocal last_sync, status
         listen_sync_status_for_item(root, 'FOLDER')
         for line in filter_messages_for_item(read_socket_messages(), root):
+            status = line
             if line.startswith(SYNC_STATUS['SYNC']):
-                seen_sync = True
-                state = 'running'
-            elif line.startswith(SYNC_STATUS['OK']) and seen_sync:
-                state = 'finished'
-        if state:
+                last_sync = time.monotonic()
+        if (
+            status.startswith(SYNC_STATUS['OK'])
+            and time.monotonic() - last_sync >= quiet_for
+        ):
             return True
-        squish.snooze(0.1)
+        squish.snooze(0.5)
         return False
 
-    squish.waitFor(started_or_finished, get_config('maxSyncTimeout') * 1000)
-    # The next steps must run while the initial sync is still going.
-    # Fail instead of silently testing a change made after it.
-    if state != 'running':
+    timeout = (quiet_for + get_config('maxSyncTimeout')) * 1000
+    if not squish.waitFor(quiet_long_enough, timeout):
         raise AssertionError(
-            f'Expected the initial sync of "{root}" to be running, but it '
-            + ('had already finished' if state else 'was never seen running')
+            f'Expected the client to stop syncing "{root}" for {quiet_for} seconds, '
+            f'last status "{status or "unknown"}"'
         )
     clear_socket_messages(root)
-
-
-@When('the user waits for the initial sync to complete')
-def step(context):
-    # "waits for the initial sync to start" cleared the root's buffered messages,
-    # so the first OK seen here is the end of the initial sync
-    wait_for_resource_to_have_sync_status(
-        get_resource_path('/'), 'FOLDER', SYNC_STATUS['OK']
-    )
 
 
 @When('the user waits up to |any| seconds for file "|any|" to be downloaded')
