@@ -6,7 +6,7 @@
 
 #include <QtTest>
 
-#include "networkjobs.h"
+#include "libsync/network/networkjobs/networkjobs.h"
 
 using namespace OCC;
 

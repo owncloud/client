@@ -18,7 +18,7 @@
 
 // #include "foldererroritem.h"
 #include "folder.h"
-#include "progressdispatcher.h"
+#include "libsync/sync/progressdispatcher.h"
 
 #include <QList>
 #include <QPointer>

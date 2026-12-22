@@ -30,8 +30,8 @@
 #include "folderman.h"
 #include "guiutility.h"
 #include "iconresources.h"
-#include "syncengine.h"
-#include "syncfileitem.h"
+#include "libsync/sync/syncengine.h"
+#include "libsync/sync/syncfileitem.h"
 #include "theme.h"
 
 #include <QApplication>

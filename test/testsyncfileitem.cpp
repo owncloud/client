@@ -6,7 +6,7 @@
 
 #include <QtTest>
 
-#include "syncfileitem.h"
+#include "libsync/sync/syncfileitem.h"
 
 using namespace OCC;
 

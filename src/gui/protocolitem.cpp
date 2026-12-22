@@ -14,7 +14,7 @@
 #include "protocolitem.h"
 
 #include "folderman.h"
-#include "progressdispatcher.h"
+#include "libsync/sync/progressdispatcher.h"
 
 #include <QMenu>
 

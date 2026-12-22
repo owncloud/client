@@ -5,9 +5,9 @@
  *
  */
 
-#include "localdiscoverytracker.h"
+#include "libsync/sync/localdiscoverytracker.h"
 #include "lockwatcher.h"
-#include "syncengine.h"
+#include "libsync/sync/syncengine.h"
 #include "testutils.h"
 #include "testutils/syncenginetestutils.h"
 

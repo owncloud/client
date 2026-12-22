@@ -13,7 +13,7 @@
  */
 #include "credentials.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "account.h"
 #include "config/appconfig.h"
 #include "creds/credentialmanager.h"

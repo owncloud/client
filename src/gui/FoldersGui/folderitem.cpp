@@ -16,7 +16,7 @@
 
 #include "configfile.h"
 #include "folderitemupdater.h"
-#include "progressdispatcher.h"
+#include "libsync/sync/progressdispatcher.h"
 #include "resources/iconresources.h"
 
 namespace OCC {

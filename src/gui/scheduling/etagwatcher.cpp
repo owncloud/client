@@ -16,7 +16,7 @@
 
 #include "accountstate.h"
 #include "folder.h"
-#include "libsync/syncengine.h"
+#include "libsync/sync/syncengine.h"
 
 
 using namespace std::chrono_literals;

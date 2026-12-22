@@ -7,8 +7,8 @@
 
 #include <QtTest>
 #include "testutils/syncenginetestutils.h"
-#include <syncengine.h>
-#include <localdiscoverytracker.h>
+#include <libsync/sync/syncengine.h>
+#include <libsync/sync/localdiscoverytracker.h>
 
 using namespace std::chrono_literals;
 using namespace OCC;

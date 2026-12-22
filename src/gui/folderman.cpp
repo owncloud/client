@@ -14,7 +14,7 @@
 
 #include "folderman.h"
 
-#include "accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "account.h"
 #include "accountmanager.h"
 #include "accountstate.h"
@@ -25,12 +25,12 @@
 #include "foldermanagement/foldermanagementutils.h"
 #include "gui/networkinformation.h"
 #include "guiutility.h"
-#include "libsync/syncengine.h"
+#include "libsync/sync/syncengine.h"
 #include "lockwatcher.h"
 #include "scheduling/syncscheduler.h"
 #include "socketapi/socketapi.h"
 #include "spacesmanager.h"
-#include "syncresult.h"
+#include "libsync/sync/syncresult.h"
 #include "theme.h"
 
 

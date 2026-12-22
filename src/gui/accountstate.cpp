@@ -17,7 +17,7 @@
 #include "configfile.h"
 
 // #include "fetchserversettings.h"
-#include "libsync/networkjobs/jsonjob.h"
+#include "libsync/network/networkjobs/jsonjob.h"
 
 #include "libsync/creds/abstractcredentials.h"
 

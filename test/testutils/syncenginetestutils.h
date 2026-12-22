@@ -16,7 +16,7 @@
 #include "filesystem.h"
 #include "folder.h"
 #include "logger.h"
-#include "syncengine.h"
+#include "libsync/sync/syncengine.h"
 #include "testutils.h"
 #include <cstring>
 
@@ -25,7 +25,7 @@
 #include <QNetworkReply>
 #include <QTimer>
 #include <QtTest>
-#include <cookiejar.h>
+#include <libsync/network/cookiejar.h>
 
 #include <chrono>
 

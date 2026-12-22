@@ -20,7 +20,7 @@
 
 #include "connectionvalidator.h"
 #include "fetchserversettings.h"
-#include "jobqueue.h"
+#include "libsync/network/jobqueue.h"
 
 #include "account.h"
 
