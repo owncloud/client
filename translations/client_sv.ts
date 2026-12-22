@@ -137,7 +137,7 @@ Skrivbordsverktyg för filsynkronisering.</translation>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="57"/>
         <source>space</source>
-        <translation>utrymme</translation>
+        <translation>arbetsyta</translation>
     </message>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="63"/>
@@ -147,7 +147,7 @@ Skrivbordsverktyg för filsynkronisering.</translation>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="65"/>
         <source>spaces</source>
-        <translation>utrymmen</translation>
+        <translation>arbetsytor</translation>
     </message>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="71"/>
@@ -196,7 +196,7 @@ Skrivbordsverktyg för filsynkronisering.</translation>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="128"/>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="144"/>
         <source>Unavailable: the space is no longer available on the server</source>
-        <translation>Otillgängligt: utrymmet är inte längre tillgängligt på servern</translation>
+        <translation>Otillgänglig: arbetsytan är inte längre tillgänglig på servern</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="132"/>
@@ -569,12 +569,12 @@ Den enda fördelen med att inaktivera stödet för virtuella filer är att funkt
 Please create an account by selecting the &quot;Add account...&quot; option on the More button menu.</source>
         <translation>Du har ännu inga anslutna konton.
 
-Skapa ett konto genom att välja alternativet &quot;Lägg till konto...&quot; i menyn på knappen Mer.</translation>
+Skapa ett konto genom att välja ”Lägg till konto...” i menyn på knappen Mer.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountplaceholderwidget.cpp" line="48"/>
         <source>Additional logo defined by the organization</source>
-        <translation>Ytterligare logotyp definierad av organisationen</translation>
+        <translation>Ytterligare logotyp som organisationen har angett</translation>
     </message>
 </context>
 <context>
@@ -724,7 +724,7 @@ Skapa ett konto genom att välja alternativet &quot;Lägg till konto...&quot; i 
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="283"/>
         <source>Connecting…</source>
-        <translation>Ansluter...</translation>
+        <translation>Ansluter…</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="287"/>
@@ -820,7 +820,7 @@ Kontrollera att servern är tillgänglig och kör sedan guiden igen.</translatio
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="119"/>
         <source>Browse for a download location</source>
-        <translation>Bläddra efter en nedladdningsplats</translation>
+        <translation>Bläddra efter en plats för hämtningar</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="219"/>
@@ -924,7 +924,7 @@ Uppdateringen utförs i bakgrunden och skriver över den aktuella AppImage-filen
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="165"/>
         <source>Authentication error: Either username or password are wrong.</source>
-        <translation>Autentiseringsfel: Användarnamn eller lösenord är felaktigt</translation>
+        <translation>Autentiseringsfel: Användarnamnet eller lösenordet är felaktigt.</translation>
     </message>
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="147"/>
@@ -965,7 +965,7 @@ Uppdateringen utförs i bakgrunden och skriver över den aktuella AppImage-filen
     <message>
         <location filename="../src/gui/networkadapters/determineauthtypeadapter.cpp" line="72"/>
         <source>Failed to determine authentication type: %1</source>
-        <translation>Det gick inte att avgöra autentiseringstyp: %1</translation>
+        <translation>Det gick inte att fastställa autentiseringstyp: %1</translation>
     </message>
 </context>
 <context>
@@ -1031,7 +1031,7 @@ Uppdateringen utförs i bakgrunden och skriver över den aktuella AppImage-filen
     <message>
         <location filename="../src/gui/networkadapters/fetchcapabilitiesadapter.cpp" line="73"/>
         <source>could not parse Capabilities from server.</source>
-        <translation>det gick inte att tolka funktioner från servern.</translation>
+        <translation>det gick inte att tolka serverns funktioner.</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/fetchcapabilitiesadapter.cpp" line="81"/>
@@ -1871,7 +1871,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="64"/>
         <source>Leave this screen open. A sign in prompt will appear in your web browser to connect you to the following address.</source>
-        <translation>Låt den här skärmen vara öppen. En inloggningsuppmaning visas i webbläsaren för att ansluta till följande adress.</translation>
+        <translation>Låt den här skärmen vara öppen. En inloggningsruta visas i webbläsaren för anslutning till följande adress.</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="76"/>
@@ -2220,7 +2220,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="116"/>
         <source>Authentication failed.</source>
-        <translation>Autentisering misslyckades.</translation>
+        <translation>Autentiseringen misslyckades.</translation>
     </message>
 </context>
 <context>
@@ -2994,7 +2994,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1125"/>
         <source>%1 the folder is currently in use</source>
-        <translation>%1 mappen används för närvarande</translation>
+        <translation>Mappen %1 används för närvarande</translation>
     </message>
 </context>
 <context>
@@ -3112,7 +3112,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="85"/>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="112"/>
         <source>%1 the file is currently in use</source>
-        <translation>%1 filen används för närvarande</translation>
+        <translation>Filen %1 används för närvarande</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="105"/>
