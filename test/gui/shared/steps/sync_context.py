@@ -1,3 +1,4 @@
+import os
 import re
 import squish
 
@@ -13,8 +14,13 @@ from helpers.SyncHelper import (
     wait_for_resource_to_have_sync_error,
     wait_for_initial_sync_to_complete,
     wait_for_resource_to_have_sync_status,
+    listen_sync_status_for_item,
+    read_socket_messages,
+    filter_messages_for_item,
+    clear_socket_messages,
     SYNC_STATUS,
 )
+from helpers.FilesHelper import sanitize_path
 from helpers.SetupClientHelper import (
     get_temp_resource_path,
     set_current_user_sync_path,
@@ -57,16 +63,55 @@ def step(context):
     wait_for_resource_to_sync(get_resource_path('/'))
 
 
+def current_root_status(root):
+    # the status the client reports right now, not one buffered from earlier
+    listen_sync_status_for_item(root, 'FOLDER')
+    messages = filter_messages_for_item(read_socket_messages(), root)
+    return messages[-1] if messages else ''
+
+
 @When('the user waits for the initial sync to start')
 def step(context):
-    wait_for_resource_to_have_sync_status(
-        get_resource_path('/'), 'FOLDER', SYNC_STATUS['SYNC']
-    )
+    root = sanitize_path(get_resource_path('/'))
+    status = ''
+
+    def started_or_finished():
+        nonlocal status
+        status = current_root_status(root)
+        if status.startswith((SYNC_STATUS['SYNC'], SYNC_STATUS['OK'])):
+            return True
+        squish.snooze(0.1)
+        return False
+
+    squish.waitFor(started_or_finished, get_config('maxSyncTimeout') * 1000)
+    # The next steps must run while the initial sync is still going.
+    # Fail instead of silently testing a change made after it.
+    if not status.startswith(SYNC_STATUS['SYNC']):
+        raise AssertionError(
+            f'Expected the initial sync of "{root}" to be running, '
+            f'but its status is "{status or "unknown"}"'
+        )
+    clear_socket_messages(root)
 
 
 @When('the user waits for the initial sync to complete')
 def step(context):
-    wait_for_initial_sync_to_complete(get_resource_path('/'))
+    # "waits for the initial sync to start" cleared the root's buffered messages,
+    # so the first OK seen here is the end of the initial sync
+    wait_for_resource_to_have_sync_status(
+        get_resource_path('/'), 'FOLDER', SYNC_STATUS['OK']
+    )
+
+
+@When('the user waits up to |any| seconds for file "|any|" to be downloaded')
+def step(context, seconds, resource):
+    # for a file the client only learns about from a later remote poll,
+    # which can take longer than maxSyncTimeout
+    resource = get_resource_path(resource)
+    if not squish.waitFor(lambda: os.path.isfile(resource), int(seconds) * 1000):
+        raise AssertionError(
+            f'Expected file "{resource}" to be downloaded within {seconds} seconds'
+        )
 
 
 @When(r'the user waits for (file|folder) "([^"]*)" to be synced', regexp=True)

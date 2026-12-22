@@ -120,7 +120,7 @@ Feature: Syncing files
         When the user waits for the initial sync to start
         And user "Alice" uploads file with content "added during initial sync" to "remote-during-initial-sync.txt" in the server
         And the user waits for the initial sync to complete
-        And the user waits for file "remote-during-initial-sync.txt" to be synced
+        And the user waits up to 120 seconds for file "remote-during-initial-sync.txt" to be downloaded
         Then the file "remote-during-initial-sync.txt" should exist on the file system with the following content
             """
             added during initial sync
