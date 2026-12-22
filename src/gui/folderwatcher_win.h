@@ -60,6 +60,7 @@ private:
     HANDLE _directory;
     HANDLE _resultEvent;
     HANDLE _stopEvent;
+    bool _changesLostSinceError = false;
 };
 
 /**
