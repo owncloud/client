@@ -1,4 +1,6 @@
+import os
 import re
+import time
 import squish
 
 from pageObjects.SyncConnectionWizard import SyncConnectionWizard
@@ -12,7 +14,13 @@ from helpers.SyncHelper import (
     wait_for_resource_to_sync,
     wait_for_resource_to_have_sync_error,
     wait_for_initial_sync_to_complete,
+    listen_sync_status_for_item,
+    read_socket_messages,
+    filter_messages_for_item,
+    clear_socket_messages,
+    SYNC_STATUS,
 )
+from helpers.FilesHelper import sanitize_path
 from helpers.SetupClientHelper import (
     get_temp_resource_path,
     set_current_user_sync_path,
@@ -53,6 +61,51 @@ def step(context):
 @When('the user waits for the files to sync')
 def step(context):
     wait_for_resource_to_sync(get_resource_path('/'))
+
+
+@When('the user waits until the client has not synced for |any| seconds')
+def step(context, seconds):
+    # After the initial sync, the folder watcher reports the client's own
+    # downloads and queues another sync. A server change made before that has
+    # settled would arrive through it, whether or not remote changes are noticed.
+    root = sanitize_path(get_resource_path('/'))
+    quiet_for = int(seconds)
+    last_sync = time.monotonic()
+    status = ''
+
+    def quiet_long_enough():
+        nonlocal last_sync, status
+        listen_sync_status_for_item(root, 'FOLDER')
+        for line in filter_messages_for_item(read_socket_messages(), root):
+            status = line
+            if line.startswith(SYNC_STATUS['SYNC']):
+                last_sync = time.monotonic()
+        if (
+            status.startswith(SYNC_STATUS['OK'])
+            and time.monotonic() - last_sync >= quiet_for
+        ):
+            return True
+        squish.snooze(0.5)
+        return False
+
+    timeout = (quiet_for + get_config('maxSyncTimeout')) * 1000
+    if not squish.waitFor(quiet_long_enough, timeout):
+        raise AssertionError(
+            f'Expected the client to stop syncing "{root}" for {quiet_for} seconds, '
+            f'last status "{status or "unknown"}"'
+        )
+    clear_socket_messages(root)
+
+
+@When('the user waits up to |any| seconds for file "|any|" to be downloaded')
+def step(context, seconds, resource):
+    # for a file the client only learns about from a later remote poll,
+    # which can take longer than maxSyncTimeout
+    resource = get_resource_path(resource)
+    if not squish.waitFor(lambda: os.path.isfile(resource), int(seconds) * 1000):
+        raise AssertionError(
+            f'Expected file "{resource}" to be downloaded within {seconds} seconds'
+        )
 
 
 @When(r'the user waits for (file|folder) "([^"]*)" to be synced', regexp=True)

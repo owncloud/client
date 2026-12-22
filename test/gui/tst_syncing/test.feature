@@ -113,6 +113,18 @@ Feature: Syncing files
         Then the file "large-folder/lorem.txt" should not exist on the file system
         And as "Alice" folder "simple-folder" should not exist in the server
 
+    @predefined_users
+    Scenario: a file added on the server while the client is idle is synced without a manual sync
+        Given user "Alice" has uploaded file with content "initial content" to "initial.txt" in the server
+        And user "Alice" has set up a client with default settings
+        When the user waits until the client has not synced for 20 seconds
+        And user "Alice" uploads file with content "added while idle" to "remote-while-idle.txt" in the server
+        And the user waits up to 60 seconds for file "remote-while-idle.txt" to be downloaded
+        Then the file "remote-while-idle.txt" should exist on the file system with the following content
+            """
+            added while idle
+            """
+
     @issue-9733
     Scenario: sort folders list by name and size
         Given user "Alice" has created folder "123Folder" in the server
