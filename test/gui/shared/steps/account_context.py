@@ -62,6 +62,18 @@ def step(context, username):
     wait_for_initial_sync_to_complete(get_resource_path('/', account_details['user']))
 
 
+@Given('user "|any|" has started setting up a client with default settings')
+def step(context, username):
+    # Like "has set up a client with default settings", but returns without waiting
+    # for the initial sync, so the next steps run while it is still going.
+    password = get_password_for_user(username)
+    account_details = get_client_details(
+        [['server', '%local_server%'], ['user', username], ['password', password]]
+    )
+    start_client()
+    AccountConnectionWizard.add_account(account_details)
+
+
 @Given('the user has set up the following accounts with default settings:')
 def step(context):
     start_client()

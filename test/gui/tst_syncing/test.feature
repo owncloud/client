@@ -113,6 +113,19 @@ Feature: Syncing files
         Then the file "large-folder/lorem.txt" should not exist on the file system
         And as "Alice" folder "simple-folder" should not exist in the server
 
+    @predefined_users
+    Scenario: a file added on the server during the initial sync is synced without a manual sync
+        Given user "Alice" has created 200 files in folder "bulk" in the server
+        And user "Alice" has started setting up a client with default settings
+        When the user waits for the initial sync to start
+        And user "Alice" uploads file with content "added during initial sync" to "remote-during-initial-sync.txt" in the server
+        And the user waits for the initial sync to complete
+        And the user waits for file "remote-during-initial-sync.txt" to be synced
+        Then the file "remote-during-initial-sync.txt" should exist on the file system with the following content
+            """
+            added during initial sync
+            """
+
     @issue-9733
     Scenario: sort folders list by name and size
         Given user "Alice" has created folder "123Folder" in the server

@@ -12,6 +12,8 @@ from helpers.SyncHelper import (
     wait_for_resource_to_sync,
     wait_for_resource_to_have_sync_error,
     wait_for_initial_sync_to_complete,
+    wait_for_resource_to_have_sync_status,
+    SYNC_STATUS,
 )
 from helpers.SetupClientHelper import (
     get_temp_resource_path,
@@ -53,6 +55,18 @@ def step(context):
 @When('the user waits for the files to sync')
 def step(context):
     wait_for_resource_to_sync(get_resource_path('/'))
+
+
+@When('the user waits for the initial sync to start')
+def step(context):
+    wait_for_resource_to_have_sync_status(
+        get_resource_path('/'), 'FOLDER', SYNC_STATUS['SYNC']
+    )
+
+
+@When('the user waits for the initial sync to complete')
+def step(context):
+    wait_for_initial_sync_to_complete(get_resource_path('/'))
 
 
 @When(r'the user waits for (file|folder) "([^"]*)" to be synced', regexp=True)
