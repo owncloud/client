@@ -136,7 +136,7 @@ QUrl Space::webUrl() const
 
 QString Space::eTag() const
 {
-    return _drive.getETag();
+    return _drive.getRoot().getETag();
 }
 
 QList<OpenAPI::OAIDriveItem> Space::getSpecialItems() const
