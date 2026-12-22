@@ -15,7 +15,7 @@
 #include <algorithm>
 
 #include "gui/accountstate.h"
-#include "libsync/accessmanager.h"
+#include "libsync/network/accessmanager.h"
 #include "libsync/creds/abstractcredentials.h"
 
 #include "testutils/syncenginetestutils.h"
