@@ -196,6 +196,7 @@ private:
 
     ConnectionValidator *_connectionValidator;
     void resetConnectionValidator();
+    void resetFetchServerSettingsRunner();
 
     void connectAccount();
     void connectNetworkInformation();
@@ -241,7 +242,7 @@ private:
     // interval to run fetchServerSettings on a timer: default to 60 minutes
     int _fetchServerSettingsInterval = 3600000;
 
-    // the only poll timer. Restarted whenever a fetch starts, so the polling also survives failed or lost fetches
+    // the only poll timer. Restarted whenever a fetch starts, so the polling also survives failed fetches
     QTimer _fetchServerSettingsTimer;
 };
 }

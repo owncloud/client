@@ -47,7 +47,7 @@ private:
     FakeAM::Override _server;
 };
 
-enum class UserReply { Success, Hang, Unauthorized, ServerError };
+enum class UserReply { Success, Slow, Hang, Unauthorized, ServerError };
 
 // Drives a real AccountState through its public interface against a fake server.
 struct Fixture
@@ -80,11 +80,11 @@ struct Fixture
                 switch (userReply) {
                 case UserReply::Success:
                     return new FakePayloadReply(op, request, ocs({{QStringLiteral("id"), QStringLiteral("admin")}}), &account);
+                case UserReply::Slow:
+                    return new DelayedReply<FakePayloadReply>(300ms, op, request, ocs({{QStringLiteral("id"), QStringLiteral("admin")}}), &account);
                 case UserReply::Hang:
                     return new FakeHangingReply(op, request, &account);
                 case UserReply::Unauthorized:
-                    // the real credentials start refreshing the token on a 401, which blocks the queue
-                    Q_EMIT credentials->authenticationStarted();
                     return new FakeErrorReply(op, request, &account, 401);
                 case UserReply::ServerError:
                     return new FakeErrorReply(op, request, &account, 500);
@@ -140,32 +140,49 @@ private Q_SLOTS:
         QVERIFY(!f.account.jobQueue()->isBlocked());
     }
 
-    void testFetchLostWhenQueueIsCleared()
+    void testDisconnectDuringFetch()
     {
         Fixture f;
-        f.userReply = UserReply::Unauthorized;
+        f.userReply = UserReply::Hang;
         f.state->checkConnectivity();
-        QTRY_COMPARE(f.account.jobQueue()->size(), size_t(1));
-
-        // the token refresh failed: the queue aborts the request, but the fetch is never told
-        Q_EMIT f.credentials->authenticationFailed();
-        QCOMPARE(f.activeFetches(), 1);
+        QTRY_COMPARE(f.userRequests, 1);
 
         f.userReply = UserReply::Success;
-        Q_EMIT f.credentials->fetched();
+        f.state->freshConnectionAttempt();
         QTRY_VERIFY(f.settled(2));
     }
 
-    void testFetchIsNotBlockedByOwnGuard()
+    void testRunningFetchIsNotRestarted()
+    {
+        Fixture f;
+        f.userReply = UserReply::Slow;
+        f.state->checkConnectivity();
+        QTRY_COMPARE(f.userRequests, 1);
+
+        // a blocking connection check, as after an unsupported redirect, succeeds while the fetch is running
+        Q_EMIT f.account.unknownConnectionState();
+        QVERIFY(f.account.jobQueue()->isBlocked());
+        QTRY_VERIFY(f.settled(1));
+        QCOMPARE(f.userRequests, 1);
+        QVERIFY(!f.account.jobQueue()->isBlocked());
+    }
+
+    void testRejectedCredentialsKeepQueueBlocked()
     {
         Fixture f;
         f.state->checkConnectivity();
         QTRY_VERIFY(f.settled(1));
 
+        f.userReply = UserReply::Unauthorized;
         Q_EMIT f.credentials->fetched();
         Q_EMIT f.account.unknownConnectionState();
+        QTRY_COMPARE(f.userRequests, 2);
+        QTRY_COMPARE(f.activeFetches(), 0);
         QVERIFY(f.account.jobQueue()->isBlocked());
-        QTRY_VERIFY(f.settled(2));
+
+        f.userReply = UserReply::Success;
+        Q_EMIT f.credentials->fetched();
+        QTRY_VERIFY(f.settled(3));
         QVERIFY(!f.account.jobQueue()->isBlocked());
     }
 
