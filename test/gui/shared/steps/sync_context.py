@@ -63,22 +63,25 @@ def step(context):
     wait_for_resource_to_sync(get_resource_path('/'))
 
 
-def current_root_status(root):
-    # the status the client reports right now, not one buffered from earlier
-    listen_sync_status_for_item(root, 'FOLDER')
-    messages = filter_messages_for_item(read_socket_messages(), root)
-    return messages[-1] if messages else ''
-
-
 @When('the user waits for the initial sync to start')
 def step(context):
     root = sanitize_path(get_resource_path('/'))
-    status = ''
+    # The root reports OK until discovery is done, so only an OK that follows
+    # a SYNC means the initial sync has finished. Socket messages arrive in
+    # order: the newest root line read is the newest state the client sent.
+    seen_sync = False
+    state = ''
 
     def started_or_finished():
-        nonlocal status
-        status = current_root_status(root)
-        if status.startswith((SYNC_STATUS['SYNC'], SYNC_STATUS['OK'])):
+        nonlocal seen_sync, state
+        listen_sync_status_for_item(root, 'FOLDER')
+        for line in filter_messages_for_item(read_socket_messages(), root):
+            if line.startswith(SYNC_STATUS['SYNC']):
+                seen_sync = True
+                state = 'running'
+            elif line.startswith(SYNC_STATUS['OK']) and seen_sync:
+                state = 'finished'
+        if state:
             return True
         squish.snooze(0.1)
         return False
@@ -86,10 +89,10 @@ def step(context):
     squish.waitFor(started_or_finished, get_config('maxSyncTimeout') * 1000)
     # The next steps must run while the initial sync is still going.
     # Fail instead of silently testing a change made after it.
-    if not status.startswith(SYNC_STATUS['SYNC']):
+    if state != 'running':
         raise AssertionError(
-            f'Expected the initial sync of "{root}" to be running, '
-            f'but its status is "{status or "unknown"}"'
+            f'Expected the initial sync of "{root}" to be running, but it '
+            + ('had already finished' if state else 'was never seen running')
         )
     clear_socket_messages(root)
 
