@@ -58,6 +58,7 @@ AccountState::AccountState(Account *account)
     , _connectionValidator(nullptr)
     , _maintenanceToConnectedDelay(1min + minutes(QRandomGenerator::global()->generate() % 4)) // 1-5min delay
     , _needsServerSettingsRefresh(true)
+    , _fetchServerSettingsTimer(this)
 {
     qRegisterMetaType<AccountState *>("AccountState*");
 
@@ -65,6 +66,9 @@ AccountState::AccountState(Account *account)
 
     connectAccount();
     connectNetworkInformation();
+
+    _fetchServerSettingsTimer.setSingleShot(true);
+    connect(&_fetchServerSettingsTimer, &QTimer::timeout, this, &AccountState::fetchServerSettings);
 
     if (NetworkInformation::instance()->isBehindCaptivePortal()) {
         _queueGuard.block();
@@ -189,6 +193,12 @@ void AccountState::setState(State state)
         }
     }
 
+    // a running fetch belongs to the previous connection
+    if (_state != Connected && _fetchServerSettingsRunner) {
+        resetFetchServerSettingsRunner();
+        _needsServerSettingsRefresh = true;
+    }
+
     // only do this once when the state actually changes from something to connected
     // todo: need to investigate whether it's ever the case that we go from connected to connected.
     // so far it looks to me as if this happens when the connection validator confirms all is still well?
@@ -221,18 +231,37 @@ void AccountState::fetchServerSettings()
         return;
     }
 
-    Q_ASSERT(_fetchServerSettingsRunner == nullptr);
+    // let a running fetch finish, it is only replaced once it is outdated, see resetFetchServerSettingsRunner()
+    if (_fetchServerSettingsRunner) {
+        return;
+    }
+    _fetchServerSettingsTimer.start(_fetchServerSettingsInterval);
+
     _fetchServerSettingsRunner = new FetchServerSettingsRunner(_account, this);
 
     connect(_fetchServerSettingsRunner, &FetchServerSettingsRunner::finishedSignal, this, &AccountState::slotFetchServerSettingsResult);
     _fetchServerSettingsRunner->start();
 }
 
+void AccountState::resetFetchServerSettingsRunner()
+{
+    if (_fetchServerSettingsRunner) {
+        // delete after the current slot finishes else the self deleting jobs inside get munged up -> crash. TODO: evaluate whether there is any
+        // value to use the parenting mechanism for the AbstractNetworkJobs inside the FetchServerSettingsJob - I find it really questionable to parent
+        // self deleting objects but this needs deeper investigation.
+        _fetchServerSettingsRunner->disconnect(this);
+        _fetchServerSettingsRunner->deleteLater();
+        _fetchServerSettingsRunner.clear();
+    }
+}
+
 void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Result result)
 {
+    // this step is done
+    resetFetchServerSettingsRunner();
+
     if (_state != Connected) {
-        // kill the last runner as something clearly went wrong
-        _fetchServerSettingsRunner->deleteLater();
+        // something clearly went wrong
         _needsServerSettingsRefresh = true;
         return;
     }
@@ -247,8 +276,9 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
         newState = ConfigurationError;
         break;
     case FetchServerSettingsRunner::Result::InvalidCredentials:
+        // keep the queue blocked, the renewed credentials trigger a new fetch in slotCredentialsFetched
         slotInvalidCredentials();
-        break;
+        return;
     case FetchServerSettingsRunner::Result::TimeOut:
         _connectionErrors.append(tr("Retrieving user settings and server capabilities timed out."));
         // hmmm...do we need to retry in this case? I'm guessing yes but needs discussion
@@ -263,11 +293,6 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
     case FetchServerSettingsRunner::Result::Success:
         break;
     }
-
-    // this step is done, delete after this slot finishes else the self deleting jobs inside get munged up -> crash. TODO: evaluate whether there is any
-    // value to use the parenting mechanism for the AbstractNetworkJobs inside the FetchServerSettingsJob - I find it really questionable to parent
-    // self deleting objects but this needs deeper investigation.
-    _fetchServerSettingsRunner->deleteLater();
 
     if (newState != Connected) {
         setState(newState);
@@ -302,8 +327,6 @@ void AccountState::slotFetchServerSettingsResult(FetchServerSettingsRunner::Resu
     }
 
     _needsServerSettingsRefresh = false;
-    // trying to keep this simple: just run it again in an hour (or whatever the _fetchServerSettingsInterval turns out to be)
-    QTimer::singleShot(_fetchServerSettingsInterval, this, &AccountState::fetchServerSettings);
     _queueGuard.unblock();
 }
 
@@ -647,6 +670,8 @@ void AccountState::slotCredentialsFetched()
                            << "attempting to connect";
     _waitingForNewCredentials = false;
     // refresh the creds/avatar/app providers/etc any time the user re-auths
+    // a running fetch still uses the old credentials
+    resetFetchServerSettingsRunner();
     _needsServerSettingsRefresh = true;
     checkConnectivity();
 }

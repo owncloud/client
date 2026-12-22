@@ -47,7 +47,8 @@ void FetchServerSettingsRunner::start()
 
     // The main flow now needs the capabilities
     auto *job = new JsonApiJob(_account, QStringLiteral("ocs/v2.php/cloud/capabilities"), {}, {}, this);
-    job->setAuthenticationJob(false);
+    // bypass the job queue: AccountState keeps it blocked until this fetch succeeded
+    job->setAuthenticationJob(true);
     job->setTimeout(fetchSettingsTimeout());
 
     connect(job, &JsonApiJob::finishedSignal, this, [job, this] {
@@ -74,7 +75,7 @@ void FetchServerSettingsRunner::start()
                 return;
             }
             auto *userJob = new JsonApiJob(_account.get(), QStringLiteral("ocs/v2.php/cloud/user"), SimpleNetworkJob::UrlQuery{}, QNetworkRequest{}, this);
-            userJob->setAuthenticationJob(false);
+            userJob->setAuthenticationJob(true);
             userJob->setTimeout(fetchSettingsTimeout());
             connect(userJob, &JsonApiJob::finishedSignal, this, [userJob, this] {
                 if (userJob->timedOut()) {
