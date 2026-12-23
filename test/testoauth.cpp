@@ -9,6 +9,7 @@
 #include <QDesktopServices>
 
 #include "common/asserts.h"
+#include "creds/credentials.h"
 #include "creds/oauth.h"
 #include "testutils/syncenginetestutils.h"
 #include "theme.h"
@@ -301,11 +302,261 @@ public:
     }
 };
 
+// Keep the reply pending until the test finishes it, including across a session change.
+class RefreshReply : public FakePayloadReply
+{
+public:
+    using FakePayloadReply::FakePayloadReply;
+    void respond() override { }
+    void complete(const QByteArray &body, NetworkError error = NoError)
+    {
+        _body = body;
+        if (error != NoError) {
+            setAttribute(QNetworkRequest::HttpStatusCodeAttribute, error == ProtocolInvalidOperationError ? 400 : 0);
+            setError(error, QStringLiteral("Simulated failure"));
+        }
+        checkedFinished();
+    }
+};
+
+class RefreshCredentials : public Credentials
+{
+public:
+    explicit RefreshCredentials(Account *account)
+        : Credentials(QStringLiteral("access"), QStringLiteral("refresh"), account)
+    {
+        account->setCredentials(this);
+    }
+
+    using Credentials::_refreshRetry;
+    using Credentials::_refreshToken;
+    using Credentials::askFromUserLogout;
+    using Credentials::askFromUserSucceeded;
+    using Credentials::networkAvailable;
+    void persist() override { ++writes; }
+    int writes = 0;
+    mutable QList<RefreshReply *> posts;
+    bool holdDiscovery = false;
+    mutable RefreshReply *discovery = nullptr;
+
+    OCC::AccessManager *createAccessManager() const override
+    {
+        auto *am = new FakeAM(_account.data());
+        am->setOverride([this, am](auto op, const QNetworkRequest &req, QIODevice *) -> QNetworkReply * {
+            if (req.url().path() == QStringLiteral("/status.php"))
+                return new FakePayloadReply(op, req, R"({"installed":true})", am);
+            if (req.url().path() == QStringLiteral("/.well-known/openid-configuration")) {
+                const auto metadata =
+                    QByteArrayLiteral(R"({"token_endpoint":"https://auth.example.org/token","token_endpoint_auth_methods_supported":["client_secret_basic"]})");
+                if (holdDiscovery) {
+                    discovery = new RefreshReply(op, req, metadata, am);
+                    return discovery;
+                }
+                return new FakePayloadReply(op, req, metadata, am);
+            }
+            if (op == QNetworkAccessManager::PostOperation) {
+                posts.append(new RefreshReply(op, req, {}, am));
+                return posts.last();
+            }
+            return new FakePayloadReply(op, req, R"({"value":[]})", am);
+        });
+        return am;
+    }
+};
+
 class TestOAuth: public QObject
 {
     Q_OBJECT
 
 private Q_SLOTS:
+    void testLateRefreshReply_data()
+    {
+        QTest::addColumn<QByteArray>("body");
+        QTest::addColumn<QNetworkReply::NetworkError>("error");
+        QTest::newRow("success") << QByteArray(R"({"access_token":"stale","refresh_token":"stale"})") << QNetworkReply::NoError;
+        QTest::newRow("invalid_grant") << QByteArray(R"({"error":"invalid_grant"})") << QNetworkReply::ProtocolInvalidOperationError;
+        QTest::newRow("invalid_request") << QByteArray(R"({"error":"invalid_request"})") << QNetworkReply::ProtocolInvalidOperationError;
+        QTest::newRow("timeout") << QByteArray() << QNetworkReply::TimeoutError;
+    }
+
+    void testLateRefreshReply()
+    {
+        QFETCH(QByteArray, body);
+        QFETCH(QNetworkReply::NetworkError, error);
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_COMPARE(creds->posts.size(), 1);
+        creds->askFromUserSucceeded(QStringLiteral("new-access"), QStringLiteral("new-refresh"));
+        QVERIFY(creds->refreshAccessToken());
+        QSignalSpy fetched(creds, &AbstractCredentials::fetched);
+        QSignalSpy failed(creds, &AbstractCredentials::authenticationFailed);
+        creds->posts.first()->complete(body, error);
+        QCOMPARE(creds->_refreshToken, QStringLiteral("new-refresh"));
+        QCOMPARE(creds->writes, 1);
+        QCOMPARE(fetched.size(), 0);
+        QCOMPARE(failed.size(), 0);
+        QVERIFY(!creds->_refreshRetry.isActive());
+        QTRY_COMPARE(creds->posts.size(), 2);
+        creds->posts.last()->complete(R"({"access_token":"current","refresh_token":"rotated"})");
+        QCOMPARE(creds->_refreshToken, QStringLiteral("rotated"));
+    }
+
+    void testRefreshCoalescesRetries()
+    {
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        QSignalSpy starts(creds, &AbstractCredentials::authenticationStarted);
+        QVERIFY(creds->refreshAccessToken());
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_COMPARE(creds->posts.size(), 1);
+        creds->posts.first()->complete({}, QNetworkReply::TimeoutError);
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QVERIFY(creds->refreshAccessToken());
+        QCOMPARE(starts.size(), 1);
+    }
+
+    void testInvalidRequestRetries_data()
+    {
+        QTest::addColumn<bool>("interleaveTimeout");
+        QTest::addColumn<bool>("recover");
+        QTest::newRow("exhausted") << false << false;
+        QTest::newRow("timeout preserves count") << true << false;
+        QTest::newRow("last retry succeeds") << false << true;
+    }
+
+    void testInvalidRequestRetries()
+    {
+        QFETCH(bool, interleaveTimeout);
+        QFETCH(bool, recover);
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        QSignalSpy fetched(creds, &AbstractCredentials::fetched);
+        QSignalSpy failed(creds, &AbstractCredentials::authenticationFailed);
+        const QByteArray invalidRequest = R"({"error":"invalid_request"})";
+        QVERIFY(creds->refreshAccessToken());
+        const int retries = interleaveTimeout ? 4 : 3;
+        for (int attempt = 1; attempt <= retries; ++attempt) {
+            QTRY_COMPARE(creds->posts.size(), attempt);
+            if (interleaveTimeout && attempt == 2)
+                creds->posts.last()->complete({}, QNetworkReply::TimeoutError);
+            else
+                creds->posts.last()->complete(invalidRequest, QNetworkReply::ProtocolInvalidOperationError);
+            QCOMPARE(failed.size(), attempt);
+            QCOMPARE(fetched.size(), 0);
+            QVERIFY(!account.jobQueue()->isBlocked());
+            QCOMPARE(creds->_refreshToken, QStringLiteral("refresh"));
+            QVERIFY(creds->_refreshRetry.isActive());
+            QCOMPARE(creds->_refreshRetry.interval(), 30000);
+            creds->_refreshRetry.start(0);
+        }
+
+        QTRY_COMPARE(creds->posts.size(), retries + 1);
+        if (recover) {
+            creds->posts.last()->complete(R"({"access_token":"new","refresh_token":"rotated"})");
+            QCOMPARE(creds->writes, 1);
+            QVERIFY(creds->refreshAccessToken());
+            QTRY_COMPARE(creds->posts.size(), retries + 2);
+            creds->posts.last()->complete(invalidRequest, QNetworkReply::ProtocolInvalidOperationError);
+            QVERIFY(creds->_refreshRetry.isActive());
+            QCOMPARE(creds->_refreshToken, QStringLiteral("rotated"));
+            creds->_refreshRetry.start(0);
+            QTRY_COMPARE(creds->posts.size(), retries + 3);
+            creds->posts.last()->complete(R"({"error":"invalid_grant"})", QNetworkReply::ProtocolInvalidOperationError);
+            QCOMPARE(fetched.size(), 2);
+        } else {
+            creds->posts.last()->complete(invalidRequest, QNetworkReply::ProtocolInvalidOperationError);
+            QCOMPARE(failed.size(), retries + 1);
+            QCOMPARE(fetched.size(), 1);
+            QCOMPARE(creds->writes, 0);
+        }
+        QVERIFY(!creds->_refreshRetry.isActive());
+        QVERIFY(!creds->refreshAccessToken());
+    }
+
+    void testOtherRefreshErrors()
+    {
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_COMPARE(creds->posts.size(), 1);
+        creds->posts.first()->complete({}, QNetworkReply::ContentNotFoundError);
+        QCOMPARE(creds->_refreshRetry.interval(), creds->networkAvailable() ? 0 : 30000);
+        if (creds->_refreshRetry.interval() != 0)
+            creds->_refreshRetry.start(0);
+        QTRY_COMPARE(creds->posts.size(), 2);
+        creds->posts.last()->complete("invalid_request", QNetworkReply::ProtocolInvalidOperationError);
+        // A 400 without a parsed OAuth error uses the network policy.
+        QVERIFY(creds->_refreshRetry.isActive());
+        creds->_refreshRetry.start(0);
+        QTRY_COMPARE(creds->posts.size(), 3);
+        creds->posts.last()->complete({}, QNetworkReply::RemoteHostClosedError);
+        QCOMPARE(creds->_refreshRetry.isActive(), !creds->networkAvailable());
+    }
+
+    void testRefreshSessionChange()
+    {
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_COMPARE(creds->posts.size(), 1);
+        creds->posts.last()->complete({}, QNetworkReply::TimeoutError);
+        QVERIFY(creds->_refreshRetry.isActive());
+        creds->_refreshRetry.start(0);
+        creds->askFromUserSucceeded(QStringLiteral("access2"), QStringLiteral("refresh2"));
+        QVERIFY(!creds->_refreshRetry.isActive());
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_COMPARE(creds->posts.size(), 2);
+        creds->posts.last()->complete(R"({"error":"invalid_request"})", QNetworkReply::ProtocolInvalidOperationError);
+        QVERIFY(creds->_refreshRetry.isActive());
+        creds->_refreshRetry.start(0);
+        QSignalSpy starts(creds, &AbstractCredentials::authenticationStarted);
+        creds->forgetSensitiveData();
+        QVERIFY(!creds->_refreshRetry.isActive());
+        QVERIFY(!creds->refreshAccessToken());
+        QCoreApplication::processEvents();
+        QCOMPARE(starts.size(), 0);
+        QCOMPARE(creds->posts.size(), 2);
+    }
+
+    void testDestroyAccountDuringRetry()
+    {
+        auto account = std::make_unique<Account>(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(account.get());
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_COMPARE(creds->posts.size(), 1);
+        creds->posts.first()->complete({}, QNetworkReply::TimeoutError);
+        QPointer<QTimer> timer = &creds->_refreshRetry;
+        QVERIFY(timer->isActive());
+        account.reset();
+        QVERIFY(!timer);
+    }
+
+    void testLogoutDuringDiscovery()
+    {
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        creds->holdDiscovery = true;
+        QVERIFY(creds->refreshAccessToken());
+        QTRY_VERIFY(creds->discovery);
+        creds->askFromUserLogout();
+        creds->discovery->FakePayloadReply::respond();
+        QVERIFY(creds->posts.isEmpty());
+        QVERIFY(!account.jobQueue()->isBlocked());
+    }
+
+    void testEmptyRefreshToken()
+    {
+        Account account(QUuid::createUuid(), QStringLiteral("test"), sOpenIdBaseURL);
+        auto *creds = new RefreshCredentials(&account);
+        creds->_refreshToken.clear();
+        QSignalSpy starts(creds, &AbstractCredentials::authenticationStarted);
+        QVERIFY(!creds->refreshAccessToken());
+        creds->_refreshRetry.start(0);
+        QTRY_VERIFY(!creds->_refreshRetry.isActive());
+        QCOMPARE(starts.size(), 0);
+    }
+
     void testBasic()
     {
         OAuthTestCase test;

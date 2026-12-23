@@ -539,7 +539,11 @@ void AccountBasedOAuth::refreshAuthentication(const QString &refreshToken)
             // https://developer.okta.com/docs/reference/api/oidc/#response-properties-2
             const QString errorString = data.value(QStringLiteral("error")).toString();
             if (!errorString.isEmpty()) {
-                if (errorString == QLatin1String("invalid_grant") || errorString == QLatin1String("invalid_request")) {
+                if (errorString == QLatin1String("invalid_request")) {
+                    Q_EMIT refreshInvalidRequest();
+                    return;
+                }
+                if (errorString == QLatin1String("invalid_grant")) {
                     newRefreshToken.clear();
                 } else {
                     qCWarning(lcOauth) << "Error while refreshing the token:" << errorString << data.value(QStringLiteral("error_description")).toString();
