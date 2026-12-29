@@ -59,7 +59,8 @@ class OAuth : public QObject
 public:
     enum Result { NotSupported, LoggedIn, Error, ErrorInsecureUrl, ErrorIdPUnreachable };
     Q_ENUM(Result)
-    enum class TokenEndpointAuthMethods : char { client_secret_basic, client_secret_post };
+    // none: a public client without a secret, which sends its client_id in the request body
+    enum class TokenEndpointAuthMethods : char { client_secret_basic, client_secret_post, none };
     Q_ENUM(TokenEndpointAuthMethods)
 
     enum class PromptValuesSupported : char { none = 0, consent = 1 << 0, select_account = 1 << 1, login = 1 << 2, create = 1 << 3 };

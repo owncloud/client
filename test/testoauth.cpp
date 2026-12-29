@@ -131,6 +131,13 @@ public:
 
     std::unique_ptr<AccountBasedOAuth> oauth;
 
+    // what the client sent, for the tests to inspect
+    QUrl browserUrl;
+    QByteArray tokenRequestAuthorization;
+    QUrlQuery tokenRequestBody;
+
+    virtual OpenIdConfig openIdConfig() const { return AppConfig().openIdConfig(); }
+
     virtual std::unique_ptr<AccountBasedOAuth> prepareOauth()
     {
         fakeAm = new FakeAM(nullptr);
@@ -157,8 +164,7 @@ public:
 
         QObject::connect(&desktopServiceHook, &DesktopServiceHook::hooked, this, &OAuthTestCase::openBrowserHook);
 
-        AppConfig config;
-        auto out = std::make_unique<AccountBasedOAuth>(account, config.openIdConfig(), nullptr);
+        auto out = std::make_unique<AccountBasedOAuth>(account, openIdConfig(), nullptr);
         QObject::connect(out.get(), &OAuth::result, this, &OAuthTestCase::oauthResult);
         return out;
     }
@@ -182,6 +188,7 @@ public:
     }
 
     virtual void openBrowserHook(const QUrl &url) {
+        browserUrl = url;
         QCOMPARE(state, StatusPhpState);
         state = BrowserOpened;
         QCOMPARE(url.path(), sOpenIdAuthURL.path());
@@ -213,8 +220,11 @@ public:
         replyToBrowserOk = true;
     }
 
-    virtual QNetworkReply *tokenReply(QNetworkAccessManager::Operation op, const QNetworkRequest &req, [[maybe_unused]] QIODevice *device)
+    virtual QNetworkReply *tokenReply(QNetworkAccessManager::Operation op, const QNetworkRequest &req, QIODevice *device)
     {
+        tokenRequestAuthorization = req.rawHeader("Authorization");
+        // peek: the HTTP logger reads the body after us
+        tokenRequestBody = QUrlQuery(QString::fromUtf8(device->peek(device->bytesAvailable())));
         OC_ASSERT(state == BrowserOpened);
         state = TokenAsked;
         OC_ASSERT(op == QNetworkAccessManager::PostOperation);
@@ -301,6 +311,48 @@ public:
     }
 };
 
+// The discovery document of a Microsoft Entra ID tenant, as infinite.owncloud.com serves it: it lists client_secret_basic even for
+// public clients, and has no prompt_values_supported.
+class EntraTestCase : public OAuthTestCase
+{
+public:
+    static inline const QString clientId = QStringLiteral("00000000-1111-2222-3333-444444444444");
+    QString clientSecret;
+    QString prompt;
+    QJsonArray promptValuesSupported;
+    QJsonArray authMethodsSupported{QStringLiteral("client_secret_post"), QStringLiteral("private_key_jwt"), QStringLiteral("client_secret_basic"),
+        QStringLiteral("self_signed_tls_client_auth")};
+
+    EntraTestCase(const QString &clientSecret_, const QString &prompt_)
+        : clientSecret(clientSecret_)
+        , prompt(prompt_)
+    {
+        _expectedClientId = clientId;
+    }
+
+    OpenIdConfig openIdConfig() const override
+    {
+        return OpenIdConfig(clientId, clientSecret, {0}, QStringLiteral("openid offline_access email profile"), prompt);
+    }
+
+    QNetworkReply *wellKnownReply(QNetworkAccessManager::Operation op, const QNetworkRequest &req) override
+    {
+        OC_ASSERT(op == QNetworkAccessManager::GetOperation);
+        QJsonObject data{
+            {QStringLiteral("authorization_endpoint"), sOpenIdAuthURL.toString()},
+            {QStringLiteral("token_endpoint"), QStringLiteral("oauthtest://openidserver/token_endpoint")},
+            {QStringLiteral("token_endpoint_auth_methods_supported"), authMethodsSupported},
+        };
+        if (!promptValuesSupported.isEmpty()) {
+            data.insert(QStringLiteral("prompt_values_supported"), promptValuesSupported);
+        }
+        return new FakePayloadReply(op, req, QJsonDocument(data).toJson(), fakeAm);
+    }
+
+    QString sentPrompt() const { return QUrlQuery(browserUrl).queryItemValue(QStringLiteral("prompt"), QUrl::FullyDecoded); }
+    bool sentPromptParameter() const { return QUrlQuery(browserUrl).hasQueryItem(QStringLiteral("prompt")); }
+};
+
 class TestOAuth: public QObject
 {
     Q_OBJECT
@@ -312,6 +364,104 @@ private Q_SLOTS:
         test.test();
     }
 
+
+    void testConfidentialClientPost()
+    {
+        OAuthTestCase test;
+        test.test();
+        // the default discovery only lists client_secret_post
+        QVERIFY(test.tokenRequestAuthorization.isEmpty());
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("client_id")), Theme::instance()->oauthClientId());
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("client_secret")), Theme::instance()->oauthClientSecret());
+    }
+
+    void testConfidentialClientBasic()
+    {
+        EntraTestCase test(QStringLiteral("secret"), QStringLiteral("select_account"));
+        test.test();
+        QCOMPARE(test.tokenRequestAuthorization, "Basic " + QByteArray(EntraTestCase::clientId.toUtf8() + ":secret").toBase64());
+        QVERIFY(!test.tokenRequestBody.hasQueryItem(QStringLiteral("client_secret")));
+    }
+
+    void testConfidentialClientNeverDropsTheSecret()
+    {
+        // a client with a secret has to authenticate, even if the IdP only lists none
+        EntraTestCase test(QStringLiteral("secret"), QStringLiteral("select_account"));
+        test.authMethodsSupported = QJsonArray{QStringLiteral("none")};
+        test.test();
+        QVERIFY(test.tokenRequestAuthorization.isEmpty());
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("client_id")), EntraTestCase::clientId);
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("client_secret")), QStringLiteral("secret"));
+    }
+
+    // https://github.com/owncloud/client/issues/12613
+    void testPublicClient()
+    {
+        EntraTestCase test({}, QStringLiteral("select_account"));
+        test.test();
+        QVERIFY(test.tokenRequestAuthorization.isEmpty());
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("client_id")), EntraTestCase::clientId);
+        QVERIFY(!test.tokenRequestBody.hasQueryItem(QStringLiteral("client_secret")));
+        QCOMPARE(test.sentPrompt(), QStringLiteral("select_account"));
+    }
+
+    void testPublicClientRefresh()
+    {
+        struct Test : EntraTestCase {
+            using EntraTestCase::EntraTestCase;
+
+            QNetworkReply *tokenReply(QNetworkAccessManager::Operation op, const QNetworkRequest &req, QIODevice *device) override
+            {
+                // a refresh asks for the token right after the .well-known request, without a browser
+                OC_ASSERT(state == StatusPhpState);
+                state = BrowserOpened;
+                return EntraTestCase::tokenReply(op, req, device);
+            }
+        } test({}, QStringLiteral("select_account"));
+
+        test.oauth = test.prepareOauth();
+        QSignalSpy refreshed(test.oauth.get(), &AccountBasedOAuth::refreshFinished);
+        test.oauth->refreshAuthentication(QStringLiteral("old-refresh-token"));
+        QVERIFY(refreshed.wait());
+        QCOMPARE(refreshed.first().at(0).toString(), QStringLiteral("123"));
+        QCOMPARE(refreshed.first().at(1).toString(), QStringLiteral("456"));
+
+        QVERIFY(test.tokenRequestAuthorization.isEmpty());
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("grant_type")), QStringLiteral("refresh_token"));
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("refresh_token")), QStringLiteral("old-refresh-token"));
+        QCOMPARE(test.tokenRequestBody.queryItemValue(QStringLiteral("client_id")), EntraTestCase::clientId);
+        QVERIFY(!test.tokenRequestBody.hasQueryItem(QStringLiteral("client_secret")));
+    }
+
+    void testPrompt_data()
+    {
+        QTest::addColumn<QString>("configured");
+        QTest::addColumn<QJsonArray>("supported");
+        QTest::addColumn<QString>("expected"); // empty: no prompt parameter
+
+        const QJsonArray notAdvertised;
+        QTest::newRow("single value") << QStringLiteral("consent") << notAdvertised << QStringLiteral("consent");
+        QTest::newRow("login is kept") << QStringLiteral("login") << notAdvertised << QStringLiteral("login");
+        QTest::newRow("empty is left out") << QString() << notAdvertised << QString();
+        QTest::newRow("unknown is ignored") << QStringLiteral("bogus") << notAdvertised << QString();
+        QTest::newRow("none is ignored") << QStringLiteral("none consent") << notAdvertised << QStringLiteral("consent");
+        QTest::newRow("filtered by the IdP") << QStringLiteral("select_account consent")
+                                             << QJsonArray{QStringLiteral("none"), QStringLiteral("consent"), QStringLiteral("unknown_value")}
+                                             << QStringLiteral("consent");
+    }
+
+    void testPrompt()
+    {
+        QFETCH(QString, configured);
+        QFETCH(QJsonArray, supported);
+        QFETCH(QString, expected);
+
+        EntraTestCase test({}, configured);
+        test.promptValuesSupported = supported;
+        test.test();
+        QCOMPARE(test.sentPromptParameter(), !expected.isEmpty());
+        QCOMPARE(test.sentPrompt(), expected);
+    }
 
     void testWrongUser()
     {
