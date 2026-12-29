@@ -96,8 +96,10 @@ CoreJob *CheckServerJobFactory::startJob(const QUrl &url, QObject *parent)
     req.setRawHeader(QByteArrayLiteral("OC-Connection-Validator"), QByteArrayLiteral("desktop"));
     req.setMaximumRedirectsAllowed(0);
 
-    _nam->setParent(parent);
     auto job = new CheckServerCoreJob(_nam->get(req), parent);
+    // Parent the access manager after the job, so that when the parent is destroyed, the job and
+    // its reply go before the manager that issued the reply.
+    _nam->setParent(parent);
 
     QObject::connect(job->reply(), &QNetworkReply::finished, job, [url, job] {
 
