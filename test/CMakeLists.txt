@@ -71,6 +71,7 @@ owncloud_add_test(OAuth ../src/gui/creds/oauth.cpp ../src/gui/networkadapters/us
 configure_file(test_journal.db "${PROJECT_BINARY_DIR}/bin/test_journal.db" COPYONLY)
 
 owncloud_add_test(JobQueue)
+owncloud_add_test(NetworkJobs)
 
 add_subdirectory(modeltests)
 

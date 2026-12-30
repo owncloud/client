@@ -177,7 +177,8 @@ protected:
      *
      * Calls setReply() and setupConnections() on it.
      *
-     * Takes ownership of the requestBody (to allow redirects).
+     * Takes ownership of the requestBody (to allow redirects and retries). When the job is
+     * deleted, the body goes to the QNetworkReply, so it stays alive as long as Qt may read it.
      */
     void sendRequest(const QByteArray &verb,
         const QNetworkRequest &req = QNetworkRequest(),
