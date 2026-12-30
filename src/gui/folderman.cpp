@@ -204,7 +204,7 @@ void FolderMan::registerFolderWithSocketApi(Folder *folder)
         _socketApi->slotRegisterPath(folder);
 }
 
-std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
+Result<qsizetype, FolderMan::SetupFoldersError> FolderMan::setupFoldersFromConfig()
 {
     setSyncEnabled(false);
 
@@ -216,6 +216,29 @@ std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
     const auto &accountsWithSettings = settings.childGroups();
     qCInfo(lcFolderMan) << "Setup folders from settings file";
 
+    // A missing vfs plugin means a broken installation, not a dead folder. Check every folder before loading any, so that
+    // neither the configuration nor the folder list is changed: addFolder() would fail, and the folder would be removed from
+    // the configuration as a dead one. With the plugin installed again, the folders are back.
+    for (const auto &account : AccountManager::instance()->accounts()) {
+        const auto accountIndex = account->account()->groupIndex();
+        if (!accountsWithSettings.contains(accountIndex)) {
+            continue;
+        }
+        settings.beginGroup(QStringLiteral("%1/Folders").arg(accountIndex));
+        const auto &folderAliases = settings.childGroups();
+        for (const auto &folderAlias : folderAliases) {
+            settings.beginGroup(folderAlias);
+            const FolderDefinition folderDefinition = FolderDefinition::load(settings, folderAlias.toUtf8());
+            settings.endGroup(); // folder alias
+            if (!VfsPluginManager::instance().isVfsPluginAvailable(folderDefinition.virtualFilesMode())) {
+                qCCritical(lcFolderMan) << "No vfs plugin for mode" << folderDefinition.virtualFilesMode() << "of folder"
+                                        << folderDefinition.localPath() << ", not loading any folders";
+                return SetupFoldersError{SetupFoldersError::Reason::VfsPluginMissing, folderDefinition.virtualFilesMode()};
+            }
+        }
+        settings.endGroup(); // accountId/Folders
+    }
+
     for (const auto &account : AccountManager::instance()->accounts()) {
         const auto accountIndex = account->account()->groupIndex();
         Q_ASSERT(!accountIndex.isEmpty());
@@ -225,8 +248,9 @@ std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
         }
 
         // Process config for this account.
-        if (!addFoldersFromConfigByAccount(settings, account)) {
-            return {};
+        auto result = addFoldersFromConfigByAccount(settings, account);
+        if (!result) {
+            return result.error();
         }
     }
     settings.endGroup(); // "Accounts"
@@ -240,10 +264,10 @@ std::optional<qsizetype> FolderMan::setupFoldersFromConfig()
     return _folders.size();
 }
 
-bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState *account)
+Result<void, FolderMan::SetupFoldersError> FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState *account)
 {
     if (!account || !account->account() || !account->account()->spacesManager())
-        return false;
+        return SetupFoldersError{SetupFoldersError::Reason::Downgrade};
 
     QList<QByteArray> deadFolders;
 
@@ -261,7 +285,7 @@ bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState 
         // this can only happen when loading from config
         // does not belong in general addFolder routine
         if (SyncJournalDb::dbIsTooNewForClient(folderDefinition.absoluteJournalPath())) {
-            return false;
+            return SetupFoldersError{SetupFoldersError::Reason::Downgrade};
         }
 
         Folder *folder = addFolder(account, folderDefinition);
@@ -307,7 +331,7 @@ bool FolderMan::addFoldersFromConfigByAccount(QSettings &settings, AccountState 
     int unsyncedCount = _unsyncedSpaces.contains(accountId) ? _unsyncedSpaces[accountId].count() : 0;
     emit unsyncedSpaceCountChanged(accountId, unsyncedCount, spaceCount);
 
-    return true;
+    return {};
 }
 
 void FolderMan::setUpInitialSyncFolders(AccountState *accountState, bool useVfs)
