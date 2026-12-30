@@ -24,7 +24,7 @@
 #include <QTextStream>
 #include <optional>
 
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "guiutility.h"
 #include "logger.h"
 #include "ui_logbrowser.h"

@@ -13,7 +13,7 @@
  * for more details.
  */
 
-#include "platform_mac.h"
+#include "libsync/platform/platform_mac.h"
 
 #include <QApplication>
 #include <QLoggingCategory>

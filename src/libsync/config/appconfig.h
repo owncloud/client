@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "openidconfig.h"
+#include "libsync/config/openidconfig.h"
 #include "owncloudlib.h"
 #include "theme.h"
 

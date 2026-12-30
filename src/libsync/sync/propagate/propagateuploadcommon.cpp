@@ -14,7 +14,7 @@
 
 #include "libsync/sync/propagate/propagateuploadcommon.h"
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/asserts.h"
 #include "common/checksums.h"
 #include "common/syncjournaldb.h"

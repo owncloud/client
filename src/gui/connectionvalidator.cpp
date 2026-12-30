@@ -14,8 +14,8 @@
 #include "gui/connectionvalidator.h"
 #include "gui/clientproxy.h"
 #include "gui/networkinformation.h"
-#include "libsync/account.h"
-#include "libsync/creds/abstractcredentials.h"
+#include "libsync/account/account.h"
+#include "libsync/account/creds/abstractcredentials.h"
 #include "libsync/network/networkjobs/networkjobs.h"
 #include "libsync/network/networkjobs/checkserverjobfactory.h"
 

@@ -12,18 +12,18 @@
  * for more details.
  */
 
-#include "platform.h"
+#include "libsync/platform/platform.h"
 
-#include "platform_unix.h"
+#include "libsync/platform/platform_unix.h"
 #if defined(Q_OS_WIN)
-#include "platform_win.h"
+#include "libsync/platform/platform_win.h"
 #endif
 
 #if defined(Q_OS_MAC)
-#include "platform_mac.h"
+#include "libsync/platform/platform_mac.h"
 #endif
 
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 
 #ifdef CRASHREPORTER_EXECUTABLE
 #include <QDir>

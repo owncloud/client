@@ -17,8 +17,8 @@
 
 #include "owncloudlib.h"
 
-#include "appprovider.h"
-#include "capabilities.h"
+#include "libsync/account/appprovider.h"
+#include "libsync/account/capabilities.h"
 #include "libsync/network/jobqueue.h"
 
 #include <QPointer>

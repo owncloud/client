@@ -14,12 +14,12 @@
  */
 
 #include "libsync/sync/syncengine.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/asserts.h"
 #include "common/syncfilestatus.h"
 #include "common/syncjournaldb.h"
 #include "common/syncjournalfilerecord.h"
-#include "libsync/configfile.h"
+#include "libsync/config/configfile.h"
 #include "csync_exclude.h"
 #include "libsync/sync/discovery.h"
 #include "libsync/sync/discoveryphase.h"

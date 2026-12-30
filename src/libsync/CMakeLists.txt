@@ -6,8 +6,8 @@ set_package_properties(LibreGraphAPI PROPERTIES
 )
 
 set(libsync_SRCS
-    account.cpp
-    capabilities.cpp
+    account/account.cpp
+    account/capabilities.cpp
     network/cookiejar.cpp
     sync/discovery.cpp
     sync/discoveryphase.cpp
@@ -16,12 +16,12 @@ set(libsync_SRCS
     network/jobqueue.cpp
     logger.cpp
     network/accessmanager.cpp
-    configfile.cpp
+    config/configfile.cpp
     network/networkjobs/abstractnetworkjob.cpp
     network/networkjobs/networkjobs.cpp
     sync/propagate/owncloudpropagator.cpp
     owncloudtheme.cpp
-    platform.cpp
+    platform/platform.cpp
     sync/progressdispatcher.cpp
     sync/propagate/propagatorjobs.cpp
     sync/propagate/propagatedownload.cpp
@@ -41,8 +41,8 @@ set(libsync_SRCS
     theme.cpp
     network/uploaddevice.cpp
 
-    creds/credentialmanager.cpp
-    creds/abstractcredentials.cpp
+    account/creds/credentialmanager.cpp
+    account/creds/abstractcredentials.cpp
 
     network/networkjobs/fetchuserinfojobfactory.cpp
     network/networkjobs/checkserverjobfactory.cpp
@@ -51,18 +51,18 @@ set(libsync_SRCS
 
     network/networkjobs/abstractcorejob.cpp
 
-    appprovider.cpp
+    account/appprovider.cpp
     config/appconfig.cpp
     config/openidconfig.cpp
 )
 
 if(WIN32)
-    list(APPEND libsync_SRCS platform_win.cpp)
+    list(APPEND libsync_SRCS platform/platform_win.cpp)
 elseif(UNIX)
     if (APPLE)
-        list(APPEND libsync_SRCS platform_mac.mm platform_mac_deprecated.mm)
+        list(APPEND libsync_SRCS platform/platform_mac.mm platform/platform_mac_deprecated.mm)
     else()
-        list(APPEND libsync_SRCS platform_unix.cpp)
+        list(APPEND libsync_SRCS platform/platform_unix.cpp)
     endif()
 endif()
 
@@ -84,7 +84,7 @@ INSTALL(
 
 add_library(libsync SHARED ${libsync_SRCS}
     libsync.qrc
-    creds/credentialssupport.h)
+    account/creds/credentialssupport.h)
 set_target_properties(libsync PROPERTIES EXPORT_NAME SyncCore)
 
 target_link_libraries(libsync
@@ -146,7 +146,7 @@ set_target_properties(libsync PROPERTIES
 )
 
 if(WITH_CRASHREPORTER)
-    set_source_files_properties(platform.cpp PROPERTIES COMPILE_DEFINITIONS CRASHREPORTER_EXECUTABLE="${CRASHREPORTER_EXECUTABLE}")
+    set_source_files_properties(platform/platform.cpp PROPERTIES COMPILE_DEFINITIONS CRASHREPORTER_EXECUTABLE="${CRASHREPORTER_EXECUTABLE}")
     target_link_libraries(libsync PRIVATE CrashReporterQt::Handler)
 
     if(UNIX AND NOT MAC)

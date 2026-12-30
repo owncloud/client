@@ -16,8 +16,8 @@
 #include "application.h"
 #include "common/utility.h"
 #include "common/version.h"
-#include "config/appconfig.h"
-#include "configfile.h"
+#include "libsync/config/appconfig.h"
+#include "libsync/config/configfile.h"
 #include "mainwindow/modalwrapperwidget.h"
 #include "theme.h"
 

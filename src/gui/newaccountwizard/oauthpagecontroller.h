@@ -13,7 +13,7 @@
  */
 #pragma once
 
-#include "capabilities.h"
+#include "libsync/account/capabilities.h"
 #include "creds/oauth.h"
 #include "wizardpagevalidator.h"
 

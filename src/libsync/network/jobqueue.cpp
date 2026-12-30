@@ -15,7 +15,7 @@
 #include "libsync/network/jobqueue.h"
 
 #include "libsync/network/networkjobs/abstractnetworkjob.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 
 #include <QLoggingCategory>
 

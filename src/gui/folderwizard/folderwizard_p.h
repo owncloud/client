@@ -20,7 +20,7 @@
 
 #include "folderwizard.h"
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 
 #include <QPointer>
 #include <QCoreApplication>

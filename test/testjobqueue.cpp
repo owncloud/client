@@ -7,7 +7,7 @@
 #include "libsync/network/jobqueue.h"
 
 #include "libsync/network/networkjobs/abstractnetworkjob.h"
-#include "account.h"
+#include "libsync/account/account.h"
 
 #include "testutils/syncenginetestutils.h"
 

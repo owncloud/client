@@ -16,7 +16,7 @@
 
 #include "libsync/network/networkjobs/abstractcorejob.h"
 #include "common/utility.h"
-#include "creds/credentialssupport.h"
+#include "libsync/account/creds/credentialssupport.h"
 
 #include <QEventLoop>
 #include <QNetworkAccessManager>

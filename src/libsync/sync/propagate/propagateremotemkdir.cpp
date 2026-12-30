@@ -13,7 +13,7 @@
  */
 
 #include "libsync/sync/propagate/propagateremotemkdir.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/asserts.h"
 #include "common/syncjournalfilerecord.h"
 #include "libsync/sync/propagate/owncloudpropagator_p.h"

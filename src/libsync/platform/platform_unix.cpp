@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include "platform_unix.h"
+#include "libsync/platform/platform_unix.h"
 
 #include <QCoreApplication>
 #include <QDir>

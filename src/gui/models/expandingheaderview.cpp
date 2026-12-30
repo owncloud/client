@@ -14,7 +14,7 @@
 #include "expandingheaderview.h"
 #include "models.h"
 
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 
 #include <QApplication>
 #include <QMenu>

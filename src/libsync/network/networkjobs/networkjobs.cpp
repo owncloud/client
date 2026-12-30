@@ -19,7 +19,7 @@
 #include <QPainter>
 #include <QPainterPath>
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/networkjobs/networkjobs.h"
 
 

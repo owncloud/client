@@ -15,13 +15,13 @@
 #include "common/asserts.h"
 #include "common/utility.h"
 
-#include "config/appconfig.h"
+#include "libsync/config/appconfig.h"
 #ifdef Q_OS_WIN
 #include "common/utility_win.h"
 #endif
-#include "configfile.h"
-#include "logger.h"
-#include "theme.h"
+#include "libsync/config/configfile.h"
+#include "libsync/logger.h"
+#include "libsync/theme.h"
 
 #include "csync_exclude.h"
 

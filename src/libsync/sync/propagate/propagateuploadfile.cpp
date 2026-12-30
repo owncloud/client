@@ -13,7 +13,7 @@
  */
 
 #include "libsync/sync/propagate/propagateuploadfile.h"
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/checksums.h"
 #include "common/syncjournaldb.h"
 #include "libsync/filesystem.h"

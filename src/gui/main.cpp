@@ -20,8 +20,8 @@
 #include "gui/logbrowser.h"
 #include "gui/networkinformation.h"
 #include "iconresources.h"
-#include "libsync/configfile.h"
-#include "libsync/platform.h"
+#include "libsync/config/configfile.h"
+#include "libsync/platform/platform.h"
 #include "libsync/theme.h"
 #include "resources/loadresources.h"
 

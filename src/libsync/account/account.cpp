@@ -12,12 +12,12 @@
  * for more details.
  */
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "libsync/network/accessmanager.h"
-#include "capabilities.h"
+#include "libsync/account/capabilities.h"
 #include "libsync/network/cookiejar.h"
-#include "creds/abstractcredentials.h"
-#include "creds/credentialmanager.h"
+#include "libsync/account/creds/abstractcredentials.h"
+#include "libsync/account/creds/credentialmanager.h"
 #include "graphapi/spacesmanager.h"
 #include "iconresources.h"
 #include "libsync/network/networkjobs/networkjobs.h"

@@ -16,7 +16,7 @@
 
 #include "folderman.h"
 #include "gui/owncloudguilib.h"
-#include "platform.h"
+#include "libsync/platform/platform.h"
 #include "traymenucontroller.h"
 
 #include <QMainWindow>

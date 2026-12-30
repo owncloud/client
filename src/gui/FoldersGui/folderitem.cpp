@@ -14,7 +14,7 @@
 
 #include "folderitem.h"
 
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "folderitemupdater.h"
 #include "libsync/sync/progressdispatcher.h"
 #include "resources/iconresources.h"

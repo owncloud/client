@@ -14,7 +14,7 @@
 
 #include "drives.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 
 #include <OAICollection_of_drives.h>
 #include <OAIDrive.h>

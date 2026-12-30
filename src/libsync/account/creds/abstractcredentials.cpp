@@ -1,5 +1,5 @@
 /*
- * Copyright (C) by Fabian Müller <fmueller@owncloud.com>
+ * Copyright (C) by Daniel Molkentin <danimo@owncloud.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -12,23 +12,22 @@
  * for more details.
  */
 
-#pragma once
+#include <QLoggingCategory>
 
-#include "platform.h"
-
-#include <csignal>
+#include "libsync/account/account.h"
+#include "common/asserts.h"
+#include "libsync/account/creds/abstractcredentials.h"
 
 namespace OCC {
 
-class UnixPlatform : public Platform
+Q_LOGGING_CATEGORY(lcCredentials, "sync.credentials", QtInfoMsg)
+
+AbstractCredentials::AbstractCredentials(Account *account, QObject *parent)
+    : QObject(parent)
+    , _account(account)
+    , _wasEverFetched(false)
 {
-public:
-    UnixPlatform();
+}
 
-    ~UnixPlatform() override;
-
-private:
-    void setLimitsForCoreDumps();
-};
 
 } // namespace OCC

@@ -14,7 +14,7 @@
 #pragma once
 #include "gui/qmlutils.h"
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "libsync/graphapi/space.h"
 
 #include <QSortFilterProxyModel>

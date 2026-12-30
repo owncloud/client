@@ -17,7 +17,7 @@
 #include "gui/folderman.h"
 #include "gui/networkinformation.h"
 #include "gui/scheduling/etagwatcher.h"
-#include "libsync/configfile.h"
+#include "libsync/config/configfile.h"
 #include "spacesmanager.h"
 
 using namespace std::chrono_literals;

@@ -16,7 +16,7 @@
 
 #include "folder.h"
 
-#include "account.h"
+#include "libsync/account/account.h"
 #include "accountmanager.h"
 #include "accountstate.h"
 #include "application.h"
@@ -25,7 +25,7 @@
 #include "common/syncjournalfilerecord.h"
 #include "common/version.h"
 #include "common/vfs.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "filesystem.h"
 #include "folderman.h"
 #include "folderwatcher.h"

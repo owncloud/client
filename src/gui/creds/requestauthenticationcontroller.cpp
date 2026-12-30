@@ -19,7 +19,7 @@
 
 #include "accountsgui/accountmodalwidget.h"
 
-#include <config/appconfig.h>
+#include <libsync/config/appconfig.h>
 
 namespace OCC {
 

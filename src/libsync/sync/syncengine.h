@@ -15,7 +15,7 @@
 
 #pragma once
 
-#include "libsync/account.h"
+#include "libsync/account/account.h"
 #include "common/checksums.h"
 #include "common/chronoelapsedtimer.h"
 #include "libsync/sync/discoveryphase.h"

@@ -1,8 +1,8 @@
-#include "credentialmanager.h"
+#include "libsync/account/creds/credentialmanager.h"
 
-#include "account.h"
-#include "configfile.h"
-#include "theme.h"
+#include "libsync/account/account.h"
+#include "libsync/config/configfile.h"
+#include "libsync/theme.h"
 
 #include "common/asserts.h"
 #include "common/chronoelapsedtimer.h"

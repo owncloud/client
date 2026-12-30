@@ -18,7 +18,7 @@
 
 #include "accountmanager.h"
 #include "clientproxy.h"
-#include "configfile.h"
+#include "libsync/config/configfile.h"
 #include "folderman.h"
 #include "theme.h"
 
