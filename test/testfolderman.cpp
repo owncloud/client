@@ -9,9 +9,12 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
-#include "common/utility.h"
-#include "folderman.h"
+#include "accountmanager.h"
 #include "accountstate.h"
+#include "common/utility.h"
+#include "connectionvalidator.h"
+#include "folderman.h"
+#include "graphapi/spacesmanager.h"
 
 #include "common/vfs.h"
 #include "guiutility.h"
@@ -308,6 +311,88 @@ private Q_SLOTS:
         // But in our sync root that should just be fine
         QVERIFY(folderman->checkPathValidity(dirPath + QStringLiteral("/OurSpacesSyncRoot/OurSpacesFolder"), FolderMan::NewFolderType::SpacesFolder, ourUuid)
                 .isNull());
+    }
+
+    /*
+     * A folder restored from the config is unavailable until the spaces manager knows its space. If the account connects before the
+     * drives reply arrives, scheduling on connect skips the folder, so it has to be scheduled once its space shows up.
+     */
+    void testFolderIsScheduledWhenItsSpaceArrivesAfterConnect()
+    {
+        auto dir = TestUtils::createTempDir();
+        QVERIFY(dir.isValid());
+        QDir localDir(dir.path());
+        // created while the client was not running, so the folder watcher never reports it
+        QVERIFY(localDir.mkpath(QStringLiteral("Folder1")));
+
+        FolderMan *folderman = TestUtils::folderMan();
+        folderman->setSyncEnabled(true);
+
+        auto *fakeAm = new FakeAM(FileInfo{}, nullptr);
+        auto *acc = new Account(QUuid::createUuid(), QStringLiteral("admin"), QUrl(QStringLiteral("http://localhost/owncloud")));
+        acc->setCredentials(new FakeCredentials(acc, fakeAm, acc));
+        acc->setDavDisplayName(QStringLiteral("fakename") + acc->uuid().toString(QUuid::WithoutBraces));
+        acc->setCapabilities({acc->url(), TestUtils::testCapabilities()});
+
+        const QString spaceId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        // the definition drops the trailing slash of the dav url; Folder::webDavUrl() asserts that the space url matches it
+        FolderDefinition definition(acc->davUrl(), spaceId, QStringLiteral("Personal"));
+        definition.setLocalPath(localDir.canonicalPath());
+        definition.setJournalPath(SyncJournalDb::makeDbName(definition.localPath()));
+        const QJsonObject drive{{QStringLiteral("id"), spaceId}, {QStringLiteral("driveType"), QStringLiteral("personal")},
+            {QStringLiteral("name"), QStringLiteral("Personal")},
+            {QStringLiteral("root"),
+                QJsonObject{{QStringLiteral("id"), spaceId}, {QStringLiteral("eTag"), QStringLiteral("1")},
+                    {QStringLiteral("webDavUrl"), definition.webDavUrl().toString()}}}};
+        const QByteArray drivesReply = QJsonDocument(QJsonObject{{QStringLiteral("value"), QJsonArray{drive}}}).toJson();
+        // hold the drives back until the account is connected, like the delayed reply in the GUI test run
+        auto serveDrives = std::make_shared<bool>(false);
+        fakeAm->setOverride(
+            [serveDrives, drivesReply, fakeAm](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+                if (request.url().path().endsWith(QLatin1String("/graph/v1.0/me/drives"))) {
+                    if (!*serveDrives) {
+                        return new FakeErrorReply(op, request, fakeAm, 503);
+                    }
+                    return new FakePayloadReply(op, request, drivesReply, fakeAm);
+                }
+                return nullptr;
+            });
+
+        TestUtils::TestUtilsPrivate::AccountStateRaii accountState(
+            AccountManager::instance()->addAccount(acc), &TestUtils::TestUtilsPrivate::accountStateDeleter);
+
+        Folder *folder = folderman->addFolder(accountState.get(), definition);
+        QVERIFY(folder);
+        // what addFoldersFromConfigByAccount does while the spaces manager is still empty
+        folder->setAvailable(folder->space() != nullptr);
+        QVERIFY(!folder->isAvailable());
+        folderman->setUpInitialSpaces(accountState.get());
+
+        QSignalSpy syncStarted(folder, &Folder::syncStarted);
+        QSignalSpy syncFinished(folder, &Folder::syncFinished);
+        QTRY_VERIFY(folder->isReady());
+        // FakeCredentials never fetch, so report the connection validator result directly
+        QVERIFY(QMetaObject::invokeMethod(accountState.get(), "slotConnectionValidatorResult", Qt::DirectConnection,
+            Q_ARG(OCC::ConnectionValidator::Status, ConnectionValidator::Connected), Q_ARG(QStringList, {})));
+        QVERIFY(accountState->isConnected());
+        QVERIFY(!folder->canSync());
+        QCOMPARE(syncStarted.count(), 0);
+
+        *serveDrives = true;
+        // SpacesManager::refresh() is private; its refresh timer is what fetches the drives again
+        auto *refreshTimer = acc->spacesManager()->findChild<QTimer *>();
+        QVERIFY(refreshTimer);
+        refreshTimer->start(0);
+        QTRY_VERIFY(folder->isAvailable());
+        refreshTimer->stop();
+
+        QTRY_VERIFY(!syncFinished.isEmpty());
+        QVERIFY(fakeAm->currentRemoteState().find(QStringLiteral("Folder1")));
+
+        // removing the account only schedules the folder for deletion; its folder watcher has to be gone before the temp dir is deleted
+        const QPointer<Folder> folderGuard(folder);
+        accountState.reset();
+        QTRY_VERIFY(folderGuard.isNull());
     }
 };
 
