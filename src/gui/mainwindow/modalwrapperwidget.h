@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include "gui/owncloudguilib.h"
 #include <QWidget>
 
 namespace OCC {
@@ -32,7 +33,7 @@ namespace OCC {
  *
  * You *must* use a wrapper widget if you want to use MainWindow::showModalWidget
  */
-class ModalWrapperWidget : public QWidget
+class OWNCLOUDGUI_EXPORT ModalWrapperWidget : public QWidget
 {
     Q_OBJECT
 public:

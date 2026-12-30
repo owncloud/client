@@ -221,8 +221,8 @@ void AccountFoldersController::updateActions()
         _enableVfs->setText(_currentFolder && _currentFolder->virtualFilesEnabled() ? tr("Deactivate virtual files") : tr("Activate virtual files"));
         // we can't block existence of the action when the folder path doesn't support vfs, so disable it here just in case
         // todo: DC-219 hopefully this check can go away
-        QString pathError = Vfs::pathSupportDetail(_currentFolder->path(), Vfs::WindowsCfApi);
-        _enableVfs->setEnabled(pathError.isEmpty() && _currentFolder->canSync());
+        _enableVfs->setEnabled(
+            _currentFolder && Vfs::pathSupportDetail(_currentFolder->path(), Vfs::WindowsCfApi).isEmpty() && _currentFolder->canSync());
     }
 
     if (_chooseSync)
