@@ -150,7 +150,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/main.cpp" line="126"/>
         <source>Start with the main window visible, or if it is already running, bring it to the front. By default, the client launches in the background.</source>
-        <translation>เริ่มต้นโดยแสดงหน้าต่างหลัก หรือหากทำงานอยู่แล้วให้นำหน้าต่างขึ้นมาด้านหน้า โดยค่าเริ่มต้นโปรแกรมไคลเอนต์จะเปิดทำงานในพื้นหลัง</translation>
+        <translation>เริ่มต้นโดยแสดงหน้าต่างหลัก หรือหากทำงานอยู่แล้วให้นำหน้าต่างขึ้นมาด้านหน้า โดยค่าเริ่มต้นโปรแกรมไคลเอ็นต์จะเปิดทำงานในพื้นหลัง</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="128"/>
@@ -185,7 +185,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/main.cpp" line="136"/>
         <source>Forward all arguments to the cmd client. This argument must be the first.</source>
-        <translation>ส่งต่ออาร์กิวเมนต์ทั้งหมดไปยังไคลเอนต์บรรทัดคำสั่ง (cmd) โดยต้องระบุอาร์กิวเมนต์นี้เป็นลำดับแรก</translation>
+        <translation>ส่งต่ออาร์กิวเมนต์ทั้งหมดไปยังไคลเอ็นต์บรรทัดคำสั่ง (cmd) โดยต้องระบุอาร์กิวเมนต์นี้เป็นลำดับแรก</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="139"/>
@@ -789,7 +789,7 @@ This action will abort any currently running synchronization.</source>
     <message>
         <location filename="../src/gui/accountsettings.cpp" line="735"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;คุณแน่ใจหรือไม่ว่าต้องการนำการเชื่อมต่อกับบัญชี &lt;i&gt;%1&lt;/i&gt; ออก?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; การดำเนินการนี้จะ&lt;b&gt;ไม่&lt;/b&gt;ลบไฟล์ใดๆ&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;คุณแน่ใจหรือไม่ว่าต้องการนำการเชื่อมต่อกับบัญชี &lt;i&gt;%1&lt;/i&gt; ออก?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; การดำเนินการนี้จะ&lt;b&gt;ไม่&lt;/b&gt;ลบไฟล์ใด ๆ&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsettings.cpp" line="739"/>
@@ -814,7 +814,7 @@ This action will abort any currently running synchronization.</source>
     <message>
         <location filename="../src/gui/accountsettings.cpp" line="339"/>
         <source>&lt;p&gt;Do you really want to stop syncing the folder &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;คุณแน่ใจหรือไม่ว่าต้องการหยุดประสานข้อมูลโฟลเดอร์ &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; การดำเนินการนี้จะ&lt;b&gt;ไม่&lt;/b&gt;ลบไฟล์ใดๆ&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;คุณแน่ใจหรือไม่ว่าต้องการหยุดประสานข้อมูลโฟลเดอร์ &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; การดำเนินการนี้จะ&lt;b&gt;ไม่&lt;/b&gt;ลบไฟล์ใด ๆ&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsettings.cpp" line="541"/>
@@ -926,7 +926,7 @@ This action will abort any currently running synchronization.</source>
     <message>
         <location filename="../src/gui/activitywidget.cpp" line="295"/>
         <source>New notifications for %1, %2 and other accounts.</source>
-        <translation>มีการแจ้งเตือนใหม่สำหรับ %1, %2 และบัญชีอื่นๆ</translation>
+        <translation>มีการแจ้งเตือนใหม่สำหรับ %1, %2 และบัญชีอื่น ๆ</translation>
     </message>
     <message>
         <location filename="../src/gui/activitywidget.cpp" line="298"/>
@@ -979,7 +979,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="240"/>
         <source>Please update to the latest server and restart the client.</source>
-        <translation>โปรดอัปเดตเซิร์ฟเวอร์เป็นเวอร์ชันล่าสุดแล้วรีสตาร์ตโปรแกรมไคลเอนต์</translation>
+        <translation>โปรดอัปเดตเซิร์ฟเวอร์เป็นเวอร์ชันล่าสุดแล้วรีสตาร์ตโปรแกรมไคลเอ็นต์</translation>
     </message>
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="145"/>
@@ -999,7 +999,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="240"/>
         <source>The configured server for this client is too old.</source>
-        <translation>เซิร์ฟเวอร์ที่กำหนดค่าไว้สำหรับโปรแกรมไคลเอนต์นี้เป็นเวอร์ชันเก่าเกินไป</translation>
+        <translation>เซิร์ฟเวอร์ที่กำหนดค่าไว้สำหรับโปรแกรมไคลเอ็นต์นี้เป็นเวอร์ชันเก่าเกินไป</translation>
     </message>
 </context>
 <context>
@@ -1029,7 +1029,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/libsync/discoveryphase.cpp" line="212"/>
         <source>Directory not accessible on client, permission denied</source>
-        <translation>ไม่สามารถเข้าถึงไดเรกทอรีบนเครื่องไคลเอนต์ได้ เนื่องจากสิทธิ์การเข้าถึงถูกปฏิเสธ</translation>
+        <translation>ไม่สามารถเข้าถึงไดเรกทอรีบนเครื่องไคลเอ็นต์ได้ เนื่องจากสิทธิ์การเข้าถึงถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../src/libsync/discoveryphase.cpp" line="216"/>
@@ -1190,7 +1190,7 @@ This means that the synchronization client might not upload local changes immedi
 %1</source>
         <translation>ไม่สามารถติดตามการเปลี่ยนแปลงในโฟลเดอร์ที่ประสานข้อมูลได้อย่างแม่นยำ
 
-หมายความว่าโปรแกรมไคลเอนต์อาจไม่อัปโหลดการเปลี่ยนแปลงในเครื่องทันที แต่จะใช้วิธีสแกนหาการเปลี่ยนแปลงในเครื่องและอัปโหลดเป็นระยะแทน (ทุก 2 ชั่วโมงตามค่าเริ่มต้น)
+หมายความว่าโปรแกรมไคลเอ็นต์อาจไม่อัปโหลดการเปลี่ยนแปลงในเครื่องทันที แต่จะใช้วิธีสแกนหาการเปลี่ยนแปลงในเครื่องและอัปโหลดเป็นระยะแทน (ทุก 2 ชั่วโมงตามค่าเริ่มต้น)
 
 %1</translation>
     </message>
@@ -1669,7 +1669,7 @@ You are going to lose access to your sync folder if you do not do so!</source>
 Items where deletion is allowed will be deleted if they prevent a directory from being removed. This is useful for meta data.</source>
         <translation>ไฟล์หรือโฟลเดอร์ที่มีชื่อตรงกับรูปแบบเงื่อนไขจะไม่ถูกประสานข้อมูล การเปลี่ยนแปลงจะมีผลในการประสานข้อมูลโฟลเดอร์รอบถัดไป
 
-รายการที่อนุญาตให้ลบได้จะถูกลบออกหากไฟล์เหล่านั้นขวางกั้นการลบไดเรกทอรี ซึ่งเหมาะสำหรับไฟล์ข้อมูลเมตา (Metadata)</translation>
+รายการที่อนุญาตให้ลบได้จะถูกลบออกหากไฟล์เหล่านั้นขวางกั้นการลบไดเรกทอรี ซึ่งเหมาะสำหรับไฟล์ข้อมูลเมตา (ข้อมูลเมตา)</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="110"/>
@@ -1761,8 +1761,8 @@ Items where deletion is allowed will be deleted if they prevent a directory from
         <location filename="../src/gui/logbrowser.ui" line="71"/>
         <source>The client can write debug logs to a temporary folder. These logs are very helpful for diagnosing problems.
 Since log files can get large, the client will start a new one for each sync run and compress older ones.</source>
-        <translation>โปรแกรมไคลเอนต์สามารถเขียนบันทึกการแก้ไขข้อบกพร่อง (Debug Log) ลงในโฟลเดอร์ชั่วคราวได้ ซึ่งบันทึกเหล่านี้มีประโยชน์อย่างยิ่งสำหรับการวิเคราะห์ปัญหา
-เนื่องจากไฟล์บันทึกอาจมีขนาดใหญ่ โปรแกรมไคลเอนต์จึงจะสร้างไฟล์ใหม่ในการประสานข้อมูลแต่ละรอบและบีบอัดไฟล์เก่าให้อัตโนมัติ</translation>
+        <translation>โปรแกรมไคลเอ็นต์สามารถเขียนบันทึกการแก้ไขข้อบกพร่อง (Debug Log) ลงในโฟลเดอร์ชั่วคราวได้ ซึ่งบันทึกเหล่านี้มีประโยชน์อย่างยิ่งสำหรับการวิเคราะห์ปัญหา
+เนื่องจากไฟล์บันทึกอาจมีขนาดใหญ่ โปรแกรมไคลเอ็นต์จึงจะสร้างไฟล์ใหม่ในการประสานข้อมูลแต่ละรอบและบีบอัดไฟล์เก่าให้อัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="116"/>
@@ -1793,7 +1793,7 @@ Since log files can get large, the client will start a new one for each sync run
         <location filename="../src/gui/logbrowser.ui" line="167"/>
         <source>These settings persist across client restarts.
 Note that using any logging command line options will override the settings.</source>
-        <translation>การตั้งค่าเหล่านี้จะคงอยู่แม้รีสตาร์ตโปรแกรมไคลเอนต์ใหม่
+        <translation>การตั้งค่าเหล่านี้จะคงอยู่แม้รีสตาร์ตโปรแกรมไคลเอ็นต์ใหม่
 โปรดทราบว่าการใช้ตัวเลือกการบันทึกผ่านบรรทัดคำสั่ง (Command Line) จะเขียนทับการตั้งค่าเหล่านี้</translation>
     </message>
     <message>
@@ -2034,7 +2034,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/creds/oauth.cpp" line="357"/>
         <source>Could not parse the JSON returned from the server: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</source>
-        <translation>ไม่สามารถแยกวิเคราะห์ JSON ที่ส่งมาจากเซิร์ฟเวอร์: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
+        <translation>ไม่สามารถแยกวิเคราะห์ JSON ที่ส่งมาจากเซิร์ฟเวอร์ได้: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
         <location filename="../src/libsync/creds/oauth.cpp" line="360"/>
@@ -2062,7 +2062,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/creds/oauth.cpp" line="391"/>
         <source>&lt;h1&gt;Wrong user&lt;/h1&gt;&lt;p&gt;You logged-in with user &lt;em&gt;%1&lt;/em&gt;, but must login with user &lt;em&gt;%2&lt;/em&gt;.&lt;br&gt;Please return to the %3 client and restart the authentication.&lt;/p&gt;</source>
-        <translation>&lt;h1&gt;บัญชีผู้ใช้ไม่ถูกต้อง&lt;/h1&gt;&lt;p&gt;คุณเข้าสู่ระบบด้วยผู้ใช้ &lt;em&gt;%1&lt;/em&gt; แต่จำเป็นต้องเข้าสู่ระบบด้วยผู้ใช้ &lt;em&gt;%2&lt;/em&gt;&lt;br&gt;โปรดกลับไปยังโปรแกรมไคลเอนต์ %3 แล้วเริ่มต้นการยืนยันตัวตนใหม่อีกครั้ง&lt;/p&gt;</translation>
+        <translation>&lt;h1&gt;บัญชีผู้ใช้ไม่ถูกต้อง&lt;/h1&gt;&lt;p&gt;คุณเข้าสู่ระบบด้วยผู้ใช้ &lt;em&gt;%1&lt;/em&gt; แต่จำเป็นต้องเข้าสู่ระบบด้วยผู้ใช้ &lt;em&gt;%2&lt;/em&gt;&lt;br&gt;โปรดกลับไปยังโปรแกรมไคลเอ็นต์ %3 แล้วเริ่มต้นการยืนยันตัวตนใหม่อีกครั้ง&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/libsync/creds/oauth.cpp" line="395"/>
@@ -2275,7 +2275,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/owncloudpropagator.cpp" line="1130"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/owncloudpropagator.cpp" line="1133"/>
@@ -2334,7 +2334,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="1025"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatedownload.cpp" line="547"/>
@@ -2369,12 +2369,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="178"/>
         <source>Can not create local folder %1 because of a local file name clash with %2</source>
-        <translation>ไม่สามารถสร้างโฟลเดอร์ %1 ในเครื่อง เนื่องจากชื่อไฟล์ในเครื่องขัดแย้งกับ %2</translation>
+        <translation>ไม่สามารถสร้างโฟลเดอร์ %1 ในเครื่องได้ เนื่องจากชื่อไฟล์ในเครื่องขัดแย้งกับ %2</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="196"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="199"/>
@@ -2416,7 +2416,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="235"/>
         <source>File %1 can not be renamed to %2 because of a local file name clash</source>
-        <translation>ไม่สามารถเปลี่ยนชื่อไฟล์ %1 เป็น %2 เพราะไฟล์ชื่อนี้มีอยู่แล้ว</translation>
+        <translation>ไม่สามารถเปลี่ยนชื่อไฟล์ %1 เป็น %2 ได้ เพราะไฟล์ชื่อนี้มีอยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="242"/>
@@ -2426,7 +2426,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="269"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagatorjobs.cpp" line="272"/>
@@ -2462,7 +2462,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagateremotemkdir.cpp" line="143"/>
         <source>Error writing metadata to the database: %1</source>
-        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูล metadata ไปยังฐานข้อมูล: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูลเมตา ไปยังฐานข้อมูล: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateremotemkdir.cpp" line="185"/>
@@ -2475,7 +2475,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="120"/>
         <source>Could not rename %1 to %2, error: %3</source>
-        <translation>ไม่สามารถเปลี่ยนชื่อ %1 เป็น %2, ข้อผิดพลาด: %3</translation>
+        <translation>ไม่สามารถเปลี่ยนชื่อ %1 เป็น %2 ได้, ข้อผิดพลาด: %3</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="167"/>
@@ -2485,7 +2485,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="205"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="208"/>
@@ -2495,7 +2495,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="220"/>
         <source>Error writing metadata to the database</source>
-        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูล metadata ลงในฐานข้อมูล</translation>
+        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูลเมตา ลงในฐานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateremotemove.cpp" line="213"/>
@@ -2547,7 +2547,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/propagateupload.cpp" line="596"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/propagateupload.cpp" line="136"/>
@@ -3032,7 +3032,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/shareusergroupwidget.cpp" line="208"/>
         <source>The item is not shared with any users or groups</source>
-        <translation>รายการนี้ไม่ได้แชร์กับผู้ใช้หรือกลุ่มใดๆ</translation>
+        <translation>รายการนี้ไม่ได้แชร์กับผู้ใช้หรือกลุ่มใด ๆ</translation>
     </message>
     <message>
         <location filename="../src/gui/shareusergroupwidget.cpp" line="239"/>
@@ -3461,7 +3461,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="373"/>
         <source>&lt;p&gt;A new version of the %1 Client is available.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; is available for download. The installed version is %3.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;มีไคลเอนต์ %1 เวอร์ชันใหม่พร้อมใช้งานแล้ว&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; พร้อมให้ดาวน์โหลด โดยเวอร์ชันที่ติดตั้งอยู่ในปัจจุบันคือ %3&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;มีไคลเอ็นต์ %1 เวอร์ชันใหม่พร้อมใช้งานแล้ว&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; พร้อมให้ดาวน์โหลด โดยเวอร์ชันที่ติดตั้งอยู่ในปัจจุบันคือ %3&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="419"/>
@@ -3476,7 +3476,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="406"/>
         <source>&lt;p&gt;A new version of the %1 Client is available but the updating process failed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; has been downloaded. The installed version is %3.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;มีไคลเอนต์ %1 เวอร์ชันใหม่พร้อมใช้งาน แต่กระบวนการอัปเดตล้มเหลว&lt;/p&gt;&lt;p&gt;ดาวน์โหลด &lt;b&gt;%2&lt;/b&gt; เรียบร้อยแล้ว โดยเวอร์ชันที่ติดตั้งอยู่ในปัจจุบันคือ %3&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;มีไคลเอ็นต์ %1 เวอร์ชันใหม่พร้อมใช้งาน แต่กระบวนการอัปเดตล้มเหลว&lt;/p&gt;&lt;p&gt;ดาวน์โหลด &lt;b&gt;%2&lt;/b&gt; เรียบร้อยแล้ว โดยเวอร์ชันที่ติดตั้งอยู่ในปัจจุบันคือ %3&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="420"/>
@@ -3746,7 +3746,7 @@ Are you sure you want to proceed?</source>
     <message>
         <location filename="../src/gui/owncloudgui.cpp" line="227"/>
         <source>The server on account %1 runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
-        <translation>เซิร์ฟเวอร์ของบัญชี %1 กำลังทำงานด้วยเวอร์ชัน %2 ซึ่งไม่รองรับ การใช้งานโปรแกรมไคลเอนต์นี้ร่วมกับเซิร์ฟเวอร์เวอร์ชันที่ไม่รองรับยังไม่ได้ผ่านการทดสอบและอาจเกิดอันตรายต่อข้อมูลได้ โปรดดำเนินการต่อโดยยอมรับความเสี่ยงด้วยตนเอง</translation>
+        <translation>เซิร์ฟเวอร์ของบัญชี %1 กำลังทำงานด้วยเวอร์ชัน %2 ซึ่งไม่รองรับ การใช้งานโปรแกรมไคลเอ็นต์นี้ร่วมกับเซิร์ฟเวอร์เวอร์ชันที่ไม่รองรับยังไม่ได้ผ่านการทดสอบและอาจเกิดอันตรายต่อข้อมูลได้ โปรดดำเนินการต่อโดยยอมรับความเสี่ยงด้วยตนเอง</translation>
     </message>
     <message>
         <location filename="../src/gui/owncloudgui.cpp" line="285"/>
@@ -3853,7 +3853,7 @@ Are you sure you want to proceed?</source>
     <message>
         <location filename="../src/gui/owncloudgui.cpp" line="747"/>
         <source>No items synced recently</source>
-        <translation>ไม่มีรายการที่ถูกประสานข้อมูลเมื่อเร็วๆ นี้</translation>
+        <translation>ไม่มีรายการที่ถูกประสานข้อมูลเมื่อเร็ว ๆ นี้</translation>
     </message>
     <message>
         <location filename="../src/gui/owncloudgui.cpp" line="764"/>
@@ -4292,7 +4292,7 @@ Are you sure you want to proceed?</source>
     <message>
         <location filename="../src/libsync/progressdispatcher.cpp" line="53"/>
         <source>Updated local metadata</source>
-        <translation>อัปเดต metadata ในเครื่องแล้ว</translation>
+        <translation>อัปเดต ข้อมูลเมตา ในเครื่องแล้ว</translation>
     </message>
     <message>
         <location filename="../src/libsync/progressdispatcher.cpp" line="55"/>
@@ -4333,7 +4333,7 @@ Are you sure you want to proceed?</source>
     <message>
         <location filename="../src/libsync/progressdispatcher.cpp" line="80"/>
         <source>updating local metadata</source>
-        <translation>กำลังอัปเดต metadata ในเครื่อง</translation>
+        <translation>กำลังอัปเดต ข้อมูลเมตา ในเครื่อง</translation>
     </message>
 </context>
 <context>
@@ -4374,7 +4374,7 @@ Are you sure you want to proceed?</source>
     <message>
         <location filename="../src/gui/main.cpp" line="184"/>
         <source>Some settings were configured in newer versions of this client and use features that are not available in this version</source>
-        <translation>การตั้งค่าบางรายการถูกกำหนดไว้ในโปรแกรมไคลเอนต์เวอร์ชันที่ใหม่กว่า และใช้ฟีเจอร์ที่ไม่มีในเวอร์ชันนี้</translation>
+        <translation>การตั้งค่าบางรายการถูกกำหนดไว้ในโปรแกรมไคลเอ็นต์เวอร์ชันที่ใหม่กว่า และใช้ฟีเจอร์ที่ไม่มีในเวอร์ชันนี้</translation>
     </message>
 </context>
 </TS>
