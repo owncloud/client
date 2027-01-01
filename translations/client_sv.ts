@@ -321,7 +321,7 @@ Skrivbordsverktyg för filsynkronisering.</translation>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardtargetpage.ui" line="20"/>
         <source>Select a remote destination folder</source>
-        <translation>Välj en fjärr målmapp</translation>
+        <translation>Välj en målmapp på fjärrservern</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardtargetpage.ui" line="49"/>
@@ -654,7 +654,7 @@ Skapa ett konto genom att välja ”Lägg till konto...” i menyn på knappen M
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="180"/>
         <source>Confirm Account Removal</source>
-        <translation>Bekräfta radering an kontot</translation>
+        <translation>Bekräfta borttagning av konto</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="181"/>
@@ -714,7 +714,7 @@ Skapa ett konto genom att välja ”Lägg till konto...” i menyn på knappen M
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="279"/>
         <source>Captive portal prevents connections to the server.</source>
-        <translation>Fångstportal hindrar anslutningar till servern.</translation>
+        <translation>En inloggningsportal hindrar anslutningar till servern.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="281"/>
@@ -919,7 +919,7 @@ Uppdateringen utförs i bakgrunden och skriver över den aktuella AppImage-filen
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="68"/>
         <source>No ownCloud account configured</source>
-        <translation>Inget ownCloud konto konfigurerat</translation>
+        <translation>Inget ownCloud-konto konfigurerat</translation>
     </message>
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="165"/>
@@ -939,7 +939,7 @@ Uppdateringen utförs i bakgrunden och skriver över den aktuella AppImage-filen
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="255"/>
         <source>The provided credentials are not correct</source>
-        <translation>De angivna uppgifterna stämmer ej</translation>
+        <translation>De angivna uppgifterna stämmer inte</translation>
     </message>
 </context>
 <context>
@@ -1123,7 +1123,7 @@ Uppdateringen utförs i bakgrunden och skriver över den aktuella AppImage-filen
     <message>
         <location filename="../src/gui/folder.cpp" line="432"/>
         <source>Sync Activity</source>
-        <translation>Synk aktivitet</translation>
+        <translation>Synkroniseringsaktivitet</translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="644"/>
@@ -1212,7 +1212,7 @@ Det innebär att synkroniseringsklienten kanske inte laddar upp lokala ändringa
     <message>
         <location filename="../src/gui/folderman.cpp" line="974"/>
         <source> (backup %1)</source>
-        <translation>(säkerhetkopia %1)</translation>
+        <translation> (säkerhetskopia %1)</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1020"/>
@@ -1314,7 +1314,7 @@ Det innebär att synkroniseringsklienten kanske inte laddar upp lokala ändringa
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="152"/>
         <source>Add Folder Sync Connection</source>
-        <translation>Lägg till mapp att synka.</translation>
+        <translation>Lägg till anslutning för mappsynkronisering</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="155"/>
@@ -1366,7 +1366,7 @@ Det innebär att synkroniseringsklienten kanske inte laddar upp lokala ändringa
     <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="14"/>
         <source>Ignored Files Editor</source>
-        <translation>Ändra ignorerade filer</translation>
+        <translation>Redigerare för ignorerade filer</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="20"/>
@@ -1415,12 +1415,12 @@ Objekt där radering är tillåten raderas om de förhindrar att en katalog tas 
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="133"/>
         <source>Add Ignore Pattern</source>
-        <translation>Lägg till synk-filter</translation>
+        <translation>Lägg till ignoreringsmönster</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="134"/>
         <source>Add a new ignore pattern:</source>
-        <translation>Lägg till ett nytt synk-filter:</translation>
+        <translation>Lägg till ett nytt ignoreringsmönster:</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="41"/>
@@ -1715,7 +1715,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
         <location filename="../src/gui/networksettings.cpp" line="53"/>
         <location filename="../src/gui/networksettings.cpp" line="54"/>
         <source>Password for proxy server</source>
-        <translation>Lösenord för proxyanvändare</translation>
+        <translation>Lösenord för proxyservern</translation>
     </message>
     <message>
         <location filename="../src/gui/networksettings.cpp" line="56"/>
@@ -1825,7 +1825,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="272"/>
         <source>Could not parse the JSON returned from the server: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</source>
-        <translation>Kunde inte para JSON som returnerades från servern: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
+        <translation>Det gick inte att tolka JSON-svaret från servern: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="274"/>
@@ -1848,7 +1848,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
         <location filename="../src/gui/creds/oauth.cpp" line="281"/>
         <location filename="../src/gui/creds/oauth.cpp" line="304"/>
         <source>Login Error</source>
-        <translation>Login fel</translation>
+        <translation>Inloggningsfel</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="310"/>
@@ -2012,12 +2012,12 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="178"/>
         <source>Symbolic links are not supported in syncing.</source>
-        <translation>Symboliska länkar stöds ej i synkningen.</translation>
+        <translation>Symboliska länkar stöds inte vid synkronisering.</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="187"/>
         <source>File is listed on the ignore list.</source>
-        <translation>Filen är listad i ignorerings listan.</translation>
+        <translation>Filen finns i ignoreringslistan.</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="192"/>
@@ -2037,7 +2037,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="210"/>
         <source>The file name is a reserved name on this file system.</source>
-        <translation>Filnamnet är ett reserverat namn i detta filsystemet.</translation>
+        <translation>Filnamnet är ett reserverat namn i det här filsystemet.</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="219"/>
@@ -2062,7 +2062,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="232"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
-        <translation>Konflikt: Serverversion nedladdad, lokal kopia omdöpt och ej uppladdad.</translation>
+        <translation>Konflikt: Serverversionen hämtades, den lokala kopian bytte namn och laddades inte upp.</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="236"/>
@@ -2187,7 +2187,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/gui/models/protocolitemmodel.cpp" line="134"/>
         <source>Action</source>
-        <translation>Ågärd</translation>
+        <translation>Åtgärd</translation>
     </message>
     <message>
         <location filename="../src/gui/models/protocolitemmodel.cpp" line="136"/>
@@ -2604,7 +2604,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="799"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
-        <translation>Diskutrymmet är lågt: Nedladdningar som reduceringar det fria utrymmet under %1 skippades.</translation>
+        <translation>Ont om diskutrymme. Hämtningar som skulle minska det lediga utrymmet till under %1 hoppades över.</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="806"/>
@@ -3239,7 +3239,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="195"/>
         <source>File Removed</source>
-        <translation>Filen Raderad</translation>
+        <translation>Filen har tagits bort</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="370"/>

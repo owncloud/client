@@ -43,7 +43,7 @@
     <message>
         <location filename="../src/common/checksums.cpp" line="127"/>
         <source>The checksum header contained an unknown checksum type &apos;%1&apos;</source>
-        <translation>จากการตรวจสอบส่วนหัวมีประเภทที่ไม่รู้จัก &apos;%1&apos;</translation>
+        <translation>ส่วนหัว checksum มีประเภท checksum ที่ไม่รู้จัก &apos;%1&apos;</translation>
     </message>
 </context>
 <context>
@@ -52,8 +52,8 @@
         <location filename="../src/gui/main.cpp" line="98"/>
         <source>%1 version %2<byte value="xd"/>
 File synchronization desktop utility.</source>
-        <translation>%1 รุ่น %2&lt;byte value=&quot;xd&quot;/&gt;
-ประสานข้อมูลไฟล์เดสก์ท็อปยูทิลิตี้</translation>
+        <translation>%1 เวอร์ชัน %2&lt;byte value=&quot;xd&quot;/&gt;
+ยูทิลิตีเดสก์ท็อปสำหรับประสานข้อมูลไฟล์</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="106"/>
@@ -74,7 +74,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/main.cpp" line="129"/>
         <source>Write log to file (use - to write to stdout).</source>
-        <translation>เขียนบันทึกลงในไฟล์ (ใช้เพื่อเขียนไปยัง stdout)</translation>
+        <translation>เขียนบันทึกลงในไฟล์ (ใช้ - เพื่อเขียนไปยัง stdout)</translation>
     </message>
     <message>
         <location filename="../src/gui/main.cpp" line="131"/>
@@ -137,7 +137,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="57"/>
         <source>space</source>
-        <translation type="unfinished"/>
+        <translation>สเปซ</translation>
     </message>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="63"/>
@@ -147,17 +147,17 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="65"/>
         <source>spaces</source>
-        <translation type="unfinished"/>
+        <translation>สเปซ</translation>
     </message>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="71"/>
         <source>Folder</source>
-        <translation>สร้างโฟลเดอร์ใหม่</translation>
+        <translation>โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/commonstrings.cpp" line="73"/>
         <source>Space</source>
-        <translation type="unfinished"/>
+        <translation>สเปซ</translation>
     </message>
 </context>
 <context>
@@ -181,7 +181,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/libsync/filesystem.cpp" line="192"/>
         <source>Could not remove folder</source>
-        <translation>ไม่สามารถลบโฟลเดอร์</translation>
+        <translation>ไม่สามารถลบโฟลเดอร์ได้</translation>
     </message>
 </context>
 <context>
@@ -196,33 +196,33 @@ File synchronization desktop utility.</source>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="128"/>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="144"/>
         <source>Unavailable: the space is no longer available on the server</source>
-        <translation type="unfinished"/>
+        <translation>ไม่พร้อมใช้งาน: สเปซนี้ไม่มีอยู่บนเซิร์ฟเวอร์แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="132"/>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="150"/>
         <source>Sync paused</source>
-        <translation type="unfinished"/>
+        <translation>หยุดการซิงค์ชั่วคราว</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="142"/>
         <source>Synced</source>
-        <translation type="unfinished"/>
+        <translation>ซิงค์แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="148"/>
         <source>Sync failed</source>
-        <translation>การผสานข้อมูลล้มเหลว</translation>
+        <translation>การประสานข้อมูลล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="154"/>
         <source>Sync pending</source>
-        <translation type="unfinished"/>
+        <translation>รอการซิงค์</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="159"/>
         <source>Syncing %1 of %2 (%3 %</source>
-        <translation type="unfinished"/>
+        <translation>กำลังซิงค์ %1 จาก %2 (%3 %</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="163"/>
@@ -238,7 +238,7 @@ File synchronization desktop utility.</source>
         <location filename="../src/gui/FoldersGui/folderitem.cpp" line="213"/>
         <source>%1, sync status: %2</source>
         <extracomment>Accessible text, read out by a screen reader.</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1, สถานะการซิงค์: %2</translation>
         <extra-The>first argument is the displayed name of the folder.</extra-The>
     </message>
 </context>
@@ -257,7 +257,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/foldermanagement/foldermanagementutils.cpp" line="120"/>
         <source>%1 is not a folder.</source>
-        <translation type="unfinished"/>
+        <translation>%1 ไม่ใช่โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/foldermanagement/foldermanagementutils.cpp" line="122"/>
@@ -280,7 +280,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="48"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; %1</source>
-        <translation>&lt;b&gt;คําเตือน:&lt;/b&gt; %1</translation>
+        <translation>&lt;b&gt;คำเตือน:&lt;/b&gt; %1</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="54"/>
@@ -308,7 +308,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardsourcepage.ui" line="32"/>
         <source>Browse…</source>
-        <translation type="unfinished"/>
+        <translation>เรียกดู…</translation>
     </message>
 </context>
 <context>
@@ -336,7 +336,7 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardtargetpage.ui" line="39"/>
         <source>Folders</source>
-        <translation>สร้างโฟลเดอร์ใหม่</translation>
+        <translation>โฟลเดอร์</translation>
     </message>
 </context>
 <context>
@@ -349,17 +349,17 @@ File synchronization desktop utility.</source>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="177"/>
         <source>No E-Tag received from server, check Proxy/Gateway</source>
-        <translation>ไม่มี E-Tag ที่ได้รับจากเซิร์ฟเวอร์ กรุณาตรวจสอบ พร็อกซี่หรือเกตเวย์</translation>
+        <translation>ไม่ได้รับ E-Tag จากเซิร์ฟเวอร์ โปรดตรวจสอบพร็อกซีหรือเกตเวย์</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="184"/>
         <source>We received a different E-Tag for resuming. Retrying next time.</source>
-        <translation>เราได้รับ E-Tag ที่แตกต่างกันสำหรับการทำงาน กรุณาลองอีกครั้งในเวลาถัดไป</translation>
+        <translation>ได้รับ E-Tag ที่แตกต่างกันสำหรับการดำเนินการต่อ จะลองใหม่ในครั้งถัดไป</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="195"/>
         <source>We received an unexpected download Content-Length.</source>
-        <translation>เราได้รับการดาวน์โหลดความยาวของเนื้อหาโดยไม่คาดคิด</translation>
+        <translation>ได้รับค่า Content-Length ของการดาวน์โหลดที่ไม่คาดคิด</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="223"/>
@@ -399,18 +399,18 @@ File synchronization desktop utility.</source>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="113"/>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="210"/>
         <source>Sync now</source>
-        <translation type="unfinished"/>
+        <translation>ซิงค์ตอนนี้</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="123"/>
         <source>Manage subfolder sync</source>
-        <translation type="unfinished"/>
+        <translation>จัดการการซิงค์โฟลเดอร์ย่อย</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="148"/>
         <source>Remove %1 sync</source>
         <extracomment>This shows as 'Remove folder sync' or 'Remove Space sync'</extracomment>
-        <translation type="unfinished"/>
+        <translation>นำการซิงค์ %1 ออก</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="170"/>
@@ -443,7 +443,7 @@ This action will abort any currently running synchronization.</source>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="212"/>
         <source>Resume sync</source>
-        <translation>ประสานข้อมูลอีกครั้ง</translation>
+        <translation>ทำการประสานข้อมูลต่อ</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="212"/>
@@ -453,12 +453,12 @@ This action will abort any currently running synchronization.</source>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="221"/>
         <source>Deactivate virtual files</source>
-        <translation type="unfinished"/>
+        <translation>ปิดใช้งานไฟล์เสมือน</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="221"/>
         <source>Activate virtual files</source>
-        <translation type="unfinished"/>
+        <translation>เปิดใช้งานไฟล์เสมือน</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="257"/>
@@ -493,7 +493,7 @@ This action will abort any currently running synchronization.</source>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="309"/>
         <source>&lt;p&gt;Do you really want to stop syncing the folder &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;คุณต้องการหยุดการประสานข้อมูลโฟลเดอร์&lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; นี้จะ &lt;b&gt;ไม่&lt;/b&gt; ลบไฟล์ใดๆ&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;คุณต้องการหยุดการประสานข้อมูลโฟลเดอร์ &lt;i&gt;%1&lt;/i&gt; หรือไม่?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; การดำเนินการนี้จะ &lt;b&gt;ไม่&lt;/b&gt; ลบไฟล์ใด ๆ&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfolderscontroller.cpp" line="313"/>
@@ -518,33 +518,33 @@ This action will abort any currently running synchronization.</source>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="57"/>
         <source>%1 sync</source>
         <extracomment>This shows as 'Folder sync' or 'Space sync'</extracomment>
-        <translation type="unfinished"/>
+        <translation>การซิงค์ %1</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="66"/>
         <source>Manage your synced %1.</source>
-        <translation type="unfinished"/>
+        <translation>จัดการ %1 ที่ซิงค์ของคุณ</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="72"/>
         <source>Add new %1 sync…</source>
         <extracomment>This shows as 'Add new folder sync…' or 'Add new Space sync…'</extracomment>
-        <translation type="unfinished"/>
+        <translation>เพิ่มการซิงค์ %1 ใหม่…</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="83"/>
         <source>%1 list view</source>
-        <translation type="unfinished"/>
+        <translation>มุมมองรายการ %1</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="84"/>
         <source>Navigate the %1 list using the up and down arrows</source>
-        <translation type="unfinished"/>
+        <translation>เลื่อนดูรายการ %1 โดยใช้ลูกศรขึ้นและลง</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/accountfoldersview.cpp" line="260"/>
         <source>%1 out of %2 %3 are synchronized</source>
-        <translation type="unfinished"/>
+        <translation>ซิงค์แล้ว %1 จาก %2 %3</translation>
     </message>
 </context>
 <context>
@@ -567,12 +567,14 @@ This action will abort any currently running synchronization.</source>
         <source>You don't have any connected accounts yet.
 
 Please create an account by selecting the &quot;Add account...&quot; option on the More button menu.</source>
-        <translation type="unfinished"/>
+        <translation>คุณยังไม่มีบัญชีที่เชื่อมต่อ
+
+โปรดสร้างบัญชีโดยเลือกตัวเลือก &quot;เพิ่มบัญชี...&quot; ในเมนูของปุ่มเพิ่มเติม</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountplaceholderwidget.cpp" line="48"/>
         <source>Additional logo defined by the organization</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้เพิ่มเติมที่องค์กรกำหนด</translation>
     </message>
 </context>
 <context>
@@ -580,17 +582,17 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountstate.cpp" line="246"/>
         <source>The server is not supported by this client.</source>
-        <translation type="unfinished"/>
+        <translation>ไคลเอ็นต์นี้ไม่รองรับเซิร์ฟเวอร์นี้</translation>
     </message>
     <message>
         <location filename="../src/gui/accountstate.cpp" line="253"/>
         <source>Retrieving user settings and server capabilities timed out.</source>
-        <translation type="unfinished"/>
+        <translation>การดึงการตั้งค่าผู้ใช้และความสามารถของเซิร์ฟเวอร์หมดเวลา</translation>
     </message>
     <message>
         <location filename="../src/gui/accountstate.cpp" line="260"/>
         <source>Unable to retrieve user settings and server capabilities.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถดึงการตั้งค่าผู้ใช้และความสามารถของเซิร์ฟเวอร์ได้</translation>
     </message>
 </context>
 <context>
@@ -642,7 +644,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="119"/>
         <source>Change alias...</source>
-        <translation type="unfinished"/>
+        <translation>เปลี่ยนนามแฝง...</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="141"/>
@@ -657,7 +659,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="181"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account &lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;คุณต้องการลบการเชื่อมต่อกับบัญชี&lt;i&gt;%1&lt;/i&gt;?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; นี้จะ &lt;b&gt;ไม่&lt;/b&gt; ลบไฟล์ใดๆ&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;คุณต้องการนำการเชื่อมต่อกับบัญชี &lt;i&gt;%1&lt;/i&gt; ออกหรือไม่?&lt;/p&gt;&lt;p&gt;&lt;b&gt;หมายเหตุ:&lt;/b&gt; การดำเนินการนี้จะ &lt;b&gt;ไม่&lt;/b&gt; ลบไฟล์ใด ๆ&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="186"/>
@@ -672,17 +674,17 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="212"/>
         <source>Change alias</source>
-        <translation type="unfinished"/>
+        <translation>เปลี่ยนนามแฝง</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="214"/>
         <source>Account alias:</source>
-        <translation type="unfinished"/>
+        <translation>นามแฝงของบัญชี:</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="260"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
-        <translation>เซิร์ฟไม่สนับสนุนเวอร์เวอร์ชัน %1 นี่เป็นความเสี่ยงของคุณเอง</translation>
+        <translation>ไม่รองรับเซิร์ฟเวอร์เวอร์ชัน %1! โปรดดำเนินการต่อโดยยอมรับความเสี่ยงด้วยตนเอง</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="262"/>
@@ -692,12 +694,12 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="266"/>
         <source>Server is temporarily unavailable.</source>
-        <translation type="unfinished"/>
+        <translation>เซิร์ฟเวอร์ไม่พร้อมใช้งานชั่วคราว</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="269"/>
         <source>Server is currently in maintenance mode.</source>
-        <translation type="unfinished"/>
+        <translation>เซิร์ฟเวอร์อยู่ในโหมดบำรุงรักษาในขณะนี้</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="272"/>
@@ -707,7 +709,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="275"/>
         <source>Updating credentials…</source>
-        <translation type="unfinished"/>
+        <translation>กำลังอัปเดตข้อมูลประจำตัว…</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="279"/>
@@ -717,7 +719,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="281"/>
         <source>Sync is paused due to metered internet connection.</source>
-        <translation type="unfinished"/>
+        <translation>การซิงค์หยุดชั่วคราวเนื่องจากการเชื่อมต่ออินเทอร์เน็ตแบบคิดค่าบริการตามปริมาณข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="283"/>
@@ -742,7 +744,7 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="298"/>
         <source>Invalid connection status</source>
-        <translation type="unfinished"/>
+        <translation>สถานะการเชื่อมต่อไม่ถูกต้อง</translation>
     </message>
 </context>
 <context>
@@ -751,12 +753,12 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
         <location filename="../src/gui/accountsgui/accountsguicontroller.cpp" line="168"/>
         <location filename="../src/gui/accountsgui/accountsguicontroller.cpp" line="229"/>
         <source>New account failure</source>
-        <translation type="unfinished"/>
+        <translation>การสร้างบัญชีใหม่ล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountsguicontroller.cpp" line="168"/>
         <source>The information required to create a new account is incomplete. Please run the wizard again.</source>
-        <translation type="unfinished"/>
+        <translation>ข้อมูลที่จำเป็นสำหรับสร้างบัญชีใหม่ไม่ครบถ้วน โปรดเรียกใช้ตัวช่วยตั้งค่าอีกครั้ง</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountsguicontroller.cpp" line="194"/>
@@ -768,7 +770,9 @@ Please create an account by selecting the &quot;Add account...&quot; option on t
         <source>The account could not be created due to an error:
 %1
 Please check the server&apos;s availability then run the wizard again.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถสร้างบัญชีได้เนื่องจากเกิดข้อผิดพลาด:
+%1
+โปรดตรวจสอบว่าเซิร์ฟเวอร์พร้อมใช้งาน แล้วเรียกใช้ตัวช่วยตั้งค่าอีกครั้ง</translation>
     </message>
 </context>
 <context>
@@ -781,72 +785,72 @@ Please check the server&apos;s availability then run the wizard again.</source>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="56"/>
         <source>Sync and download options</source>
-        <translation type="unfinished"/>
+        <translation>ตัวเลือกการซิงค์และการดาวน์โหลด</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="57"/>
         <source>Download location</source>
-        <translation type="unfinished"/>
+        <translation>ตำแหน่งดาวน์โหลด</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="75"/>
         <source>Sync and download files as you use them (saves hard drive space)</source>
-        <translation type="unfinished"/>
+        <translation>ซิงค์และดาวน์โหลดไฟล์เมื่อคุณใช้งาน (ประหยัดพื้นที่ฮาร์ดไดรฟ์)</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="80"/>
         <source>Automatically sync and download folders and files</source>
-        <translation type="unfinished"/>
+        <translation>ซิงค์และดาวน์โหลดโฟลเดอร์และไฟล์โดยอัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="86"/>
         <source>Sync and download folders manually</source>
-        <translation type="unfinished"/>
+        <translation>ซิงค์และดาวน์โหลดโฟลเดอร์ด้วยตนเอง</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="108"/>
         <source>Download location on the local machine</source>
-        <translation type="unfinished"/>
+        <translation>ตำแหน่งดาวน์โหลดบนเครื่อง</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="116"/>
         <source>Browse…</source>
-        <translation type="unfinished"/>
+        <translation>เรียกดู…</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="119"/>
         <source>Browse for a download location</source>
-        <translation type="unfinished"/>
+        <translation>เรียกดูตำแหน่งดาวน์โหลด</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="219"/>
         <source>Invalid local download directory %1: %2</source>
-        <translation type="unfinished"/>
+        <translation>ไดเรกทอรีดาวน์โหลดในเครื่องไม่ถูกต้อง %1: %2</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="222"/>
         <source>your user directory may not be chosen as the sync root.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเลือกไดเรกทอรีผู้ใช้ของคุณเป็นรากของการซิงค์ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="229"/>
         <source>path is not located on a supported Apple File System.</source>
-        <translation type="unfinished"/>
+        <translation>เส้นทางไม่ได้อยู่บน Apple File System ที่รองรับ</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="234"/>
         <source>path must be absolute.</source>
-        <translation type="unfinished"/>
+        <translation>เส้นทางต้องเป็นเส้นทางสัมบูรณ์</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="251"/>
         <source>selected path does not support using virtual file system. %1</source>
-        <translation type="unfinished"/>
+        <translation>เส้นทางที่เลือกไม่รองรับการใช้ระบบไฟล์เสมือน %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/advancedsettingspagecontroller.cpp" line="267"/>
         <source>Select sync root</source>
-        <translation type="unfinished"/>
+        <translation>เลือกรากของการซิงค์</translation>
     </message>
 </context>
 <context>
@@ -884,17 +888,17 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/newaccountwizard/authsuccesspagecontroller.cpp" line="45"/>
         <source>Application Name Logo %1</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้ชื่อแอปพลิเคชัน %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/authsuccesspagecontroller.cpp" line="47"/>
         <source>You&apos;re all set! Open %1 and get started.</source>
-        <translation type="unfinished"/>
+        <translation>พร้อมแล้ว เปิด %1 และเริ่มใช้งานได้เลย</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/authsuccesspagecontroller.cpp" line="64"/>
         <source>Additional logo defined by the organization</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้เพิ่มเติมที่องค์กรกำหนด</translation>
     </message>
 </context>
 <context>
@@ -902,12 +906,12 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/FoldersGui/buttondelegate.cpp" line="47"/>
         <source>%1 options button</source>
-        <translation type="unfinished"/>
+        <translation>ปุ่มตัวเลือกของ %1</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/buttondelegate.cpp" line="48"/>
         <source>Menu button with %1 options. Use the space key to show the menu</source>
-        <translation type="unfinished"/>
+        <translation>ปุ่มเมนูที่มีตัวเลือก %1 รายการ ใช้ปุ่มเว้นวรรคเพื่อแสดงเมนู</translation>
     </message>
 </context>
 <context>
@@ -915,12 +919,12 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="68"/>
         <source>No ownCloud account configured</source>
-        <translation>ไม่มีการกำหนดค่าบัญชี ownCloud </translation>
+        <translation>ไม่มีการกำหนดค่าบัญชี ownCloud</translation>
     </message>
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="165"/>
         <source>Authentication error: Either username or password are wrong.</source>
-        <translation>ข้อผิดพลาดในการตรวจสอบ: ทั้งชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</translation>
+        <translation>ข้อผิดพลาดในการยืนยันตัวตน: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="147"/>
@@ -930,12 +934,12 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="220"/>
         <source>No account configured</source>
-        <translation type="unfinished"/>
+        <translation>ยังไม่ได้กำหนดค่าบัญชี</translation>
     </message>
     <message>
         <location filename="../src/gui/connectionvalidator.cpp" line="255"/>
         <source>The provided credentials are not correct</source>
-        <translation>ระบุหนังสือรับรองไม่ถูกต้อง</translation>
+        <translation>ข้อมูลประจำตัวที่ระบุไม่ถูกต้อง</translation>
     </message>
 </context>
 <context>
@@ -951,7 +955,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/networkadapters/determineauthtypeadapter.cpp" line="62"/>
         <source>Server does not support OAuth</source>
-        <translation type="unfinished"/>
+        <translation>เซิร์ฟเวอร์ไม่รองรับ OAuth</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/determineauthtypeadapter.cpp" line="70"/>
@@ -961,7 +965,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/networkadapters/determineauthtypeadapter.cpp" line="72"/>
         <source>Failed to determine authentication type: %1</source>
-        <translation type="unfinished"/>
+        <translation>ระบุประเภทการยืนยันตัวตนไม่สำเร็จ: %1</translation>
     </message>
 </context>
 <context>
@@ -969,7 +973,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/networkadapters/discoverwebfingerserviceadapter.h" line="84"/>
         <source>Invalid reply received from server.</source>
-        <translation type="unfinished"/>
+        <translation>ได้รับการตอบกลับที่ไม่ถูกต้องจากเซิร์ฟเวอร์</translation>
     </message>
 </context>
 <context>
@@ -977,7 +981,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/libsync/sync/discoveryphase.cpp" line="271"/>
         <source>The account was deleted before we could start the propfind job</source>
-        <translation type="unfinished"/>
+        <translation>บัญชีถูกลบก่อนที่เราจะเริ่มงาน propfind ได้</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discoveryphase.cpp" line="304"/>
@@ -996,7 +1000,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/libsync/sync/discoveryphase.cpp" line="205"/>
         <source>Directory not accessible on client, permission denied</source>
-        <translation>การเข้าถึงถูกปฏิเสธไม่สามารถเข้าถึงไดเรกทอรีบนไคลเอนต์</translation>
+        <translation>ไม่สามารถเข้าถึงไดเรกทอรีบนไคลเอ็นต์ได้ เนื่องจากสิทธิ์ถูกปฏิเสธ</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discoveryphase.cpp" line="209"/>
@@ -1022,17 +1026,17 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/networkadapters/fetchcapabilitiesadapter.cpp" line="67"/>
         <source>server sent invalid content type: %1.</source>
-        <translation type="unfinished"/>
+        <translation>เซิร์ฟเวอร์ส่งชนิดเนื้อหาที่ไม่ถูกต้อง: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/fetchcapabilitiesadapter.cpp" line="73"/>
         <source>could not parse Capabilities from server.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถแยกวิเคราะห์ความสามารถจากเซิร์ฟเวอร์ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/fetchcapabilitiesadapter.cpp" line="81"/>
         <source>reply sent for different subject (server): %1</source>
-        <translation type="unfinished"/>
+        <translation>ส่งการตอบกลับสำหรับหัวข้ออื่น (เซิร์ฟเวอร์): %1</translation>
     </message>
 </context>
 <context>
@@ -1068,7 +1072,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/folder.cpp" line="315"/>
         <source>The folder has been disabled or removed from the server</source>
-        <translation type="unfinished"/>
+        <translation>โฟลเดอร์ถูกปิดใช้งานหรือถูกลบออกจากเซิร์ฟเวอร์แล้ว</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="389"/>
@@ -1104,7 +1108,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/folder.cpp" line="419"/>
         <source>%1 has a sync conflict. Please check the conflict file!</source>
-        <translation>%1 มีปัญหาขณะประสานข้อมูล กรุณาตรวจสอบไฟล์ที่มีปัญหานั้น</translation>
+        <translation>%1 มีปัญหาขณะประสานข้อมูล โปรดตรวจสอบไฟล์ที่มีปัญหานั้น</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="424"/>
@@ -1114,7 +1118,7 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/folder.cpp" line="426"/>
         <source>%1 could not be synced due to an error. See the log for details.</source>
-        <translation>%1 ไม่สามารถประสานข้อมูลเนื่องจากมีข้อผิดพลาด สามารถดูไฟล์ log สำหรับรายละเอียดเพิ่มเติม</translation>
+        <translation>%1 ไม่สามารถประสานข้อมูลได้เนื่องจากมีข้อผิดพลาด ดูรายละเอียดได้ในบันทึก</translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="432"/>
@@ -1129,17 +1133,17 @@ The update will be performed in the background, and overwrite the current AppIma
     <message>
         <location filename="../src/gui/folder.cpp" line="845"/>
         <source>Could not read system exclude file</source>
-        <translation>ไม่สามารถอ่าน ยกเว้นไฟล์ระบบ</translation>
+        <translation>ไม่สามารถอ่านไฟล์ยกเว้นของระบบได้</translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="1050"/>
         <source>The folder %1 was created but was excluded from synchronization previously. Data inside it will not be synchronized.</source>
-        <translation>โฟลเดอร์ %1 ได้ถูกสร้างขึ้นแล้วแต่ยังไม่ได้ประสานข้อมูล</translation>
+        <translation>โฟลเดอร์ %1 ถูกสร้างขึ้น แต่ก่อนหน้านี้ถูกยกเว้นจากการประสานข้อมูล ข้อมูลภายในจะไม่ถูกประสานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="1053"/>
         <source>The file %1 was created but was excluded from synchronization previously. It will not be synchronized.</source>
-        <translation>ไฟล์ %1 ได้ถูกสร้างขึ้นแล้วแต่ยังไม่ได้ประสานข้อมูล</translation>
+        <translation>ไฟล์ %1 ถูกสร้างขึ้น แต่ก่อนหน้านี้ถูกยกเว้นจากการประสานข้อมูล จึงจะไม่ถูกประสานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/gui/folder.cpp" line="1065"/>
@@ -1150,7 +1154,9 @@ This means that the synchronization client might not upload local changes immedi
 %1</source>
         <translation>ไม่สามารถติดตามการเปลี่ยนแปลงโฟลเดอร์ที่ประสานข้อมูลได้
 
-หมายความว่าการประสานข้อมูลของไคลเอ็นต์อาจยังไม่ได้อัปโหลดการเปลี่ยนแปลงในระบบทันทีและจะสแกนเฉพาะการเปลี่ยนแปลงในเครื่องและอัปโหลดไฟล์เหล่านั้นเป็นครั้งคราว (ทุกสองชั่วโมงตามค่าเริ่มต้น)</translation>
+หมายความว่าการประสานข้อมูลของไคลเอ็นต์อาจยังไม่ได้อัปโหลดการเปลี่ยนแปลงในระบบทันทีและจะสแกนเฉพาะการเปลี่ยนแปลงในเครื่องและอัปโหลดไฟล์เหล่านั้นเป็นครั้งคราว (ทุกสองชั่วโมงตามค่าเริ่มต้น)
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -1163,7 +1169,7 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/FoldersGui/folderitemupdater.cpp" line="109"/>
         <source>Sync error: %1</source>
-        <translation type="unfinished"/>
+        <translation>ข้อผิดพลาดในการซิงค์: %1</translation>
     </message>
 </context>
 <context>
@@ -1171,12 +1177,12 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/folderman.cpp" line="514"/>
         <source>Could not reset folder state</source>
-        <translation>ไม่สามารถรีเซ็ตสถานะโฟลเดอร์</translation>
+        <translation>ไม่สามารถรีเซ็ตสถานะโฟลเดอร์ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="515"/>
         <source>An old sync journal &apos;%1&apos; was found, but could not be removed. Please make sure that no application is currently using it.</source>
-        <translation>บนบันทึกการประสานข้อมูลเก่า &apos;%1&apos; แต่ไม่สามารถลบออกได้ กรุณาตรวจสอบให้แน่ใจว่าไม่มีแอปฯ หรือการทำงานใดๆที่ใช้มันอยู่</translation>
+        <translation>พบบันทึกการประสานข้อมูลเก่า &apos;%1&apos; แต่ไม่สามารถลบออกได้ โปรดตรวจสอบให้แน่ใจว่าไม่มีแอปพลิเคชันใดใช้งานอยู่</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="532"/>
@@ -1201,57 +1207,57 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/folderman.cpp" line="969"/>
         <source> (backup)</source>
-        <translation>(สำรองข้อมูล)</translation>
+        <translation> (สำรองข้อมูล)</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="974"/>
         <source> (backup %1)</source>
-        <translation>(สำรองข้อมูล %1)</translation>
+        <translation> (สำรองข้อมูล %1)</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1020"/>
         <source>The selected path is not a folder.</source>
-        <translation type="unfinished"/>
+        <translation>เส้นทางที่เลือกไม่ใช่โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1024"/>
         <source>The folder %1 is used in a folder sync connection.</source>
-        <translation type="unfinished"/>
+        <translation>โฟลเดอร์ %1 ถูกใช้ในการเชื่อมต่อการซิงค์โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1032"/>
         <source>Folder &apos;%1&apos; is already in use by application %2.</source>
-        <translation type="unfinished"/>
+        <translation>โฟลเดอร์ &apos;%1&apos; ถูกใช้งานโดยแอปพลิเคชัน %2 อยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1079"/>
         <source>There is already a sync from the server to this local folder.</source>
-        <translation type="unfinished"/>
+        <translation>มีการซิงค์จากเซิร์ฟเวอร์มายังโฟลเดอร์ในเครื่องนี้อยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1082"/>
         <source>The local folder %1 already contains a folder used in a folder sync connection.</source>
-        <translation type="unfinished"/>
+        <translation>โฟลเดอร์ในเครื่อง %1 มีโฟลเดอร์ที่ถูกใช้ในการเชื่อมต่อการซิงค์โฟลเดอร์อยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1087"/>
         <source>The local folder %1 is already contained in a folder used in a folder sync connection.</source>
-        <translation type="unfinished"/>
+        <translation>โฟลเดอร์ในเครื่อง %1 อยู่ภายในโฟลเดอร์ที่ถูกใช้ในการเชื่อมต่อการซิงค์โฟลเดอร์อยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1099"/>
         <source>No valid folder selected.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่ได้เลือกโฟลเดอร์ที่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1118"/>
         <source>The selected path does not exist.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่มีเส้นทางที่เลือก</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1124"/>
         <source>You have no permission to write to the selected folder.</source>
-        <translation type="unfinished"/>
+        <translation>คุณไม่มีสิทธิ์เขียนลงในโฟลเดอร์ที่เลือก</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1045"/>
@@ -1261,7 +1267,7 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/folderman.cpp" line="178"/>
         <source>Application shutting down</source>
-        <translation type="unfinished"/>
+        <translation>แอปพลิเคชันกำลังปิดตัว</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="532"/>
@@ -1274,12 +1280,12 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/FoldersGui/foldermodelcontroller.cpp" line="110"/>
         <source>%1 options</source>
-        <translation type="unfinished"/>
+        <translation>ตัวเลือกของ %1</translation>
     </message>
     <message>
         <location filename="../src/gui/FoldersGui/foldermodelcontroller.cpp" line="112"/>
         <source>Menu button with %1 options. Use the space key to pop the %2 options menu</source>
-        <translation type="unfinished"/>
+        <translation>ปุ่มเมนูที่มีตัวเลือก %1 รายการ ใช้ปุ่มเว้นวรรคเพื่อเปิดเมนูตัวเลือก %2</translation>
     </message>
 </context>
 <context>
@@ -1287,7 +1293,7 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/folderwatcher.cpp" line="123"/>
         <source>The watcher did not receive a test notification.</source>
-        <translation>ผู้มาเยือนไม่ได้รับการทดสอบแจ้งเตือน</translation>
+        <translation>ตัวเฝ้าดูไม่ได้รับการแจ้งเตือนทดสอบ</translation>
     </message>
 </context>
 <context>
@@ -1313,7 +1319,7 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/folderwizard/folderwizard.cpp" line="155"/>
         <source>Add Sync Connection</source>
-        <translation>เพิ่มการประสานข้อมูลให้ตรงกัน</translation>
+        <translation>เพิ่มการเชื่อมต่อการประสานข้อมูล</translation>
     </message>
 </context>
 <context>
@@ -1326,7 +1332,7 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="42"/>
         <source>Enter the path to the local folder.</source>
-        <translation>ป้อน path ของโฟลเดอร์ในเครื่อง</translation>
+        <translation>ป้อนพาธของโฟลเดอร์ในเครื่อง</translation>
     </message>
     <message>
         <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="106"/>
@@ -1360,7 +1366,7 @@ This means that the synchronization client might not upload local changes immedi
     <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="14"/>
         <source>Ignored Files Editor</source>
-        <translation>ละเว้นการแก้ไขไฟล์</translation>
+        <translation>ตัวแก้ไขไฟล์ที่ละเว้น</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="20"/>
@@ -1394,22 +1400,22 @@ This means that the synchronization client might not upload local changes immedi
 Items where deletion is allowed will be deleted if they prevent a directory from being removed. This is useful for meta data.</source>
         <translation>ไฟล์หรือโฟลเดอร์ที่ตรงกับรูปแบบจะไม่ถูกประสานข้อมูล การเปลี่ยนแปลงจะมีผลเมื่อมีการประสานข้อมูลโฟลเดอร์ในครั้งถัดไป
 
-รายการที่อนุญาตให้ลบจะถูกลบถึงแม้ว่าจะมีการป้องกันการลบไดเรกทอรีออก สิ่งนี้มีประโยชน์มากสำหรับข้อมูลเมตา</translation>
+รายการที่อนุญาตให้ลบได้จะถูกลบ หากรายการเหล่านั้นขัดขวางการลบไดเรกทอรี ซึ่งมีประโยชน์สำหรับข้อมูลเมตา</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="110"/>
         <source>Could not open file</source>
-        <translation>ไม่สามารถเปิดไฟล์</translation>
+        <translation>ไม่สามารถเปิดไฟล์ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="111"/>
         <source>Cannot write changes to &apos;%1&apos;.</source>
-        <translation>ไม่สามารถเขียนเปลี่ยนเป็น &apos;%1&apos;</translation>
+        <translation>ไม่สามารถเขียนการเปลี่ยนแปลงไปยัง &apos;%1&apos; ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="133"/>
         <source>Add Ignore Pattern</source>
-        <translation>เพิ่มการละเว้นรูปแบบ</translation>
+        <translation>เพิ่มรูปแบบที่จะละเว้น</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="134"/>
@@ -1482,8 +1488,8 @@ Items where deletion is allowed will be deleted if they prevent a directory from
         <location filename="../src/gui/logbrowser.ui" line="71"/>
         <source>The client can write debug logs to a temporary folder. These logs are very helpful for diagnosing problems.
 Since log files can get large, the client will start a new one for each sync run and compress older ones.</source>
-        <translation>โปรแกรมไคลเอนต์สามารถเขียนบันทึกการแก้ไขข้อบกพร่อง (Debug Log) ลงในโฟลเดอร์ชั่วคราวได้ ซึ่งบันทึกเหล่านี้มีประโยชน์อย่างยิ่งสำหรับการวิเคราะห์ปัญหา
-เนื่องจากไฟล์บันทึกอาจมีขนาดใหญ่ โปรแกรมไคลเอนต์จึงจะสร้างไฟล์ใหม่ในการประสานข้อมูลแต่ละรอบและบีบอัดไฟล์เก่าให้อัตโนมัติ</translation>
+        <translation>โปรแกรมไคลเอ็นต์สามารถเขียนบันทึกการแก้ไขข้อบกพร่อง (Debug Log) ลงในโฟลเดอร์ชั่วคราวได้ ซึ่งบันทึกเหล่านี้มีประโยชน์อย่างยิ่งสำหรับการวิเคราะห์ปัญหา
+เนื่องจากไฟล์บันทึกอาจมีขนาดใหญ่ โปรแกรมไคลเอ็นต์จึงจะสร้างไฟล์ใหม่ในการประสานข้อมูลแต่ละรอบและบีบอัดไฟล์เก่าให้อัตโนมัติ</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="116"/>
@@ -1493,7 +1499,7 @@ Since log files can get large, the client will start a new one for each sync run
     <message>
         <location filename="../src/gui/logbrowser.ui" line="84"/>
         <source>If enabled, logs will be written to:</source>
-        <translation>หากเปิดใช้งานบันทึกจะถูกเขียนไปยัง: </translation>
+        <translation>หากเปิดใช้งาน บันทึกจะถูกเขียนไปยัง:</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="91"/>
@@ -1503,7 +1509,7 @@ Since log files can get large, the client will start a new one for each sync run
     <message>
         <location filename="../src/gui/logbrowser.ui" line="123"/>
         <source>Log Http traffic </source>
-        <translation>บันทึกการรับส่งข้อมูล HTTP</translation>
+        <translation>บันทึกการรับส่งข้อมูล HTTP </translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="132"/>
@@ -1514,8 +1520,8 @@ Since log files can get large, the client will start a new one for each sync run
         <location filename="../src/gui/logbrowser.ui" line="167"/>
         <source>These settings persist across client restarts.
 Note that using any logging command line options will override the settings.</source>
-        <translation>การตั้งค่าเหล่านี้ยังคงมีอยู่ระหว่างการรีสตาร์ทไคลเอ็นต์
-โปรดทราบว่าการใช้ตัวเลือกการเก็บบันทึกคำสั่งจะแทนที่การตั้งค่า</translation>
+        <translation>การตั้งค่าเหล่านี้ยังคงอยู่แม้รีสตาร์ตไคลเอ็นต์
+โปรดทราบว่าการใช้ตัวเลือกบรรทัดคำสั่งสำหรับการบันทึกจะแทนที่การตั้งค่าเหล่านี้</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="178"/>
@@ -1528,17 +1534,17 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/mainwindow/mainwindow.cpp" line="55"/>
         <source>Hide</source>
-        <translation>ซ๋อน</translation>
+        <translation>ซ่อน</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindow.cpp" line="102"/>
         <source>Main toolbar for the application</source>
-        <translation type="unfinished"/>
+        <translation>แถบเครื่องมือหลักของแอปพลิเคชัน</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindow.cpp" line="103"/>
         <source>Main toolbar</source>
-        <translation type="unfinished"/>
+        <translation>แถบเครื่องมือหลัก</translation>
     </message>
 </context>
 <context>
@@ -1546,7 +1552,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="86"/>
         <source>Add account...</source>
-        <translation type="unfinished"/>
+        <translation>เพิ่มบัญชี...</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="91"/>
@@ -1571,13 +1577,13 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="129"/>
         <source>More</source>
-        <translation>ขยาย</translation>
+        <translation>เพิ่มเติม</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="143"/>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="151"/>
         <source>Errors: %1</source>
-        <translation type="unfinished"/>
+        <translation>ข้อผิดพลาด: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="159"/>
@@ -1587,7 +1593,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="194"/>
         <source>Quit %1</source>
-        <translation>ออก %1</translation>
+        <translation>ออกจาก %1</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/mainwindowcontroller.cpp" line="195"/>
@@ -1608,7 +1614,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/models/models.cpp" line="89"/>
         <source>%1 Filter:</source>
-        <translation>%1 ตัวกรอง:</translation>
+        <translation>ตัวกรอง %1:</translation>
     </message>
     <message>
         <location filename="../src/gui/models/models.cpp" line="108"/>
@@ -1646,7 +1652,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/networksettings.ui" line="36"/>
         <source>No Proxy</source>
-        <translation>ไม่มีพร็อกซี่</translation>
+        <translation>ไม่มีพร็อกซี</translation>
     </message>
     <message>
         <location filename="../src/gui/networksettings.ui" line="49"/>
@@ -1676,7 +1682,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/networksettings.ui" line="174"/>
         <source>Proxy server requires authentication</source>
-        <translation>ต้องตรวจสอบพร็อกซีเซิร์ฟเวอร์</translation>
+        <translation>พร็อกซีเซิร์ฟเวอร์ต้องมีการยืนยันตัวตน</translation>
     </message>
     <message>
         <location filename="../src/gui/networksettings.ui" line="219"/>
@@ -1727,12 +1733,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountbuilder.cpp" line="50"/>
         <source>no error details are available</source>
-        <translation type="unfinished"/>
+        <translation>ไม่มีรายละเอียดข้อผิดพลาด</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountbuilder.cpp" line="51"/>
         <source>Unable to connect to server during account creation: %1.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ระหว่างสร้างบัญชีได้: %1</translation>
     </message>
 </context>
 <context>
@@ -1753,7 +1759,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountwizardcontroller.cpp" line="56"/>
         <source>Add account…</source>
-        <translation type="unfinished"/>
+        <translation>เพิ่มบัญชี…</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountwizardcontroller.cpp" line="66"/>
@@ -1773,7 +1779,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/newaccountwizardcontroller.cpp" line="219"/>
         <source>Open sign in again</source>
-        <translation type="unfinished"/>
+        <translation>เปิดหน้าเข้าสู่ระบบอีกครั้ง</translation>
     </message>
 </context>
 <context>
@@ -1786,12 +1792,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="35"/>
         <source>Get update</source>
-        <translation>ได้รับการอัปเดต</translation>
+        <translation>รับการอัปเดต</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="36"/>
         <source>Skip this time</source>
-        <translation>ข้ามเวลานี้</translation>
+        <translation>ข้ามในครั้งนี้</translation>
     </message>
 </context>
 <context>
@@ -1799,12 +1805,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="156"/>
         <source>Successfully signed in</source>
-        <translation type="unfinished"/>
+        <translation>เข้าสู่ระบบสำเร็จ</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="157"/>
         <source>Now, explore %1 on desktop.</source>
-        <translation type="unfinished"/>
+        <translation>ตอนนี้ สำรวจ %1 บนเดสก์ท็อปได้เลย</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="268"/>
@@ -1814,12 +1820,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="270"/>
         <source>There was an error accessing the &apos;token&apos; endpoint: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</source>
-        <translation>เกิดข้อผิดพลาดในการเข้าถึง &apos;โทเค็น&apos; ปลายทาง: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
+        <translation>เกิดข้อผิดพลาดในการเข้าถึงปลายทาง &apos;token&apos;: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="272"/>
         <source>Could not parse the JSON returned from the server: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</source>
-        <translation>ไม่สามารถแยกวิเคราะห์ JSON ที่ส่งมาจากเซิร์ฟเวอร์: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
+        <translation>ไม่สามารถแยกวิเคราะห์ JSON ที่ส่งมาจากเซิร์ฟเวอร์ได้: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="274"/>
@@ -1830,7 +1836,8 @@ Note that using any logging command line options will override the settings.</so
         <location filename="../src/gui/creds/oauth.cpp" line="276"/>
         <source>The reply from the server did not contain all expected fields
 :%1</source>
-        <translation>ข้อมูลที่ตอบกลับจากเซิร์ฟเวอร์ไม่พบฟิลด์ที่ต้องการ: %1</translation>
+        <translation>การตอบกลับจากเซิร์ฟเวอร์ไม่มีฟิลด์ที่คาดไว้ทั้งหมด
+:%1</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="278"/>
@@ -1846,7 +1853,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="310"/>
         <source>You logged-in with user &lt;em&gt;%1&lt;/em&gt;, but must login with user &lt;em&gt;%2&lt;/em&gt;.&lt;br&gt;Please return to the %3 client and restart the authentication.</source>
-        <translation type="unfinished"/>
+        <translation>คุณเข้าสู่ระบบด้วยผู้ใช้ &lt;em&gt;%1&lt;/em&gt; แต่ต้องเข้าสู่ระบบด้วยผู้ใช้ &lt;em&gt;%2&lt;/em&gt;&lt;br&gt;โปรดกลับไปที่ไคลเอ็นต์ %3 แล้วเริ่มการยืนยันตัวตนใหม่</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/oauth.cpp" line="313"/>
@@ -1859,37 +1866,37 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="61"/>
         <source>Application Name Logo %1</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้ชื่อแอปพลิเคชัน %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="64"/>
         <source>Leave this screen open. A sign in prompt will appear in your web browser to connect you to the following address.</source>
-        <translation type="unfinished"/>
+        <translation>เปิดหน้าจอนี้ค้างไว้ ข้อความแจ้งให้เข้าสู่ระบบจะปรากฏในเว็บเบราว์เซอร์ของคุณเพื่อเชื่อมต่อคุณกับที่อยู่ต่อไปนี้</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="76"/>
         <source>Sign in URL</source>
-        <translation type="unfinished"/>
+        <translation>URL สำหรับเข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="77"/>
         <source>To copy the sign in URL to the clipboard, use the copy button</source>
-        <translation type="unfinished"/>
+        <translation>หากต้องการคัดลอก URL สำหรับเข้าสู่ระบบไปยังคลิปบอร์ด ให้ใช้ปุ่มคัดลอก</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="84"/>
         <source>Copy URL to sign in</source>
-        <translation type="unfinished"/>
+        <translation>คัดลอก URL สำหรับเข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="104"/>
         <source>Additional logo defined by the organization</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้เพิ่มเติมที่องค์กรกำหนด</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="188"/>
         <source>URL copied</source>
-        <translation type="unfinished"/>
+        <translation>คัดลอก URL แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="190"/>
@@ -1899,52 +1906,52 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="236"/>
         <source>Unable to connect to the login service. If the problem continues, please contact support.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเชื่อมต่อกับบริการเข้าสู่ระบบได้ หากปัญหายังคงอยู่ โปรดติดต่อฝ่ายสนับสนุน</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="252"/>
         <source>Please copy the authentication URL using the button above, and provide this information to support.</source>
-        <translation type="unfinished"/>
+        <translation>โปรดคัดลอก URL การยืนยันตัวตนโดยใช้ปุ่มด้านบน และให้ข้อมูลนี้แก่ฝ่ายสนับสนุน</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="266"/>
         <source>Failed to look up WebFinger instances: %1</source>
-        <translation type="unfinished"/>
+        <translation>ค้นหาอินสแตนซ์ WebFinger ไม่สำเร็จ: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="283"/>
         <source>You are already connected to an account with these credentials.</source>
-        <translation type="unfinished"/>
+        <translation>คุณเชื่อมต่อกับบัญชีที่ใช้ข้อมูลประจำตัวนี้อยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="301"/>
         <source>Unable to retrieve capabilities from server.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถดึงความสามารถจากเซิร์ฟเวอร์ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="305"/>
         <source>The server is not supported by this client.</source>
-        <translation type="unfinished"/>
+        <translation>ไคลเอ็นต์นี้ไม่รองรับเซิร์ฟเวอร์นี้</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="315"/>
         <source>Error while trying to log in to OAuth2-enabled server. %1</source>
-        <translation type="unfinished"/>
+        <translation>เกิดข้อผิดพลาดขณะพยายามเข้าสู่ระบบเซิร์ฟเวอร์ที่เปิดใช้ OAuth2 %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="322"/>
         <source>Unable to open browser with provided URL. %1</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเปิดเบราว์เซอร์ด้วย URL ที่ระบุได้ %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="326"/>
         <source>OAuth2 authentication requires a secured connection. %1</source>
-        <translation type="unfinished"/>
+        <translation>การยืนยันตัวตน OAuth2 ต้องใช้การเชื่อมต่อที่ปลอดภัย %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/oauthpagecontroller.cpp" line="330"/>
         <source>Authorization server unreachable. %1</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเข้าถึงเซิร์ฟเวอร์การอนุญาตได้ %1</translation>
     </message>
 </context>
 <context>
@@ -1952,17 +1959,17 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="139"/>
         <source>Could not download update. Please click &lt;a href=&apos;%1&apos;&gt;here&lt;/a&gt; to download the update manually.</source>
-        <translation>ไม่สามารถดาวน์โหลดการอัปเดต กรุณาคลิก&lt;a href=&apos;%1&apos;&gt;ที่นี่&lt;/a&gt; เพื่อดาวน์โหลดการอัปเดตด้วยตนเอง</translation>
+        <translation>ไม่สามารถดาวน์โหลดการอัปเดตได้ โปรดคลิก&lt;a href=&apos;%1&apos;&gt;ที่นี่&lt;/a&gt; เพื่อดาวน์โหลดการอัปเดตด้วยตนเอง</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="141"/>
         <source>Could not check for new updates.</source>
-        <translation>ไม่สามารถตรวจสอบการอัปเดตใหม่</translation>
+        <translation>ไม่สามารถตรวจสอบการอัปเดตใหม่ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="131"/>
         <source>Downloading %1. Please wait…</source>
-        <translation type="unfinished"/>
+        <translation>กำลังดาวน์โหลด %1 โปรดรอ…</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="134"/>
@@ -1987,17 +1994,17 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
         <source>Checking update server…</source>
-        <translation type="unfinished"/>
+        <translation>กำลังตรวจสอบเซิร์ฟเวอร์อัปเดต…</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="154"/>
         <source>Update status is unknown: Did not check for new updates.</source>
-        <translation>สถานะการอัปเดตที่ไม่รู้จัก: จะไม่มีการตรวจสอบการอัปเดตใหม่</translation>
+        <translation>ไม่ทราบสถานะการอัปเดต: ยังไม่ได้ตรวจสอบการอัปเดตใหม่</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="158"/>
         <source>No updates available. Your installation is at the latest version.</source>
-        <translation>ไม่พบการอัปเดต ตัวที่ติดตั้งเป็นเวอร์ชั่นล่าสุด</translation>
+        <translation>ไม่พบการอัปเดต การติดตั้งของคุณเป็นเวอร์ชันล่าสุด</translation>
     </message>
 </context>
 <context>
@@ -2015,7 +2022,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="192"/>
         <source>File names ending with a period are not supported on this file system.</source>
-        <translation>ชื่อไฟล์ที่ลงท้ายด้วยระยะเวลา ยังไม่ได้รับการสนับสนุนบนระบบไฟล์นี้</translation>
+        <translation>ระบบไฟล์นี้ไม่รองรับชื่อไฟล์ที่ลงท้ายด้วยจุด</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="205"/>
@@ -2025,7 +2032,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="208"/>
         <source>File name contains at least one invalid character</source>
-        <translation>มีชื่อแฟ้มอย่างน้อยหนึ่งตัวอักษรที่ไม่ถูกต้อง</translation>
+        <translation>ชื่อไฟล์มีอักขระที่ไม่ถูกต้องอย่างน้อยหนึ่งตัว</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="210"/>
@@ -2050,12 +2057,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="229"/>
         <source>Stat failed.</source>
-        <translation>สถิติความล้มเหลว</translation>
+        <translation>การเรียก stat ล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="232"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
-        <translation>เกิดปัญหาความขัดแย้ง: สำเนาที่อยู่ในเครื่องถูกเปลี่ยนชื่อและไม่ได้ถูกอัปโหลด เลยไม่ตรงกับข้อมูลที่เคยอัปโหลดไว้ในเซิฟเวอร์</translation>
+        <translation>เกิดปัญหาความขัดแย้ง: ดาวน์โหลดเวอร์ชันบนเซิร์ฟเวอร์แล้ว สำเนาในเครื่องถูกเปลี่ยนชื่อและไม่ได้อัปโหลด</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="236"/>
@@ -2073,7 +2080,7 @@ Note that using any logging command line options will override the settings.</so
         <location filename="../src/libsync/sync/discovery.cpp" line="1372"/>
         <location filename="../src/libsync/sync/discovery.cpp" line="1429"/>
         <source>the VFS instance is missing. Unable to continue.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่มีอินสแตนซ์ VFS ไม่สามารถดำเนินการต่อได้</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="370"/>
@@ -2084,7 +2091,7 @@ Note that using any logging command line options will override the settings.</so
         <location filename="../src/libsync/sync/discovery.cpp" line="549"/>
         <location filename="../src/libsync/sync/discovery.cpp" line="951"/>
         <source>account was deleted. Unable to continue</source>
-        <translation type="unfinished"/>
+        <translation>บัญชีถูกลบแล้ว ไม่สามารถดำเนินการต่อได้</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1110"/>
@@ -2099,17 +2106,17 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1197"/>
         <source>Not allowed to remove, restoring</source>
-        <translation>ไม่อนุญาตให้ลบเพราะกำลังฟื้นฟู</translation>
+        <translation>ไม่อนุญาตให้ลบ กำลังกู้คืน</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1307"/>
         <source>Error while reading the database.</source>
-        <translation type="unfinished"/>
+        <translation>เกิดข้อผิดพลาดขณะอ่านฐานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1313"/>
         <source>account was deleted. Unable to continue.</source>
-        <translation type="unfinished"/>
+        <translation>บัญชีถูกลบแล้ว ไม่สามารถดำเนินการต่อได้</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1143"/>
@@ -2129,7 +2136,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1161"/>
         <source>Not allowed to upload this file because it is read-only on the server, restoring</source>
-        <translation>ไม่อนุญาตให้อัปโหลดไฟล์นี้เพราะมันจะอ่านได้เพียงอย่างเดียวบนเซิร์ฟเวอร์ กำลังกู้คืน</translation>
+        <translation>ไม่อนุญาตให้อัปโหลดไฟล์นี้ เนื่องจากเป็นแบบอ่านอย่างเดียวบนเซิร์ฟเวอร์ กำลังกู้คืน</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1339"/>
@@ -2139,7 +2146,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/discovery.cpp" line="1360"/>
         <source>Server replied with an error while reading directory &apos;%1&apos; : %2</source>
-        <translation>เซิร์ฟเวอร์ตอบกลับพร้อมข้อผิดพลาดขณะอ่านไดเรกทอรีแล้ว &apos;%1&apos; : %2</translation>
+        <translation>เซิร์ฟเวอร์ตอบกลับพร้อมข้อผิดพลาดขณะอ่านไดเรกทอรี &apos;%1&apos; : %2</translation>
     </message>
 </context>
 <context>
@@ -2147,12 +2154,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1305"/>
         <source>Could not update file : %1</source>
-        <translation>ไม่สามารถอัปเดตไฟล์: %1</translation>
+        <translation>ไม่สามารถอัปเดตไฟล์ได้: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1308"/>
         <source>The file %1 is currently in use</source>
-        <translation>กำลังใช้งาน %1 ไฟล์</translation>
+        <translation>ขณะนี้ไฟล์ %1 กำลังถูกใช้งานอยู่</translation>
     </message>
 </context>
 <context>
@@ -2170,7 +2177,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/models/protocolitemmodel.cpp" line="132"/>
         <source>Folder</source>
-        <translation>สร้างโฟลเดอร์ใหม่</translation>
+        <translation>โฟลเดอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/models/protocolitemmodel.cpp" line="134"/>
@@ -2203,17 +2210,17 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="91"/>
         <source>Unable to retrieve authorization link! Please contact your system administrator.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถดึงลิงก์การอนุญาตได้ โปรดติดต่อผู้ดูแลระบบของคุณ</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="105"/>
         <source>IdP is unreachable. Contact your system administrator or try again later.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเข้าถึง IdP ได้ โปรดติดต่อผู้ดูแลระบบของคุณหรือลองอีกครั้งในภายหลัง</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="116"/>
         <source>Authentication failed.</source>
-        <translation type="unfinished"/>
+        <translation>การยืนยันตัวตนล้มเหลว</translation>
     </message>
 </context>
 <context>
@@ -2221,37 +2228,37 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="45"/>
         <source>Application Name Logo %1</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้ชื่อแอปพลิเคชัน %1</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="47"/>
         <source>Sign in required</source>
-        <translation type="unfinished"/>
+        <translation>ต้องเข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="55"/>
         <source>You may have been automatically disconnected due to a server issue or time out. Please sign in again.</source>
-        <translation type="unfinished"/>
+        <translation>คุณอาจถูกตัดการเชื่อมต่อโดยอัตโนมัติเนื่องจากปัญหาของเซิร์ฟเวอร์หรือหมดเวลา โปรดเข้าสู่ระบบอีกครั้ง</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="66"/>
         <source>Sign in URL</source>
-        <translation type="unfinished"/>
+        <translation>URL สำหรับเข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="67"/>
         <source>To copy the sign in URL to the clipboard, use the copy button</source>
-        <translation type="unfinished"/>
+        <translation>หากต้องการคัดลอก URL สำหรับเข้าสู่ระบบไปยังคลิปบอร์ด ให้ใช้ปุ่มคัดลอก</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="73"/>
         <source>Copy URL to sign in</source>
-        <translation type="unfinished"/>
+        <translation>คัดลอก URL สำหรับเข้าสู่ระบบ</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="94"/>
         <source>Additional logo defined by the organization</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้เพิ่มเติมที่องค์กรกำหนด</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="97"/>
@@ -2266,7 +2273,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="183"/>
         <source>URL copied</source>
-        <translation type="unfinished"/>
+        <translation>คัดลอก URL แล้ว</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationwidget.cpp" line="185"/>
@@ -2279,7 +2286,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/networkadapters/resolveurladapter.cpp" line="57"/>
         <source>SSL failure when connecting to server at %1</source>
-        <translation type="unfinished"/>
+        <translation>SSL ล้มเหลวขณะเชื่อมต่อกับเซิร์ฟเวอร์ที่ %1</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/resolveurladapter.cpp" line="61"/>
@@ -2289,12 +2296,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/networkadapters/resolveurladapter.cpp" line="66"/>
         <source>Resolved url is invalid %1</source>
-        <translation type="unfinished"/>
+        <translation>URL ที่ระบุได้ไม่ถูกต้อง %1</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/resolveurladapter.cpp" line="69"/>
         <source>Rejected redirect from %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>ปฏิเสธการเปลี่ยนเส้นทางจาก %1 ไปยัง %2</translation>
     </message>
 </context>
 <context>
@@ -2411,12 +2418,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="58"/>
         <source>Language changes require a restart of this application to take effect.</source>
-        <translation>การเปลี่ยนแปลงภาษาจำเป็นต้องรีสตาร์ทแอปพลิเคชันนี้</translation>
+        <translation>การเปลี่ยนภาษาต้องรีสตาร์ตแอปพลิเคชันนี้จึงจะมีผล</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="152"/>
         <source>You cannot disable autostart because system-wide autostart is enabled.</source>
-        <translation>คุณไม่สามารถปิดใช้งานระบบเริ่มต้นอัตโนมัติได้เนื่องจาก system-wide ได้ถูกเปิดใช้งานแล้ว</translation>
+        <translation>คุณไม่สามารถปิดใช้งานการเริ่มต้นอัตโนมัติได้ เนื่องจากเปิดใช้งานการเริ่มต้นอัตโนมัติทั้งระบบไว้</translation>
     </message>
     <message>
         <location filename="../src/gui/mainwindow/settingsview.cpp" line="168"/>
@@ -2474,13 +2481,13 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="621"/>
         <source>Select new location…</source>
-        <translation type="unfinished"/>
+        <translation>เลือกตำแหน่งใหม่…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="708"/>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="737"/>
         <source>Share…</source>
-        <translation type="unfinished"/>
+        <translation>แชร์…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="710"/>
@@ -2511,28 +2518,28 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="843"/>
         <source>Rename…</source>
-        <translation type="unfinished"/>
+        <translation>เปลี่ยนชื่อ…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="846"/>
         <source>Rename and upload…</source>
-        <translation type="unfinished"/>
+        <translation>เปลี่ยนชื่อและอัปโหลด…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="851"/>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="855"/>
         <source>Move and rename…</source>
-        <translation type="unfinished"/>
+        <translation>ย้ายและเปลี่ยนชื่อ…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="858"/>
         <source>Move, rename and upload…</source>
-        <translation type="unfinished"/>
+        <translation>ย้าย เปลี่ยนชื่อ และอัปโหลด…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="866"/>
         <source>Move and upload…</source>
-        <translation type="unfinished"/>
+        <translation>ย้ายและอัปโหลด…</translation>
     </message>
     <message>
         <location filename="../src/gui/socketapi/socketapi.cpp" line="861"/>
@@ -2563,12 +2570,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="143"/>
         <source>%1 (skipped due to earlier error, trying again in %2)</source>
-        <translation>%1 (ข้ามไปเนื่องจากข้อผิดพลาดก่อนหน้านี้ กำลังลองอีกครั้งใน %2)</translation>
+        <translation>%1 (ข้ามไปเนื่องจากข้อผิดพลาดก่อนหน้านี้ จะลองอีกครั้งใน %2)</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="324"/>
         <source>Unable to sync: the local folder is missing.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถซิงค์ได้: ไม่พบโฟลเดอร์ในเครื่อง</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="336"/>
@@ -2579,7 +2586,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="348"/>
         <source>Unable to open or create the local sync database. Make sure you have write access in the sync folder.</source>
-        <translation>ไม่สามารถเปิดหรือสร้างฐานข้อมูลการประสานข้อมูลในเครื่อง ตรวจสอบว่าคุณมีสิทธิ์การเขียนในโฟลเดอร์ประสานข้อมูล</translation>
+        <translation>ไม่สามารถเปิดหรือสร้างฐานข้อมูลการประสานข้อมูลในเครื่องได้ โปรดตรวจสอบว่าคุณมีสิทธิ์เขียนในโฟลเดอร์ประสานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="359"/>
@@ -2587,17 +2594,17 @@ Note that using any logging command line options will override the settings.</so
         <location filename="../src/libsync/sync/syncengine.cpp" line="464"/>
         <location filename="../src/libsync/sync/syncengine.cpp" line="529"/>
         <source>Cannot open the sync journal.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเปิดฐานข้อมูลบันทึกการซิงค์ได้</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="613"/>
         <source>Aborted due to %1</source>
-        <translation>ยกเลิกการทำงานเนื่องจาก%1</translation>
+        <translation>ยกเลิกการทำงานเนื่องจาก %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="799"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
-        <translation>พื้นที่จัดเก็บเหลือน้อย: การดาวน์โหลดจะช่วยลดพื้นที่ว่างด้านล่าง %1 ที่ถูกข้ามไป</translation>
+        <translation>พื้นที่ดิสก์เหลือน้อย: ข้ามการดาวน์โหลดที่จะทำให้พื้นที่ว่างลดลงต่ำกว่า %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="806"/>
@@ -2613,7 +2620,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/syncengine.cpp" line="377"/>
         <source>Unable to read the blacklist from the local database</source>
-        <translation>ไม่สามารถอ่านบัญชีดำจากฐานข้อมูลในเครื่อง</translation>
+        <translation>ไม่สามารถอ่านบัญชีดำจากฐานข้อมูลในเครื่องได้</translation>
     </message>
 </context>
 <context>
@@ -2669,7 +2676,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/common/syncjournaldb.cpp" line="911"/>
         <source>Failed to connect database.</source>
-        <translation>ไม่สามารถเชื่อมต่อฐานข้อมูล</translation>
+        <translation>ไม่สามารถเชื่อมต่อฐานข้อมูลได้</translation>
     </message>
 </context>
 <context>
@@ -2705,7 +2712,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/tlserrordialog.cpp" line="72"/>
         <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %7Expiration Date: %8&lt;/div&gt;&lt;h3&gt;Issuer: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %10&lt;br/&gt;Unit: %11&lt;br/&gt;Country: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;พร้อมใบรับรอง %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;องค์กร: %2&lt;br/&gt;หน่วยงาน: %3&lt;br/&gt;ประเทศ: %4&lt;/p&gt;&lt;p&gt;ลายนิ้วมือ (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;ลายนิ้วมือ (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;วันที่มีผล: %7วันหมดอายุ: %8&lt;/div&gt;&lt;h3&gt;ผู้ออก: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;องค์กร: %10&lt;br/&gt;หน่วยงาน: %11&lt;br/&gt;ประเทศ: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</translation>
     </message>
 </context>
 <context>
@@ -2713,12 +2720,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="122"/>
         <source>Unsupported Server Version</source>
-        <translation>ไม่สนับสนุนเวอร์ชันของ Server</translation>
+        <translation>ไม่รองรับเวอร์ชันของเซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="123"/>
         <source>The server on account %1 runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
-        <translation>เซิร์ฟเวอร์ในบัญชี %1 ไม่รองรับการทำงานกับ %2 ซึ่งอาจเป็นอันตราย ดำเนินการตามความเสี่ยงของคุณเอง</translation>
+        <translation>เซิร์ฟเวอร์ของบัญชี %1 ใช้เวอร์ชัน %2 ที่ไม่รองรับ การใช้ไคลเอ็นต์นี้กับเวอร์ชันเซิร์ฟเวอร์ที่ไม่รองรับยังไม่ได้ผ่านการทดสอบและอาจเป็นอันตราย โปรดดำเนินการต่อโดยยอมรับความเสี่ยงด้วยตนเอง</translation>
     </message>
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="168"/>
@@ -2738,7 +2745,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/traymenucontroller.cpp" line="201"/>
         <source>Quit %1</source>
-        <translation>ออก %1</translation>
+        <translation>ออกจาก %1</translation>
     </message>
 </context>
 <context>
@@ -2767,7 +2774,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="56"/>
         <source>Your web browser will be opened to complete sign in.</source>
-        <translation type="unfinished"/>
+        <translation>เว็บเบราว์เซอร์ของคุณจะเปิดขึ้นเพื่อเข้าสู่ระบบให้เสร็จสมบูรณ์</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="71"/>
@@ -2782,32 +2789,32 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="81"/>
         <source>Enter your server address to get started. Your web browser will be opened to complete sign in.</source>
-        <translation type="unfinished"/>
+        <translation>ป้อนที่อยู่เซิร์ฟเวอร์ของคุณเพื่อเริ่มต้น เว็บเบราว์เซอร์ของคุณจะเปิดขึ้นเพื่อเข้าสู่ระบบให้เสร็จสมบูรณ์</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="93"/>
         <source>Server address field</source>
-        <translation type="unfinished"/>
+        <translation>ช่องที่อยู่เซิร์ฟเวอร์</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="94"/>
         <source>Enter your server address here</source>
-        <translation type="unfinished"/>
+        <translation>ป้อนที่อยู่เซิร์ฟเวอร์ของคุณที่นี่</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="115"/>
         <source>Additional logo defined by the organization</source>
-        <translation type="unfinished"/>
+        <translation>โลโก้เพิ่มเติมที่องค์กรกำหนด</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="221"/>
         <source>Invalid server URL: %1</source>
-        <translation type="unfinished"/>
+        <translation>URL เซิร์ฟเวอร์ไม่ถูกต้อง: %1</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="225"/>
         <source>Invalid URL scheme. Only https is accepted.</source>
-        <translation type="unfinished"/>
+        <translation>รูปแบบ URL ไม่ถูกต้อง ยอมรับเฉพาะ https เท่านั้น</translation>
     </message>
     <message>
         <location filename="../src/gui/newaccountwizard/urlpagecontroller.cpp" line="253"/>
@@ -2820,22 +2827,22 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/networkadapters/userinfoadapter.cpp" line="64"/>
         <source>Network request to collect user info failed</source>
-        <translation type="unfinished"/>
+        <translation>คำขอเครือข่ายเพื่อรวบรวมข้อมูลผู้ใช้ล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/userinfoadapter.cpp" line="70"/>
         <source>Unable to retrieve user info: invalid credentials.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถดึงข้อมูลผู้ใช้ได้: ข้อมูลประจำตัวไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/userinfoadapter.cpp" line="72"/>
         <source>Unexpected network response when retrieving user info.</source>
-        <translation type="unfinished"/>
+        <translation>ได้รับการตอบกลับจากเครือข่ายที่ไม่คาดคิดขณะดึงข้อมูลผู้ใช้</translation>
     </message>
     <message>
         <location filename="../src/gui/networkadapters/userinfoadapter.cpp" line="82"/>
         <source>Retrieving user info failed with JSON error.</source>
-        <translation type="unfinished"/>
+        <translation>การดึงข้อมูลผู้ใช้ล้มเหลวเนื่องจากข้อผิดพลาด JSON</translation>
     </message>
 </context>
 <context>
@@ -2843,7 +2850,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/common/checksums.cpp" line="385"/>
         <source>The downloaded file does not match the checksum, it will be resumed. &apos;%1&apos; != &apos;%2&apos;</source>
-        <translation>ไฟล์ที่ดาวน์โหลดหากตรวจพบ checksum ไม่ตรงกันจะถูกเรียกคืน &apos;%1&apos; != &apos;%2&apos;</translation>
+        <translation>ไฟล์ที่ดาวน์โหลดไม่ตรงกับ checksum จึงจะดำเนินการดาวน์โหลดต่อ &apos;%1&apos; != &apos;%2&apos;</translation>
     </message>
 </context>
 <context>
@@ -2851,7 +2858,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/common/vfs.cpp" line="77"/>
         <source>The Virtual filesystem feature does not support a drive as sync root</source>
-        <translation>ฟีดเจอร์ระบบไฟล์เสมือนไม่สนับสนุนไดรฟ์ที่เป็นซิงค์รูท</translation>
+        <translation>ฟีเจอร์ระบบไฟล์เสมือนไม่รองรับการใช้ไดรฟ์เป็นรากการประสานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/common/vfs.cpp" line="81"/>
@@ -2875,42 +2882,42 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="628"/>
         <source>Could not find StorageProviderState property %1</source>
-        <translation type="unfinished"/>
+        <translation>ไม่พบคุณสมบัติ StorageProviderState %1</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="642"/>
         <source>Could not find StorageFolder for %1 error: %2</source>
-        <translation type="unfinished"/>
+        <translation>ไม่พบ StorageFolder สำหรับ %1 ข้อผิดพลาด: %2</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="652"/>
         <source>Could not retrieve StorageFolder for %1 %2 (0x%3)</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถดึง StorageFolder สำหรับ %1 %2 (0x%3) ได้</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="686"/>
         <source>The folder is used by a different client: %1</source>
-        <translation type="unfinished"/>
+        <translation>โฟลเดอร์นี้ถูกใช้โดยไคลเอ็นต์อื่น: %1</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="709"/>
         <source>Error registering StorageProvider for %1: %2 (0x%3)</source>
-        <translation type="unfinished"/>
+        <translation>เกิดข้อผิดพลาดในการลงทะเบียน StorageProvider สำหรับ %1: %2 (0x%3)</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="744"/>
         <source>Unable to connect sync root: %1 error: %2</source>
-        <translation type="unfinished"/>
+        <translation>ไม่สามารถเชื่อมต่อรากการประสานข้อมูลได้: %1 ข้อผิดพลาด: %2</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="681"/>
         <source>%1 is managed by another sync client</source>
-        <translation type="unfinished"/>
+        <translation>%1 ถูกจัดการโดยไคลเอ็นต์ซิงค์อื่น</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/win/vfs_win.cpp" line="696"/>
         <source>Downgrading the folder from %1 to %2 is not supported</source>
-        <translation type="unfinished"/>
+        <translation>ไม่รองรับการลดระดับโฟลเดอร์จาก %1 เป็น %2</translation>
     </message>
 </context>
 <context>
@@ -2923,7 +2930,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/networkadapters/webfingerlookupadapter.cpp" line="100"/>
         <source>WebFinger lookup returned no links</source>
-        <translation type="unfinished"/>
+        <translation>การค้นหา WebFinger ไม่พบลิงก์</translation>
     </message>
 </context>
 <context>
@@ -2931,7 +2938,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="365"/>
         <source>&lt;p&gt;A new version of the %1 Client is available.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; is available for download. The installed version is %3.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1 มีเวอร์ชันใหม่ของไคลเอ็นต์แล้ว&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; สามารถดาวน์โหลดได้ เวอร์ชันที่ติดตั้งคือ %3</translation>
+        <translation>&lt;p&gt;%1 มีเวอร์ชันใหม่ของไคลเอ็นต์แล้ว&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; สามารถดาวน์โหลดได้ เวอร์ชันที่ติดตั้งคือ %3&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="411"/>
@@ -2946,7 +2953,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="398"/>
         <source>&lt;p&gt;A new version of the %1 Client is available but the updating process failed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; has been downloaded. The installed version is %3.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;มีไคลเอ็นต์เวอร์ชันใหม่พร้อมใช้งาน %1  แต่กระบวนการอัปเดตล้มเหลว&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt;ได้ถูกดาวน์โหลดแล้ว เวอร์ชันที่ติดตั้งคือ %3&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;มีไคลเอ็นต์ %1 เวอร์ชันใหม่พร้อมใช้งาน แต่กระบวนการอัปเดตล้มเหลว&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; ถูกดาวน์โหลดแล้ว เวอร์ชันที่ติดตั้งคือ %3&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/updater/ocupdater.cpp" line="412"/>
@@ -2974,7 +2981,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="810"/>
         <source>vfs instance is not available.</source>
-        <translation type="unfinished"/>
+        <translation>ไม่มีอินสแตนซ์ vfs</translation>
     </message>
 </context>
 <context>
@@ -2982,7 +2989,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1122"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/owncloudpropagator.cpp" line="1125"/>
@@ -3055,7 +3062,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagatedownload.cpp" line="860"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
 </context>
 <context>
@@ -3076,7 +3083,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="176"/>
         <source>Can not create local folder %1 because of a local file name clash with %2</source>
-        <translation>ไม่สามารถสร้างโฟลเดอร์ %1 ในเครื่อง เนื่องจากชื่อไฟล์ในเครื่องขัดแย้งกับ %2</translation>
+        <translation>ไม่สามารถสร้างโฟลเดอร์ %1 ในเครื่องได้ เนื่องจากชื่อไฟล์ในเครื่องขัดแย้งกับ %2</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="181"/>
@@ -3086,7 +3093,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="194"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="197"/>
@@ -3123,7 +3130,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="233"/>
         <source>File %1 can not be renamed to %2 because of a local file name clash</source>
-        <translation>ไม่สามารถเปลี่ยนชื่อไฟล์ %1 เป็น %2 เพราะไฟล์ชื่อนี้มีอยู่แล้ว</translation>
+        <translation>ไม่สามารถเปลี่ยนชื่อไฟล์ %1 เป็น %2 ได้ เพราะไฟล์ชื่อนี้มีอยู่แล้ว</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="240"/>
@@ -3133,7 +3140,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="267"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagatorjobs.cpp" line="270"/>
@@ -3169,7 +3176,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagateremotemkdir.cpp" line="140"/>
         <source>Error writing metadata to the database: %1</source>
-        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูล metadata ไปยังฐานข้อมูล: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูลเมตา ไปยังฐานข้อมูล: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagateremotemkdir.cpp" line="182"/>
@@ -3187,7 +3194,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="155"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="158"/>
@@ -3202,7 +3209,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagateremotemove.cpp" line="170"/>
         <source>Error writing metadata to the database</source>
-        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูล metadata ลงในฐานข้อมูล</translation>
+        <translation>เกิดข้อผิดพลาดในการเขียนข้อมูลเมตา ลงในฐานข้อมูล</translation>
     </message>
 </context>
 <context>
@@ -3242,7 +3249,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagateuploadcommon.cpp" line="378"/>
         <source>Error updating metadata: %1</source>
-        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูล metadata: %1</translation>
+        <translation>เกิดข้อผิดพลาดในการอัปเดตข้อมูลเมตา: %1</translation>
     </message>
 </context>
 <context>
@@ -3260,12 +3267,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagateuploadfile.cpp" line="141"/>
         <source>The local file was removed during sync.</source>
-        <translation>ไฟล์ต้นทางถูกลบออกในระหว่างการประสานข้อมูล</translation>
+        <translation>ไฟล์ในเครื่องถูกลบออกในระหว่างการประสานข้อมูล</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/propagate/propagateuploadfile.cpp" line="161"/>
         <source>The server did not acknowledge the file upload. (No e-tag was present)</source>
-        <translation type="unfinished"/>
+        <translation>เซิร์ฟเวอร์ไม่ได้ยืนยันการอัปโหลดไฟล์ (ไม่มี e-tag)</translation>
     </message>
 </context>
 <context>
@@ -3283,7 +3290,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/propagate/propagateuploadtus.cpp" line="218"/>
         <source>The local file was removed during sync.</source>
-        <translation>ไฟล์ต้นทางถูกลบออกในระหว่างการประสานข้อมูล</translation>
+        <translation>ไฟล์ในเครื่องถูกลบออกในระหว่างการประสานข้อมูล</translation>
     </message>
 </context>
 <context>
@@ -3380,7 +3387,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/syncfileitem.cpp" line="106"/>
         <source>Conflict</source>
-        <translation>ปัญหา</translation>
+        <translation>ข้อขัดแย้ง</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/syncfileitem.cpp" line="108"/>
@@ -3564,12 +3571,12 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/progressdispatcher.cpp" line="48"/>
         <source>Renamed %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>เปลี่ยนชื่อ %1 เป็น %2 แล้ว</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/progressdispatcher.cpp" line="50"/>
         <source>Moved %1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>ย้าย %1 ไปยัง %2 แล้ว</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/progressdispatcher.cpp" line="54"/>
@@ -3579,7 +3586,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/progressdispatcher.cpp" line="56"/>
         <source>Updated local metadata</source>
-        <translation>อัปเดต metadata ในเครื่องแล้ว</translation>
+        <translation>อัปเดต ข้อมูลเมตา ในเครื่องแล้ว</translation>
     </message>
     <message>
         <location filename="../src/libsync/sync/progressdispatcher.cpp" line="58"/>
@@ -3620,7 +3627,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/libsync/sync/progressdispatcher.cpp" line="83"/>
         <source>updating local metadata</source>
-        <translation>กำลังอัปเดต metadata ในเครื่อง</translation>
+        <translation>กำลังอัปเดต ข้อมูลเมตา ในเครื่อง</translation>
     </message>
 </context>
 <context>
@@ -3628,17 +3635,17 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/guiutility.cpp" line="51"/>
         <source>Could not open browser</source>
-        <translation>ไม่สามารถเปิดเบราเซอร์</translation>
+        <translation>ไม่สามารถเปิดเบราว์เซอร์ได้</translation>
     </message>
     <message>
         <location filename="../src/gui/guiutility.cpp" line="52"/>
         <source>There was an error when launching the browser to go to URL %1. Maybe no default browser is configured?</source>
-        <translation>เกิดข้อผิดพลาดขณะเปิดเบราว์เซอร์เพื่อไปที่ URL %1 อาจยังไม่มีการกำหนดค่าเบราเซอร์เริ่มต้น</translation>
+        <translation>เกิดข้อผิดพลาดขณะเปิดเบราว์เซอร์เพื่อไปที่ URL %1 อาจยังไม่มีการกำหนดค่าเบราว์เซอร์เริ่มต้น</translation>
     </message>
     <message>
         <location filename="../src/gui/guiutility.cpp" line="75"/>
         <source>Could not open email client</source>
-        <translation>ไม่สามารถเปิดไคลเอนต์อีเมล</translation>
+        <translation>ไม่สามารถเปิดไคลเอ็นต์อีเมลได้</translation>
     </message>
     <message>
         <location filename="../src/gui/guiutility.cpp" line="76"/>
@@ -3661,7 +3668,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/main.cpp" line="172"/>
         <source>Some settings were configured in newer versions of this client and use features that are not available in this version</source>
-        <translation>การตั้งค่าบางรายการถูกกำหนดไว้ในโปรแกรมไคลเอนต์เวอร์ชันที่ใหม่กว่า และใช้ฟีเจอร์ที่ไม่มีในเวอร์ชันนี้</translation>
+        <translation>การตั้งค่าบางรายการถูกกำหนดไว้ในโปรแกรมไคลเอ็นต์เวอร์ชันที่ใหม่กว่า และใช้ฟีเจอร์ที่ไม่มีในเวอร์ชันนี้</translation>
     </message>
 </context>
 </TS>
