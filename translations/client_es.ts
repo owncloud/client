@@ -587,12 +587,12 @@ Cree una cuenta seleccionando la opción «Añadir cuenta...» en el menú del b
     <message>
         <location filename="../src/gui/accountstate.cpp" line="253"/>
         <source>Retrieving user settings and server capabilities timed out.</source>
-        <translation type="unfinished"/>
+        <translation>Se agotó el tiempo de espera al obtener la configuración del usuario y las capacidades del servidor.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountstate.cpp" line="260"/>
         <source>Unable to retrieve user settings and server capabilities.</source>
-        <translation type="unfinished"/>
+        <translation>No se pudo obtener la configuración del usuario ni las capacidades del servidor.</translation>
     </message>
 </context>
 <context>
@@ -644,7 +644,7 @@ Cree una cuenta seleccionando la opción «Añadir cuenta...» en el menú del b
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="119"/>
         <source>Change alias...</source>
-        <translation type="unfinished"/>
+        <translation>Cambiar alias...</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="141"/>
@@ -674,12 +674,12 @@ Cree una cuenta seleccionando la opción «Añadir cuenta...» en el menú del b
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="212"/>
         <source>Change alias</source>
-        <translation type="unfinished"/>
+        <translation>Cambiar alias</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="214"/>
         <source>Account alias:</source>
-        <translation type="unfinished"/>
+        <translation>Alias de la cuenta:</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="260"/>
@@ -694,12 +694,12 @@ Cree una cuenta seleccionando la opción «Añadir cuenta...» en el menú del b
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="266"/>
         <source>Server is temporarily unavailable.</source>
-        <translation type="unfinished"/>
+        <translation>El servidor no está disponible temporalmente.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="269"/>
         <source>Server is currently in maintenance mode.</source>
-        <translation type="unfinished"/>
+        <translation>El servidor está actualmente en modo de mantenimiento.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="272"/>
@@ -719,7 +719,7 @@ Cree una cuenta seleccionando la opción «Añadir cuenta...» en el menú del b
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="281"/>
         <source>Sync is paused due to metered internet connection.</source>
-        <translation type="unfinished"/>
+        <translation>La sincronización está en pausa debido a una conexión a Internet de uso medido.</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="283"/>
@@ -744,7 +744,7 @@ Cree una cuenta seleccionando la opción «Añadir cuenta...» en el menú del b
     <message>
         <location filename="../src/gui/accountsgui/accountviewcontroller.cpp" line="298"/>
         <source>Invalid connection status</source>
-        <translation type="unfinished"/>
+        <translation>Estado de conexión no válido</translation>
     </message>
 </context>
 <context>
@@ -1267,7 +1267,7 @@ Esto significa que el cliente de sincronización podría no subir los cambios lo
     <message>
         <location filename="../src/gui/folderman.cpp" line="178"/>
         <source>Application shutting down</source>
-        <translation type="unfinished"/>
+        <translation>Cerrando la aplicación</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="532"/>
@@ -2209,7 +2209,7 @@ Tenga en cuenta que el uso de cualquier opción de línea de comando de registro
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="91"/>
         <source>Unable to retrieve authorization link! Please contact your system administrator.</source>
-        <translation type="unfinished"/>
+        <translation>¡No se pudo obtener el enlace de autorización! Comuníquese con el administrador del sistema.</translation>
     </message>
     <message>
         <location filename="../src/gui/creds/requestauthenticationcontroller.cpp" line="105"/>
@@ -2711,7 +2711,7 @@ Tenga en cuenta que el uso de cualquier opción de línea de comando de registro
     <message>
         <location filename="../src/gui/tlserrordialog.cpp" line="72"/>
         <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %7Expiration Date: %8&lt;/div&gt;&lt;h3&gt;Issuer: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %10&lt;br/&gt;Unit: %11&lt;br/&gt;Country: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;con el certificado %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organización: %2&lt;br/&gt;Unidad: %3&lt;br/&gt;País: %4&lt;/p&gt;&lt;p&gt;Huella digital (SHA1): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Huella digital (SHA256): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Fecha de inicio de vigencia: %7Fecha de vencimiento: %8&lt;/div&gt;&lt;h3&gt;Emisor: %9&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organización: %10&lt;br/&gt;Unidad: %11&lt;br/&gt;País: %12&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</translation>
     </message>
 </context>
 <context>
